@@ -298,6 +298,7 @@ export function App() {
             <Route path="/dashboard" element={<SystemDashboardPage />} />
             <Route path="/portal" element={<SystemDashboardPage />} />
             <Route path="/orders" element={<RequireAuth><OrdersPage /></RequireAuth>} />
+            <Route path="/orders/:id" element={<RequireAuth><OrderTrackingPage /></RequireAuth>} />
             <Route path="/orders/:id/track" element={<RequireAuth><OrderTrackingPage /></RequireAuth>} />
             <Route path="/track/:id" element={<RequireAuth><OrderTrackingPage /></RequireAuth>} />
             <Route path="/notifications" element={<RequireAuth><NotificationsPage /></RequireAuth>} />

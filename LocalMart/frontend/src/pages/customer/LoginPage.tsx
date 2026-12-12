@@ -27,6 +27,8 @@ export const LoginPage: React.FC = () => {
   const [email, setEmail] = useState('aarav.mehta@example.in');
   const [password, setPassword] = useState('demo1234');
   const [showPassword, setShowPassword] = useState(false);
+  const [rememberMe, setRememberMe] = useState(true);
+  const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState('');
 
   const [forgotOpen, setForgotOpen] = useState(false);
@@ -36,12 +38,31 @@ export const LoginPage: React.FC = () => {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setError('');
-    const res = login(email, password);
-    if (!res.ok || !res.user) {
-      setError(res.error || 'Invalid credentials');
+    if (!email.includes('@')) {
+      setError('Please enter a valid email address.');
       return;
     }
-    navigate(getHomeForRole(res.user.role));
+    if (password.length < 4) {
+      setError('Password must be at least 4 characters.');
+      return;
+    }
+    setIsLoading(true);
+    setTimeout(() => {
+      const res = login(email, password);
+      setIsLoading(false);
+      if (!res.ok || !res.user) {
+        setError(res.error || 'Invalid credentials');
+        return;
+      }
+      if (!rememberMe) {
+        try {
+          sessionStorage.setItem('lm_session_temp', '1');
+        } catch {
+          // ignore
+        }
+      }
+      navigate(getHomeForRole(res.user.role));
+    }, 220);
   };
 
   const handleForgotSubmit = (e: React.FormEvent) => {
@@ -126,11 +147,24 @@ export const LoginPage: React.FC = () => {
               </div>
             </div>
 
+            <div className="flex items-center justify-between text-xs">
+              <label className="inline-flex items-center gap-2 text-[#66756D] cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={rememberMe}
+                  onChange={(e) => setRememberMe(e.target.checked)}
+                  className="accent-[#168A55]"
+                />
+                Remember demo session
+              </label>
+            </div>
+
             <button
               type="submit"
-              className="w-full py-3 rounded-xl bg-[#168A55] hover:bg-[#116B45] text-white font-semibold text-sm transition-colors cursor-pointer"
+              disabled={isLoading}
+              className="w-full py-3 rounded-xl bg-[#168A55] hover:bg-[#116B45] disabled:opacity-60 text-white font-semibold text-sm transition-colors cursor-pointer"
             >
-              Sign In
+              {isLoading ? 'Signing in...' : 'Sign In'}
             </button>
           </form>
 

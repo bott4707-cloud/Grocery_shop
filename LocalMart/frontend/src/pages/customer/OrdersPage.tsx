@@ -1,13 +1,25 @@
 import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
-import { ArrowRight, Package, Store, Truck } from 'lucide-react';
+import { Link, useNavigate } from 'react-router-dom';
+import { ArrowRight, HelpCircle, Package, RotateCcw, Store, Truck } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { StatusBadge } from '../../components/common/StatusBadge';
 import { formatDateTime, formatINR, makeSvgFallback } from '../../utils/format';
 
+const ORDER_FILTERS = [
+  'all',
+  'active',
+  'processing',
+  'shipped',
+  'delivered',
+  'cancelled',
+  'returns',
+  'food',
+] as const;
+
 export const OrdersPage: React.FC = () => {
-  const { orders, currentUser, cancelOrder, requestOrderReturn } = useApp();
-  const [filter, setFilter] = useState<'all' | 'delivery' | 'pickup' | 'food' | 'cancelled'>('all');
+  const { orders, products, currentUser, addToCart, cancelOrder, requestOrderReturn } = useApp();
+  const navigate = useNavigate();
+  const [filter, setFilter] = useState<(typeof ORDER_FILTERS)[number]>('all');
 
   const customerOrders = orders.filter((o) =>
     currentUser && currentUser.role === 'customer' ? o.customerId === currentUser.id : true
@@ -15,10 +27,25 @@ export const OrdersPage: React.FC = () => {
 
   const displayed = customerOrders.filter((o) => {
     if (filter === 'all') return true;
-    if (filter === 'food') return o.orderType === 'food';
+    if (filter === 'active') return !['Delivered', 'Collected', 'Cancelled'].includes(o.status);
+    if (filter === 'processing') return ['Pending', 'Confirmed', 'Processing', 'Preparing', 'Packed'].includes(o.status);
+    if (filter === 'shipped') return o.status === 'Dispatched' || o.status === 'Ready for Pickup';
+    if (filter === 'delivered') return o.status === 'Delivered' || o.status === 'Collected';
     if (filter === 'cancelled') return o.status === 'Cancelled';
-    return o.fulfilmentType === filter;
+    if (filter === 'returns') return o.timeline.some((t) => t.status === 'Return Requested');
+    if (filter === 'food') return o.orderType === 'food';
+    return true;
   });
+
+  const handleBuyAgain = (orderId: string) => {
+    const ord = orders.find((o) => o.id === orderId);
+    if (!ord) return;
+    ord.items.forEach((item) => {
+      const prod = products.find((p) => p.id === item.productId);
+      if (prod) addToCart(prod, item.quantity);
+    });
+    navigate('/cart');
+  };
 
   return (
     <div className="max-w-5xl mx-auto px-4 py-8 space-y-6">
@@ -33,11 +60,11 @@ export const OrdersPage: React.FC = () => {
         </div>
 
         <div className="flex flex-wrap bg-white border border-[#E4EBE6] rounded-xl p-1 gap-1">
-          {(['all', 'delivery', 'pickup', 'food', 'cancelled'] as const).map((f) => (
+          {ORDER_FILTERS.map((f) => (
             <button
               key={f}
               onClick={() => setFilter(f)}
-              className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold capitalize cursor-pointer ${
+              className={`px-3 py-1.5 rounded-lg text-xs font-semibold capitalize cursor-pointer ${
                 filter === f ? 'bg-[#168A55] text-white' : 'text-slate-600 hover:bg-slate-50'
               }`}
             >
@@ -136,18 +163,32 @@ export const OrdersPage: React.FC = () => {
                       </button>
                     )}
                     {order.status === 'Delivered' && (
-                      <button
-                        onClick={() => requestOrderReturn(order.id, 'Customer requested demo return')}
-                        className="px-3 py-2 rounded-xl border border-[#E4EBE6] text-slate-700 hover:bg-slate-50 text-xs font-semibold cursor-pointer"
-                      >
-                        Return / Refund
-                      </button>
+                      <>
+                        <button
+                          onClick={() => handleBuyAgain(order.id)}
+                          className="px-3 py-2 rounded-xl border border-[#E4EBE6] text-[#168A55] hover:bg-emerald-50 text-xs font-semibold inline-flex items-center gap-1 cursor-pointer"
+                        >
+                          <RotateCcw className="w-3.5 h-3.5" /> Buy Again
+                        </button>
+                        <button
+                          onClick={() => requestOrderReturn(order.id, 'Customer requested demo return')}
+                          className="px-3 py-2 rounded-xl border border-[#E4EBE6] text-slate-700 hover:bg-slate-50 text-xs font-semibold cursor-pointer"
+                        >
+                          Return / Refund
+                        </button>
+                      </>
                     )}
+                    <Link
+                      to="/support"
+                      className="px-3 py-2 rounded-xl border border-[#E4EBE6] text-[#66756D] hover:text-[#172B4D] text-xs font-semibold inline-flex items-center gap-1"
+                    >
+                      <HelpCircle className="w-3.5 h-3.5" /> Support
+                    </Link>
                     <Link
                       to={`/orders/${order.id}/track`}
                       className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#172B4D] hover:bg-[#168A55] text-white text-xs font-semibold transition-colors"
                     >
-                      Track Order <ArrowRight className="w-3.5 h-3.5" />
+                      View / Track <ArrowRight className="w-3.5 h-3.5" />
                     </Link>
                   </div>
                 </div>

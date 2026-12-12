@@ -294,6 +294,15 @@ export interface NotificationItem {
 export interface SavedAddress {
   id: string;
   label: string;
+  recipientName?: string;
+  phone?: string;
+  houseNo?: string;
+  street?: string;
+  landmark?: string;
+  city?: string;
+  state?: string;
+  pincode?: string;
+  deliveryInstructions?: string;
   address: string;
   isDefault?: boolean;
 }

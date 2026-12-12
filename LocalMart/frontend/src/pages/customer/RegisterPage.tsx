@@ -1,11 +1,11 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Eye, EyeOff } from 'lucide-react';
+import { AlertCircle, Eye, EyeOff } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import type { UserRole } from '../../types';
 
 export const RegisterPage: React.FC = () => {
-  const { registerCustomer } = useApp();
+  const { accounts, registerCustomer } = useApp();
   const navigate = useNavigate();
 
   const [role, setRole] = useState<Exclude<UserRole, 'admin'>>('customer');
@@ -16,11 +16,33 @@ export const RegisterPage: React.FC = () => {
   const [city, setCity] = useState('Bengaluru');
   const [address, setAddress] = useState('');
   const [password, setPassword] = useState('');
+  const [confirmPassword, setConfirmPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
+  const [error, setError] = useState('');
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!name.trim() || !email.trim() || !phone.trim() || !address.trim()) return;
+    setError('');
+    if (!name.trim() || !email.trim() || !phone.trim() || !address.trim()) {
+      setError('Please complete all required fields.');
+      return;
+    }
+    if (password.length < 4) {
+      setError('Demo password must be at least 4 characters.');
+      return;
+    }
+    if (password !== confirmPassword) {
+      setError('Password and Confirm Password do not match.');
+      return;
+    }
+    const duplicate = accounts.some(
+      (a) => a.email.toLowerCase() === email.trim().toLowerCase()
+    );
+    if (duplicate) {
+      setError('A demo account with this email already exists. Please sign in instead.');
+      return;
+    }
+
     registerCustomer({ name, email, phone, city, address, role, password, shopName });
     if (role === 'seller') navigate('/seller/dashboard');
     else if (role === 'restaurant') navigate('/restaurant/dashboard');
@@ -42,6 +64,13 @@ export const RegisterPage: React.FC = () => {
             Register as a Customer, Seller, Restaurant Partner, or Delivery Partner.
           </p>
         </div>
+
+        {error && (
+          <div className="flex items-center gap-2 p-3 rounded-xl bg-rose-50 text-[#DC2626] text-xs font-medium border border-rose-200">
+            <AlertCircle className="w-4 h-4 shrink-0" />
+            <span>{error}</span>
+          </div>
+        )}
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
@@ -124,23 +153,24 @@ export const RegisterPage: React.FC = () => {
             </div>
           </div>
 
+          <div>
+            <label className="block text-xs font-semibold text-slate-600 mb-1">City *</label>
+            <select
+              value={city}
+              onChange={(e) => setCity(e.target.value)}
+              className="w-full border border-[#E4EBE6] rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#168A55]"
+            >
+              {['Bengaluru', 'Mumbai', 'Pune', 'New Delhi', 'Kolkata', 'Hyderabad', 'Noida', 'Jaipur'].map(
+                (c) => (
+                  <option key={c} value={c}>
+                    {c}
+                  </option>
+                )
+              )}
+            </select>
+          </div>
+
           <div className="grid sm:grid-cols-2 gap-4">
-            <div>
-              <label className="block text-xs font-semibold text-slate-600 mb-1">City *</label>
-              <select
-                value={city}
-                onChange={(e) => setCity(e.target.value)}
-                className="w-full border border-[#E4EBE6] rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#168A55]"
-              >
-                {['Bengaluru', 'Mumbai', 'Pune', 'New Delhi', 'Kolkata', 'Hyderabad', 'Noida', 'Jaipur'].map(
-                  (c) => (
-                    <option key={c} value={c}>
-                      {c}
-                    </option>
-                  )
-                )}
-              </select>
-            </div>
             <div>
               <label className="block text-xs font-semibold text-slate-600 mb-1">Demo Password *</label>
               <div className="relative">
@@ -149,7 +179,7 @@ export const RegisterPage: React.FC = () => {
                   required
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  placeholder="Create a demo password"
+                  placeholder="Min 4 chars"
                   className="w-full border border-[#E4EBE6] rounded-xl pl-3.5 pr-10 py-2.5 text-sm focus:outline-none focus:border-[#168A55]"
                 />
                 <button
@@ -160,6 +190,17 @@ export const RegisterPage: React.FC = () => {
                   {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                 </button>
               </div>
+            </div>
+            <div>
+              <label className="block text-xs font-semibold text-slate-600 mb-1">Confirm Password *</label>
+              <input
+                type={showPassword ? 'text' : 'password'}
+                required
+                value={confirmPassword}
+                onChange={(e) => setConfirmPassword(e.target.value)}
+                placeholder="Re-enter password"
+                className="w-full border border-[#E4EBE6] rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#168A55]"
+              />
             </div>
           </div>
 

@@ -153,9 +153,12 @@ interface AppContextValue {
   logout: () => void;
   updateCurrentUser: (updates: Partial<AuthUser>) => void;
   savedAddresses: SavedAddress[];
-  addSavedAddress: (label: string, address: string) => void;
+  addSavedAddress: (label: string, address: string, extra?: Partial<SavedAddress>) => void;
+  updateSavedAddress: (id: string, updates: Partial<SavedAddress>) => void;
   removeSavedAddress: (id: string) => void;
   setDefaultAddress: (id: string) => void;
+  updateReview: (reviewId: string, updates: Partial<Review>) => void;
+  deleteReview: (reviewId: string) => void;
 
   // Cart & Wishlist
   addToCart: (product: Product, quantity?: number) => void;
@@ -545,15 +548,37 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     showToast('Signed out cleanly. Your session has been cleared.', 'info');
   };
 
-  const addSavedAddress = (label: string, address: string) => {
+  const addSavedAddress = (label: string, address: string, extra?: Partial<SavedAddress>) => {
     const item: SavedAddress = {
       id: `addr-${Date.now()}`,
       label: label.trim() || 'Other',
       address: address.trim(),
       isDefault: savedAddresses.length === 0,
+      ...extra,
     };
     setSavedAddresses((prev) => [...prev, item]);
     showToast('Address saved to your account');
+  };
+
+  const updateSavedAddress = (id: string, updates: Partial<SavedAddress>) => {
+    setSavedAddresses((prev) => prev.map((a) => (a.id === id ? { ...a, ...updates } : a)));
+    showToast('Address updated');
+  };
+
+  const updateReview = (reviewId: string, updates: Partial<Review>) => {
+    setReviews((prev) =>
+      prev.map((r) =>
+        r.id === reviewId && r.customerId === currentUser?.id ? { ...r, ...updates } : r
+      )
+    );
+    showToast('Review updated');
+  };
+
+  const deleteReview = (reviewId: string) => {
+    setReviews((prev) =>
+      prev.filter((r) => !(r.id === reviewId && r.customerId === currentUser?.id))
+    );
+    showToast('Review deleted', 'info');
   };
 
   const removeSavedAddress = (id: string) => {
@@ -1339,8 +1364,11 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         accounts,
         savedAddresses,
         addSavedAddress,
+        updateSavedAddress,
         removeSavedAddress,
         setDefaultAddress,
+        updateReview,
+        deleteReview,
         selectedCity,
         setSelectedCity,
         products,
