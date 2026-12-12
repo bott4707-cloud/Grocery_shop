@@ -273,9 +273,9 @@ export const CategoriesPage: React.FC = () => {
   }, [stores, selectedCity]);
 
   return (
-    <div className="bg-[#F7F9FC] min-h-screen w-full pb-12 space-y-10">
+    <div className="bg-[#F7F9F7] min-h-screen w-full pb-12 space-y-10">
       {/* B. Breadcrumb & C. Compact Hero Section */}
-      <section className="bg-gradient-to-br from-[#10264A] via-[#0E3572] to-[#0866E8] text-white">
+      <section className="bg-gradient-to-br from-[#172B4D] via-[#1F3A66] to-[#168A55] text-white">
         <div className="w-full px-4 sm:px-6 lg:px-8 py-7 sm:py-9 space-y-5">
           {/* Breadcrumb */}
           <nav
@@ -307,7 +307,7 @@ export const CategoriesPage: React.FC = () => {
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search categories or subcategories (e.g., Groceries, Laptops)..."
                   aria-label="Search categories"
-                  className="w-full bg-white text-slate-900 placeholder:text-slate-400 text-sm pl-10 pr-10 py-3 rounded-xl shadow-md focus:outline-none focus:ring-2 focus:ring-[#FF6B00]"
+                  className="w-full bg-white text-slate-900 placeholder:text-slate-400 text-sm pl-10 pr-10 py-3 rounded-xl shadow-md focus:outline-none focus:ring-2 focus:ring-[#FF9F1C]"
                 />
                 {searchQuery && (
                   <button
@@ -337,7 +337,7 @@ export const CategoriesPage: React.FC = () => {
               </div>
               <Link
                 to="/products?deal=true"
-                className="shrink-0 px-4 py-2.5 rounded-xl bg-[#FF6B00] hover:bg-[#E85F00] text-white text-xs font-semibold transition-colors shadow-sm"
+                className="shrink-0 px-4 py-2.5 rounded-xl bg-[#FF9F1C] hover:bg-[#E58C12] text-white text-xs font-semibold transition-colors shadow-sm"
               >
                 Top Deals
               </Link>
@@ -350,7 +350,7 @@ export const CategoriesPage: React.FC = () => {
       <section className="w-full px-4 sm:px-6 lg:px-8 space-y-5">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 className="text-xl sm:text-2xl font-display font-bold text-[#10264A]">
+            <h2 className="text-xl sm:text-2xl font-display font-bold text-[#172B4D]">
               Featured Categories
             </h2>
             <p className="text-xs sm:text-sm text-slate-500">
@@ -362,7 +362,7 @@ export const CategoriesPage: React.FC = () => {
           {searchQuery && (
             <button
               onClick={() => setSearchQuery('')}
-              className="text-xs font-semibold text-[#0866E8] hover:underline cursor-pointer"
+              className="text-xs font-semibold text-[#168A55] hover:underline cursor-pointer"
             >
               Reset Search
             </button>
@@ -370,9 +370,9 @@ export const CategoriesPage: React.FC = () => {
         </div>
 
         {filteredCategories.length === 0 ? (
-          <div className="bg-white rounded-2xl border border-slate-200 p-10 text-center space-y-3 shadow-xs">
+          <div className="bg-white rounded-2xl border border-[#E4EBE6] p-10 text-center space-y-3 shadow-xs">
             <LayoutGrid className="w-10 h-10 text-slate-300 mx-auto" />
-            <div className="font-bold text-[#10264A]">
+            <div className="font-bold text-[#172B4D]">
               No categories found matching "{searchQuery}"
             </div>
             <p className="text-xs sm:text-sm text-slate-500">
@@ -380,7 +380,7 @@ export const CategoriesPage: React.FC = () => {
             </p>
             <button
               onClick={() => setSearchQuery('')}
-              className="px-5 py-2 rounded-xl bg-[#0866E8] text-white text-xs font-semibold hover:bg-[#0652BC] cursor-pointer"
+              className="px-5 py-2 rounded-xl bg-[#168A55] text-white text-xs font-semibold hover:bg-[#116B45] cursor-pointer"
             >
               Clear Search
             </button>
@@ -397,8 +397,8 @@ export const CategoriesPage: React.FC = () => {
                   onClick={() => handleSelectCategory(cat.id, true)}
                   className={`group text-left bg-white rounded-2xl border overflow-hidden shadow-xs hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200 flex flex-col cursor-pointer ${
                     isSelected
-                      ? 'border-[#0866E8] ring-2 ring-[#0866E8]/20'
-                      : 'border-slate-200/80 hover:border-[#0866E8]/50'
+                      ? 'border-[#168A55] ring-2 ring-[#168A55]/20'
+                      : 'border-[#E4EBE6]/80 hover:border-[#168A55]/50'
                   }`}
                 >
                   <div className="relative h-36 w-full bg-slate-100 overflow-hidden">
@@ -410,23 +410,23 @@ export const CategoriesPage: React.FC = () => {
                       }}
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                     />
-                    <div className="absolute top-2.5 left-2.5 w-8 h-8 rounded-xl bg-white/95 text-[#0866E8] flex items-center justify-center shadow-xs">
+                    <div className="absolute top-2.5 left-2.5 w-8 h-8 rounded-xl bg-white/95 text-[#168A55] flex items-center justify-center shadow-xs">
                       {cat.icon}
                     </div>
-                    <span className="absolute bottom-2.5 right-2.5 bg-[#10264A]/85 backdrop-blur-xs text-white text-[11px] font-semibold px-2.5 py-0.5 rounded-full">
+                    <span className="absolute bottom-2.5 right-2.5 bg-[#172B4D]/85 backdrop-blur-xs text-white text-[11px] font-semibold px-2.5 py-0.5 rounded-full">
                       {count} Products
                     </span>
                   </div>
                   <div className="p-4 flex-1 flex flex-col justify-between space-y-1.5">
                     <div>
-                      <h3 className="font-display font-bold text-sm sm:text-base text-[#10264A] group-hover:text-[#0866E8] transition-colors">
+                      <h3 className="font-display font-bold text-sm sm:text-base text-[#172B4D] group-hover:text-[#168A55] transition-colors">
                         {cat.name}
                       </h3>
                       <p className="text-xs text-slate-500 line-clamp-2 mt-1">
                         {cat.description}
                       </p>
                     </div>
-                    <div className="pt-2 text-xs font-semibold text-[#0866E8] flex items-center gap-1">
+                    <div className="pt-2 text-xs font-semibold text-[#168A55] flex items-center gap-1">
                       <span>Explore</span>
                       <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
                     </div>
@@ -441,7 +441,7 @@ export const CategoriesPage: React.FC = () => {
       {/* E. Browse by Category + F. Subcategory Section */}
       <section ref={browseRef} className="w-full px-4 sm:px-6 lg:px-8 scroll-mt-24 space-y-4">
         <div>
-          <h2 className="text-xl sm:text-2xl font-display font-bold text-[#10264A]">
+          <h2 className="text-xl sm:text-2xl font-display font-bold text-[#172B4D]">
             Browse by Category
           </h2>
           <p className="text-xs sm:text-sm text-slate-500">
@@ -460,8 +460,8 @@ export const CategoriesPage: React.FC = () => {
                 onClick={() => handleSelectCategory(cat.id)}
                 className={`shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold border transition-colors cursor-pointer ${
                   active
-                    ? 'bg-[#0866E8] text-white border-[#0866E8] shadow-xs'
-                    : 'bg-white text-slate-700 border-slate-200 hover:border-[#0866E8]'
+                    ? 'bg-[#168A55] text-white border-[#168A55] shadow-xs'
+                    : 'bg-white text-slate-700 border-[#E4EBE6] hover:border-[#168A55]'
                 }`}
               >
                 {cat.icon}
@@ -473,7 +473,7 @@ export const CategoriesPage: React.FC = () => {
 
         <div className="grid lg:grid-cols-12 gap-6 items-start">
           {/* Desktop Left Sidebar */}
-          <aside className="hidden lg:block lg:col-span-3 bg-white rounded-2xl border border-slate-200 p-3 shadow-xs sticky top-24">
+          <aside className="hidden lg:block lg:col-span-3 bg-white rounded-2xl border border-[#E4EBE6] p-3 shadow-xs sticky top-24">
             <div className="px-3 py-2 text-[11px] font-bold uppercase tracking-wider text-slate-400">
               All Categories
             </div>
@@ -487,8 +487,8 @@ export const CategoriesPage: React.FC = () => {
                     onClick={() => handleSelectCategory(cat.id)}
                     className={`w-full flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl text-xs font-semibold transition-colors cursor-pointer text-left ${
                       active
-                        ? 'bg-[#0866E8] text-white shadow-xs'
-                        : 'text-slate-700 hover:bg-slate-50 hover:text-[#0866E8]'
+                        ? 'bg-[#168A55] text-white shadow-xs'
+                        : 'text-slate-700 hover:bg-slate-50 hover:text-[#168A55]'
                     }`}
                   >
                     <span className="flex items-center gap-2.5 truncate">
@@ -510,7 +510,7 @@ export const CategoriesPage: React.FC = () => {
 
           {/* Main Content Area: Active Category + Subcategories + Relevant Products */}
           <div className="lg:col-span-9 space-y-6">
-            <div className="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-xs space-y-5">
+            <div className="bg-white rounded-2xl border border-[#E4EBE6] p-5 sm:p-6 shadow-xs space-y-5">
               <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-slate-100">
                 <div className="flex items-center gap-3.5">
                   <img
@@ -521,10 +521,10 @@ export const CategoriesPage: React.FC = () => {
                         activeCategory.name
                       );
                     }}
-                    className="w-14 h-14 rounded-2xl object-cover border border-slate-200 shrink-0"
+                    className="w-14 h-14 rounded-2xl object-cover border border-[#E4EBE6] shrink-0"
                   />
                   <div>
-                    <h3 className="text-xl font-display font-bold text-[#10264A]">
+                    <h3 className="text-xl font-display font-bold text-[#172B4D]">
                       {activeCategory.name}
                     </h3>
                     <p className="text-xs sm:text-sm text-slate-500">
@@ -534,7 +534,7 @@ export const CategoriesPage: React.FC = () => {
                 </div>
                 <Link
                   to={`/products?cat=${encodeURIComponent(activeCategory.mappedAppCategory)}`}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#0866E8] hover:bg-[#0652BC] text-white text-xs font-semibold transition-colors"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#168A55] hover:bg-[#116B45] text-white text-xs font-semibold transition-colors"
                 >
                   Browse All {activeCategory.name} <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
@@ -552,12 +552,12 @@ export const CategoriesPage: React.FC = () => {
                       to={`/products?cat=${encodeURIComponent(
                         activeCategory.mappedAppCategory
                       )}&sub=${encodeURIComponent(sub)}`}
-                      className="group p-3.5 rounded-xl bg-[#F7F9FC] hover:bg-blue-50 border border-slate-200/80 hover:border-[#0866E8] flex items-center justify-between gap-2 transition-all"
+                      className="group p-3.5 rounded-xl bg-[#F7F9F7] hover:bg-emerald-50 border border-[#E4EBE6]/80 hover:border-[#168A55] flex items-center justify-between gap-2 transition-all"
                     >
-                      <span className="text-xs sm:text-sm font-semibold text-[#10264A] group-hover:text-[#0866E8] truncate">
+                      <span className="text-xs sm:text-sm font-semibold text-[#172B4D] group-hover:text-[#168A55] truncate">
                         {sub}
                       </span>
-                      <ChevronRight className="w-4 h-4 text-slate-400 group-hover:text-[#0866E8] shrink-0" />
+                      <ChevronRight className="w-4 h-4 text-slate-400 group-hover:text-[#168A55] shrink-0" />
                     </Link>
                   ))}
                 </div>
@@ -572,7 +572,7 @@ export const CategoriesPage: React.FC = () => {
                     </div>
                     <Link
                       to={`/products?cat=${encodeURIComponent(activeCategory.mappedAppCategory)}`}
-                      className="text-xs font-semibold text-[#0866E8] hover:underline"
+                      className="text-xs font-semibold text-[#168A55] hover:underline"
                     >
                       View More →
                     </Link>
@@ -593,7 +593,7 @@ export const CategoriesPage: React.FC = () => {
       <section className="w-full px-4 sm:px-6 lg:px-8 space-y-5">
         <div className="flex items-center justify-between">
           <div>
-            <h2 className="text-xl sm:text-2xl font-display font-bold text-[#10264A]">
+            <h2 className="text-xl sm:text-2xl font-display font-bold text-[#172B4D]">
               Popular Products
             </h2>
             <p className="text-xs sm:text-sm text-slate-500">
@@ -602,7 +602,7 @@ export const CategoriesPage: React.FC = () => {
           </div>
           <Link
             to="/products"
-            className="text-sm font-semibold text-[#0866E8] hover:underline flex items-center gap-1"
+            className="text-sm font-semibold text-[#168A55] hover:underline flex items-center gap-1"
           >
             All Products <ArrowRight className="w-4 h-4" />
           </Link>
@@ -619,7 +619,7 @@ export const CategoriesPage: React.FC = () => {
       <section className="w-full px-4 sm:px-6 lg:px-8 space-y-5">
         <div className="flex items-center justify-between">
           <div>
-            <h2 className="text-xl sm:text-2xl font-display font-bold text-[#10264A]">
+            <h2 className="text-xl sm:text-2xl font-display font-bold text-[#172B4D]">
               Popular Local Stores
             </h2>
             <p className="text-xs sm:text-sm text-slate-500">
@@ -632,7 +632,7 @@ export const CategoriesPage: React.FC = () => {
           {popularStores.map((store) => (
             <div
               key={store.id}
-              className="bg-white rounded-2xl border border-slate-200/80 overflow-hidden shadow-xs hover:shadow-lg transition-all flex flex-col"
+              className="bg-white rounded-2xl border border-[#E4EBE6]/80 overflow-hidden shadow-xs hover:shadow-lg transition-all flex flex-col"
             >
               <div className="h-28 bg-slate-100 relative overflow-hidden">
                 <img
@@ -644,7 +644,7 @@ export const CategoriesPage: React.FC = () => {
                   className="w-full h-full object-cover"
                 />
                 {store.isVerified && (
-                  <span className="absolute top-2.5 right-2.5 inline-flex items-center gap-1 bg-white/95 text-[#0866E8] text-[10px] font-bold px-2.5 py-0.5 rounded-full shadow-xs">
+                  <span className="absolute top-2.5 right-2.5 inline-flex items-center gap-1 bg-white/95 text-[#168A55] text-[10px] font-bold px-2.5 py-0.5 rounded-full shadow-xs">
                     <BadgeCheck className="w-3 h-3" /> Verified
                   </span>
                 )}
@@ -660,14 +660,14 @@ export const CategoriesPage: React.FC = () => {
                   className="w-12 h-12 rounded-xl object-cover border-2 border-white shadow-md -mt-6 bg-white mb-2.5"
                 />
 
-                <h3 className="font-display font-bold text-sm text-[#10264A] line-clamp-1">
+                <h3 className="font-display font-bold text-sm text-[#172B4D] line-clamp-1">
                   {store.name}
                 </h3>
-                <div className="text-xs font-medium text-[#0866E8] mt-0.5">
+                <div className="text-xs font-medium text-[#168A55] mt-0.5">
                   {store.category}
                 </div>
                 <div className="text-xs text-slate-500 flex items-center gap-1 mt-1">
-                  <MapPin className="w-3.5 h-3.5 text-[#FF6B00] shrink-0" />
+                  <MapPin className="w-3.5 h-3.5 text-[#FF9F1C] shrink-0" />
                   <span className="truncate">
                     {store.address}, {store.city}
                   </span>
@@ -679,7 +679,7 @@ export const CategoriesPage: React.FC = () => {
                   </span>
                   <Link
                     to={`/store/${store.id}`}
-                    className="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-xl bg-[#10264A] hover:bg-[#0866E8] text-white text-xs font-semibold transition-colors"
+                    className="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-xl bg-[#172B4D] hover:bg-[#168A55] text-white text-xs font-semibold transition-colors"
                   >
                     <Store className="w-3.5 h-3.5" /> View Store
                   </Link>
@@ -692,9 +692,9 @@ export const CategoriesPage: React.FC = () => {
 
       {/* I. Promotional Banner */}
       <section className="w-full px-4 sm:px-6 lg:px-8">
-        <div className="bg-gradient-to-r from-[#10264A] via-[#1A3A6E] to-[#0866E8] rounded-3xl p-6 sm:p-10 text-white flex flex-col md:flex-row items-start md:items-center justify-between gap-6 shadow-lg">
+        <div className="bg-gradient-to-r from-[#172B4D] via-[#1A3A6E] to-[#168A55] rounded-3xl p-6 sm:p-10 text-white flex flex-col md:flex-row items-start md:items-center justify-between gap-6 shadow-lg">
           <div className="space-y-2 max-w-2xl">
-            <span className="inline-block text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-[#FF6B00] text-white">
+            <span className="inline-block text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-[#FF9F1C] text-white">
               Shop Local • Grow Local
             </span>
             <h2 className="text-2xl sm:text-3xl font-display font-extrabold">
@@ -706,7 +706,7 @@ export const CategoriesPage: React.FC = () => {
           </div>
           <Link
             to="/products"
-            className="shrink-0 inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[#FF6B00] hover:bg-[#E85F00] text-white font-semibold text-sm shadow-md transition-colors"
+            className="shrink-0 inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[#FF9F1C] hover:bg-[#E58C12] text-white font-semibold text-sm shadow-md transition-colors"
           >
             Start Shopping <ArrowRight className="w-4 h-4" />
           </Link>

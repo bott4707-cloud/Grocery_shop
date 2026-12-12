@@ -38,9 +38,9 @@ export const AdminCategoriesPage: React.FC = () => {
     <div className="grid lg:grid-cols-12 gap-6">
       <form
         onSubmit={handleAdd}
-        className="lg:col-span-4 bg-white rounded-2xl border border-slate-200 p-5 h-fit space-y-3"
+        className="lg:col-span-4 bg-white rounded-2xl border border-[#E4EBE6] p-5 h-fit space-y-3"
       >
-        <h3 className="font-display font-bold text-base text-[#10264A]">Add New Category</h3>
+        <h3 className="font-display font-bold text-base text-[#172B4D]">Add New Category</h3>
         <div>
           <label className="block text-xs font-semibold text-slate-600 mb-1">
             Category Name
@@ -51,7 +51,7 @@ export const AdminCategoriesPage: React.FC = () => {
             value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder="e.g., Pet Care & Supplies"
-            className="w-full border border-slate-200 rounded-xl px-3 py-2 text-sm"
+            className="w-full border border-[#E4EBE6] rounded-xl px-3 py-2 text-sm"
           />
         </div>
         <div>
@@ -60,18 +60,18 @@ export const AdminCategoriesPage: React.FC = () => {
             rows={2}
             value={description}
             onChange={(e) => setDescription(e.target.value)}
-            className="w-full border border-slate-200 rounded-xl px-3 py-2 text-sm"
+            className="w-full border border-[#E4EBE6] rounded-xl px-3 py-2 text-sm"
           />
         </div>
         <button
           type="submit"
-          className="w-full py-2.5 rounded-xl bg-[#0866E8] text-white text-xs font-semibold cursor-pointer"
+          className="w-full py-2.5 rounded-xl bg-[#168A55] text-white text-xs font-semibold cursor-pointer"
         >
           Create Category
         </button>
       </form>
 
-      <div className="lg:col-span-8 bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs">
+      <div className="lg:col-span-8 bg-white rounded-2xl border border-[#E4EBE6] overflow-hidden shadow-xs">
         <table className="w-full text-left text-xs sm:text-sm">
           <thead className="bg-slate-50 text-slate-500 text-xs uppercase">
             <tr>
@@ -84,7 +84,7 @@ export const AdminCategoriesPage: React.FC = () => {
           <tbody className="divide-y divide-slate-100">
             {categories.map((c) => (
               <tr key={c.id}>
-                <td className="px-5 py-3 font-semibold text-[#10264A]">{c.name}</td>
+                <td className="px-5 py-3 font-semibold text-[#172B4D]">{c.name}</td>
                 <td className="px-5 py-3 text-xs text-slate-500">
                   {c.subcategories.join(', ')}
                 </td>
@@ -119,16 +119,16 @@ export const AdminOrdersPage: React.FC = () => {
   return (
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 className="font-display font-bold text-lg text-[#10264A]">
+        <h2 className="font-display font-bold text-lg text-[#172B4D]">
           All Marketplace Orders ({filtered.length})
         </h2>
-        <div className="flex bg-white border border-slate-200 rounded-xl p-1 gap-1">
+        <div className="flex bg-white border border-[#E4EBE6] rounded-xl p-1 gap-1">
           {(['all', 'delivery', 'pickup'] as const).map((f) => (
             <button
               key={f}
               onClick={() => setFilter(f)}
               className={`px-3 py-1.5 rounded-lg text-xs font-semibold capitalize cursor-pointer ${
-                filter === f ? 'bg-[#0866E8] text-white' : 'text-slate-600'
+                filter === f ? 'bg-[#168A55] text-white' : 'text-slate-600'
               }`}
             >
               {f}
@@ -137,7 +137,7 @@ export const AdminOrdersPage: React.FC = () => {
         </div>
       </div>
 
-      <div className="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs">
+      <div className="bg-white rounded-2xl border border-[#E4EBE6] overflow-hidden shadow-xs">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs sm:text-sm">
             <thead className="bg-slate-50 text-slate-500 text-xs uppercase">
@@ -154,7 +154,7 @@ export const AdminOrdersPage: React.FC = () => {
               {filtered.map((o) => (
                 <tr key={o.id}>
                   <td className="px-5 py-3">
-                    <div className="font-semibold text-[#10264A]">{o.id}</div>
+                    <div className="font-semibold text-[#172B4D]">{o.id}</div>
                     <div className="text-[11px] text-slate-400">
                       {formatDateTime(o.createdAt)}
                     </div>
@@ -194,8 +194,8 @@ export const AdminAnalyticsPage: React.FC = () => {
 
   return (
     <div className="space-y-6">
-      <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs">
-        <h3 className="font-display font-bold text-base text-[#10264A] mb-4">
+      <div className="bg-white rounded-2xl border border-[#E4EBE6] p-6 shadow-xs">
+        <h3 className="font-display font-bold text-base text-[#172B4D] mb-4">
           Order Revenue by City (₹)
         </h3>
         <div className="h-72 w-full">
@@ -205,7 +205,7 @@ export const AdminAnalyticsPage: React.FC = () => {
               <XAxis dataKey="city" tick={{ fontSize: 12 }} />
               <YAxis tick={{ fontSize: 12 }} />
               <Tooltip />
-              <Bar dataKey="revenue" fill="#0866E8" radius={[6, 6, 0, 0]} />
+              <Bar dataKey="revenue" fill="#168A55" radius={[6, 6, 0, 0]} />
             </BarChart>
           </ResponsiveContainer>
         </div>
@@ -226,9 +226,9 @@ export const AdminSettingsPage: React.FC = () => {
   return (
     <form
       onSubmit={handleSave}
-      className="max-w-2xl bg-white rounded-2xl border border-slate-200 p-6 space-y-4 shadow-xs"
+      className="max-w-2xl bg-white rounded-2xl border border-[#E4EBE6] p-6 space-y-4 shadow-xs"
     >
-      <h2 className="font-display font-bold text-lg text-[#10264A]">Marketplace Settings</h2>
+      <h2 className="font-display font-bold text-lg text-[#172B4D]">Marketplace Settings</h2>
       <div className="grid sm:grid-cols-2 gap-4">
         <div>
           <label className="block text-xs font-semibold text-slate-600 mb-1">Site Name</label>
@@ -236,7 +236,7 @@ export const AdminSettingsPage: React.FC = () => {
             type="text"
             value={form.siteName}
             onChange={(e) => setForm({ ...form, siteName: e.target.value })}
-            className="w-full border border-slate-200 rounded-xl px-3.5 py-2 text-sm"
+            className="w-full border border-[#E4EBE6] rounded-xl px-3.5 py-2 text-sm"
           />
         </div>
         <div>
@@ -247,7 +247,7 @@ export const AdminSettingsPage: React.FC = () => {
             type="number"
             value={form.commissionRate}
             onChange={(e) => setForm({ ...form, commissionRate: Number(e.target.value) })}
-            className="w-full border border-slate-200 rounded-xl px-3.5 py-2 text-sm"
+            className="w-full border border-[#E4EBE6] rounded-xl px-3.5 py-2 text-sm"
           />
         </div>
       </div>
@@ -260,7 +260,7 @@ export const AdminSettingsPage: React.FC = () => {
             type="number"
             value={form.defaultDeliveryFee}
             onChange={(e) => setForm({ ...form, defaultDeliveryFee: Number(e.target.value) })}
-            className="w-full border border-slate-200 rounded-xl px-3.5 py-2 text-sm"
+            className="w-full border border-[#E4EBE6] rounded-xl px-3.5 py-2 text-sm"
           />
         </div>
         <div>
@@ -273,7 +273,7 @@ export const AdminSettingsPage: React.FC = () => {
             onChange={(e) =>
               setForm({ ...form, freeDeliveryThreshold: Number(e.target.value) })
             }
-            className="w-full border border-slate-200 rounded-xl px-3.5 py-2 text-sm"
+            className="w-full border border-[#E4EBE6] rounded-xl px-3.5 py-2 text-sm"
           />
         </div>
       </div>
@@ -309,7 +309,7 @@ export const AdminSettingsPage: React.FC = () => {
         </button>
         <button
           type="submit"
-          className="px-6 py-2.5 rounded-xl bg-[#0866E8] text-white text-sm font-semibold cursor-pointer"
+          className="px-6 py-2.5 rounded-xl bg-[#168A55] text-white text-sm font-semibold cursor-pointer"
         >
           Save Settings
         </button>
@@ -322,15 +322,15 @@ export const AdminAgreementsPage: React.FC = () => {
   const { agreements, acceptances } = useApp();
   return (
     <div className="space-y-6">
-      <div className="bg-white rounded-2xl border border-slate-200 p-5">
-        <h2 className="font-display font-bold text-lg text-[#10264A]">
+      <div className="bg-white rounded-2xl border border-[#E4EBE6] p-5">
+        <h2 className="font-display font-bold text-lg text-[#172B4D]">
           Agreement & Consent Records ({acceptances.length} recorded)
         </h2>
         <p className="text-xs text-slate-500">
           Demo-only consent log across {agreements.length} sample platform agreements.
         </p>
       </div>
-      <div className="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs">
+      <div className="bg-white rounded-2xl border border-[#E4EBE6] overflow-hidden shadow-xs">
         <table className="w-full text-left text-xs sm:text-sm">
           <thead className="bg-slate-50 text-slate-500 text-xs uppercase">
             <tr>
@@ -343,7 +343,7 @@ export const AdminAgreementsPage: React.FC = () => {
           <tbody className="divide-y divide-slate-100">
             {agreements.map((a) => (
               <tr key={a.id}>
-                <td className="px-5 py-3 font-semibold text-[#10264A]">{a.type}</td>
+                <td className="px-5 py-3 font-semibold text-[#172B4D]">{a.type}</td>
                 <td className="px-5 py-3">{a.version}</td>
                 <td className="px-5 py-3"><StatusBadge status={a.status} /></td>
                 <td className="px-5 py-3 text-slate-500">{a.effectiveDate}</td>
@@ -378,15 +378,15 @@ export const AdminSupportPage: React.FC = () => {
 
   return (
     <div className="space-y-6">
-      <div className="bg-white rounded-2xl border border-slate-200 p-5 space-y-4">
-        <h2 className="font-display font-bold text-lg text-[#10264A]">
+      <div className="bg-white rounded-2xl border border-[#E4EBE6] p-5 space-y-4">
+        <h2 className="font-display font-bold text-lg text-[#172B4D]">
           Support Tickets ({tickets.length})
         </h2>
         <div className="space-y-3">
           {tickets.map((t) => (
-            <div key={t.id} className="p-4 rounded-xl border border-slate-200 flex flex-wrap items-center justify-between gap-3">
+            <div key={t.id} className="p-4 rounded-xl border border-[#E4EBE6] flex flex-wrap items-center justify-between gap-3">
               <div>
-                <div className="font-bold text-sm text-[#10264A]">{t.id}: {t.subject}</div>
+                <div className="font-bold text-sm text-[#172B4D]">{t.id}: {t.subject}</div>
                 <div className="text-xs text-slate-500">{t.userName} • {t.category}</div>
               </div>
               <div className="flex items-center gap-2">
@@ -405,8 +405,8 @@ export const AdminSupportPage: React.FC = () => {
         </div>
       </div>
 
-      <div className="bg-white rounded-2xl border border-slate-200 p-5 space-y-4">
-        <h2 className="font-display font-bold text-lg text-[#10264A]">
+      <div className="bg-white rounded-2xl border border-[#E4EBE6] p-5 space-y-4">
+        <h2 className="font-display font-bold text-lg text-[#172B4D]">
           Coupons & Promotions ({coupons.length})
         </h2>
         <form onSubmit={handleAddCoupon} className="flex flex-wrap gap-2">
@@ -416,23 +416,23 @@ export const AdminSupportPage: React.FC = () => {
             value={code}
             onChange={(e) => setCode(e.target.value)}
             placeholder="Code (e.g. SAVE100)"
-            className="border border-slate-200 rounded-xl px-3 py-2 text-xs uppercase"
+            className="border border-[#E4EBE6] rounded-xl px-3 py-2 text-xs uppercase"
           />
           <input
             type="text"
             value={desc}
             onChange={(e) => setDesc(e.target.value)}
             placeholder="Description"
-            className="border border-slate-200 rounded-xl px-3 py-2 text-xs flex-1 min-w-[160px]"
+            className="border border-[#E4EBE6] rounded-xl px-3 py-2 text-xs flex-1 min-w-[160px]"
           />
           <input
             type="number"
             value={flat}
             onChange={(e) => setFlat(e.target.value)}
             placeholder="Discount ₹"
-            className="border border-slate-200 rounded-xl px-3 py-2 text-xs w-28"
+            className="border border-[#E4EBE6] rounded-xl px-3 py-2 text-xs w-28"
           />
-          <button type="submit" className="px-4 py-2 rounded-xl bg-[#0866E8] text-white text-xs font-semibold cursor-pointer">
+          <button type="submit" className="px-4 py-2 rounded-xl bg-[#168A55] text-white text-xs font-semibold cursor-pointer">
             Add Coupon
           </button>
         </form>

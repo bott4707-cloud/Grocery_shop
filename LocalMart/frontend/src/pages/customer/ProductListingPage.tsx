@@ -82,7 +82,7 @@ export const ProductListingPage: React.FC = () => {
     <div className="w-full px-4 sm:px-6 lg:px-8 py-8">
       <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
         <div>
-          <h1 className="text-2xl font-display font-bold text-[#10264A]">
+          <h1 className="text-2xl font-display font-bold text-[#172B4D]">
             {selectedCategory === 'All' ? 'All Local Products' : selectedCategory}
           </h1>
           <p className="text-xs sm:text-sm text-slate-500">
@@ -93,7 +93,7 @@ export const ProductListingPage: React.FC = () => {
         <div className="flex items-center gap-3">
           <button
             onClick={() => setShowFilters(!showFilters)}
-            className="lg:hidden inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-slate-700"
+            className="lg:hidden inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white border border-[#E4EBE6] text-xs font-semibold text-slate-700"
           >
             <SlidersHorizontal className="w-4 h-4" /> Filters
           </button>
@@ -101,7 +101,7 @@ export const ProductListingPage: React.FC = () => {
           <select
             value={sortBy}
             onChange={(e) => setSortBy(e.target.value)}
-            className="bg-white border border-slate-200 rounded-xl px-3.5 py-2 text-xs sm:text-sm font-medium text-slate-700 focus:outline-none focus:border-[#0866E8]"
+            className="bg-white border border-[#E4EBE6] rounded-xl px-3.5 py-2 text-xs sm:text-sm font-medium text-slate-700 focus:outline-none focus:border-[#168A55]"
           >
             <option value="featured">Sort: Featured</option>
             <option value="price-asc">Price: Low to High</option>
@@ -115,12 +115,12 @@ export const ProductListingPage: React.FC = () => {
       <div className="grid lg:grid-cols-12 gap-6">
         {/* Sidebar Filters */}
         <aside
-          className={`lg:col-span-3 space-y-5 bg-white rounded-2xl border border-slate-200 p-5 h-fit ${
+          className={`lg:col-span-3 space-y-5 bg-white rounded-2xl border border-[#E4EBE6] p-5 h-fit ${
             showFilters ? 'block' : 'hidden lg:block'
           }`}
         >
           <div className="flex items-center justify-between">
-            <h2 className="font-display font-bold text-sm text-[#10264A]">Filters</h2>
+            <h2 className="font-display font-bold text-sm text-[#172B4D]">Filters</h2>
             <button
               onClick={() => {
                 setSelectedCategory('All');
@@ -128,7 +128,7 @@ export const ProductListingPage: React.FC = () => {
                 setMaxPrice(6000);
                 setOnlyDeals(false);
               }}
-              className="text-xs text-[#0866E8] font-semibold hover:underline cursor-pointer"
+              className="text-xs text-[#168A55] font-semibold hover:underline cursor-pointer"
             >
               Reset
             </button>
@@ -146,7 +146,7 @@ export const ProductListingPage: React.FC = () => {
                 }}
                 className={`w-full text-left px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer ${
                   selectedCategory === 'All'
-                    ? 'bg-blue-50 text-[#0866E8] font-semibold'
+                    ? 'bg-emerald-50 text-[#168A55] font-semibold'
                     : 'text-slate-600 hover:bg-slate-50'
                 }`}
               >
@@ -163,7 +163,7 @@ export const ProductListingPage: React.FC = () => {
                     }}
                     className={`w-full text-left px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer ${
                       selectedCategory === cat.name
-                        ? 'bg-blue-50 text-[#0866E8] font-semibold'
+                        ? 'bg-emerald-50 text-[#168A55] font-semibold'
                         : 'text-slate-600 hover:bg-slate-50'
                     }`}
                   >
@@ -181,7 +181,7 @@ export const ProductListingPage: React.FC = () => {
               <select
                 value={selectedSub}
                 onChange={(e) => setSelectedSub(e.target.value)}
-                className="w-full border border-slate-200 rounded-xl px-3 py-2 text-xs"
+                className="w-full border border-[#E4EBE6] rounded-xl px-3 py-2 text-xs"
               >
                 <option value="All">All Subcategories</option>
                 {availableSubs.map((s) => (
@@ -196,7 +196,7 @@ export const ProductListingPage: React.FC = () => {
           <div>
             <div className="flex items-center justify-between text-xs font-semibold text-slate-600 mb-2">
               <span>Max Price</span>
-              <span className="text-[#0866E8]">₹{maxPrice.toLocaleString('en-IN')}</span>
+              <span className="text-[#168A55]">₹{maxPrice.toLocaleString('en-IN')}</span>
             </div>
             <input
               type="range"
@@ -205,7 +205,7 @@ export const ProductListingPage: React.FC = () => {
               step={100}
               value={maxPrice}
               onChange={(e) => setMaxPrice(Number(e.target.value))}
-              className="w-full accent-[#0866E8]"
+              className="w-full accent-[#168A55]"
             />
           </div>
 
@@ -214,7 +214,7 @@ export const ProductListingPage: React.FC = () => {
               type="checkbox"
               checked={onlyDeals}
               onChange={(e) => setOnlyDeals(e.target.checked)}
-              className="rounded accent-[#FF6B00]"
+              className="rounded accent-[#FF9F1C]"
             />
             Top Deals & Discounts Only
           </label>
@@ -222,7 +222,7 @@ export const ProductListingPage: React.FC = () => {
           {showFilters && (
             <button
               onClick={() => setShowFilters(false)}
-              className="lg:hidden w-full py-2 rounded-xl bg-[#10264A] text-white text-xs font-semibold flex items-center justify-center gap-1"
+              className="lg:hidden w-full py-2 rounded-xl bg-[#172B4D] text-white text-xs font-semibold flex items-center justify-center gap-1"
             >
               <X className="w-4 h-4" /> Apply Filters
             </button>
@@ -232,8 +232,8 @@ export const ProductListingPage: React.FC = () => {
         {/* Product Grid */}
         <div className="lg:col-span-9">
           {filtered.length === 0 ? (
-            <div className="bg-white rounded-2xl border border-slate-200 p-12 text-center space-y-3">
-              <div className="text-lg font-bold text-[#10264A]">No products match your filters</div>
+            <div className="bg-white rounded-2xl border border-[#E4EBE6] p-12 text-center space-y-3">
+              <div className="text-lg font-bold text-[#172B4D]">No products match your filters</div>
               <p className="text-sm text-slate-500">
                 Try clearing your category or price filters to view more local items.
               </p>

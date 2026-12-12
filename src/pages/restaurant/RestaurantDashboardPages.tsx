@@ -15,9 +15,9 @@ export const RestaurantOverviewPage: React.FC = () => {
 
   return (
     <div className="space-y-6">
-      <div className="bg-white rounded-2xl border border-slate-200 p-5 flex flex-wrap items-center justify-between gap-4">
+      <div className="bg-white rounded-2xl border border-[#E4EBE6] p-5 flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h2 className="text-xl font-display font-bold text-[#10264A]">{rest.name}</h2>
+          <h2 className="text-xl font-display font-bold text-[#172B4D]">{rest.name}</h2>
           <p className="text-xs text-slate-500">
             {rest.cuisines.join(' • ')} • {rest.area}, {rest.city} • {rest.openHours}
           </p>
@@ -25,13 +25,13 @@ export const RestaurantOverviewPage: React.FC = () => {
         <div className="flex gap-2">
           <Link
             to="/restaurant/menu"
-            className="px-4 py-2 rounded-xl bg-[#0866E8] text-white text-xs font-semibold"
+            className="px-4 py-2 rounded-xl bg-[#168A55] text-white text-xs font-semibold"
           >
             Manage Menu ({myMenu.length})
           </Link>
           <Link
             to="/restaurant/agreements"
-            className="px-4 py-2 rounded-xl border border-slate-200 text-xs font-semibold text-[#10264A]"
+            className="px-4 py-2 rounded-xl border border-[#E4EBE6] text-xs font-semibold text-[#172B4D]"
           >
             Partner Agreement
           </Link>
@@ -39,19 +39,19 @@ export const RestaurantOverviewPage: React.FC = () => {
       </div>
 
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="bg-white rounded-2xl border border-slate-200 p-4">
+        <div className="bg-white rounded-2xl border border-[#E4EBE6] p-4">
           <div className="text-xs text-slate-500">Menu Dishes</div>
-          <div className="text-2xl font-display font-extrabold text-[#10264A] mt-1">{myMenu.length}</div>
+          <div className="text-2xl font-display font-extrabold text-[#172B4D] mt-1">{myMenu.length}</div>
         </div>
-        <div className="bg-white rounded-2xl border border-slate-200 p-4">
+        <div className="bg-white rounded-2xl border border-[#E4EBE6] p-4">
           <div className="text-xs text-slate-500">Food Orders</div>
-          <div className="text-2xl font-display font-extrabold text-[#0866E8] mt-1">{myOrders.length}</div>
+          <div className="text-2xl font-display font-extrabold text-[#168A55] mt-1">{myOrders.length}</div>
         </div>
-        <div className="bg-white rounded-2xl border border-slate-200 p-4">
+        <div className="bg-white rounded-2xl border border-[#E4EBE6] p-4">
           <div className="text-xs text-slate-500">Demo Revenue</div>
           <div className="text-2xl font-display font-extrabold text-emerald-700 mt-1">{formatINR(revenue)}</div>
         </div>
-        <div className="bg-white rounded-2xl border border-slate-200 p-4">
+        <div className="bg-white rounded-2xl border border-[#E4EBE6] p-4">
           <div className="text-xs text-slate-500">Kitchen Rating</div>
           <div className="text-2xl font-display font-extrabold text-amber-600 mt-1 flex items-center gap-1">
             {rest.rating} <Star className="w-5 h-5 fill-current" />
@@ -94,10 +94,10 @@ export const RestaurantMenuPage: React.FC = () => {
     <div className="grid lg:grid-cols-12 gap-6 items-start">
       <form
         onSubmit={handleAdd}
-        className="lg:col-span-4 bg-white rounded-2xl border border-slate-200 p-5 space-y-3"
+        className="lg:col-span-4 bg-white rounded-2xl border border-[#E4EBE6] p-5 space-y-3"
       >
-        <h3 className="font-display font-bold text-base text-[#10264A] flex items-center gap-2">
-          <PlusCircle className="w-4 h-4 text-[#0866E8]" /> Add Food Item
+        <h3 className="font-display font-bold text-base text-[#172B4D] flex items-center gap-2">
+          <PlusCircle className="w-4 h-4 text-[#168A55]" /> Add Food Item
         </h3>
         <div>
           <label className="block text-xs font-semibold text-slate-600 mb-1">Dish Name *</label>
@@ -107,7 +107,7 @@ export const RestaurantMenuPage: React.FC = () => {
             value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder="e.g., Paneer Tikka Roll"
-            className="w-full border border-slate-200 rounded-xl px-3 py-2 text-sm"
+            className="w-full border border-[#E4EBE6] rounded-xl px-3 py-2 text-sm"
           />
         </div>
         <div className="grid grid-cols-2 gap-3">
@@ -117,7 +117,7 @@ export const RestaurantMenuPage: React.FC = () => {
               type="text"
               value={category}
               onChange={(e) => setCategory(e.target.value)}
-              className="w-full border border-slate-200 rounded-xl px-3 py-2 text-sm"
+              className="w-full border border-[#E4EBE6] rounded-xl px-3 py-2 text-sm"
             />
           </div>
           <div>
@@ -126,7 +126,7 @@ export const RestaurantMenuPage: React.FC = () => {
               type="number"
               value={price}
               onChange={(e) => setPrice(e.target.value)}
-              className="w-full border border-slate-200 rounded-xl px-3 py-2 text-sm"
+              className="w-full border border-[#E4EBE6] rounded-xl px-3 py-2 text-sm"
             />
           </div>
         </div>
@@ -141,21 +141,21 @@ export const RestaurantMenuPage: React.FC = () => {
         </label>
         <button
           type="submit"
-          className="w-full py-2.5 rounded-xl bg-[#0866E8] text-white text-xs font-semibold cursor-pointer"
+          className="w-full py-2.5 rounded-xl bg-[#168A55] text-white text-xs font-semibold cursor-pointer"
         >
           Add to Menu
         </button>
       </form>
 
-      <div className="lg:col-span-8 bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs">
-        <div className="px-5 py-4 border-b border-slate-100 font-display font-bold text-base text-[#10264A] flex items-center gap-2">
-          <UtensilsCrossed className="w-4 h-4 text-[#FF6B00]" /> Kitchen Menu ({myMenu.length})
+      <div className="lg:col-span-8 bg-white rounded-2xl border border-[#E4EBE6] overflow-hidden shadow-xs">
+        <div className="px-5 py-4 border-b border-slate-100 font-display font-bold text-base text-[#172B4D] flex items-center gap-2">
+          <UtensilsCrossed className="w-4 h-4 text-[#FF9F1C]" /> Kitchen Menu ({myMenu.length})
         </div>
         <div className="divide-y divide-slate-100">
           {myMenu.map((item) => (
             <div key={item.id} className="p-4 flex items-center justify-between gap-4">
               <div>
-                <div className="font-bold text-sm text-[#10264A]">{item.name}</div>
+                <div className="font-bold text-sm text-[#172B4D]">{item.name}</div>
                 <div className="text-xs text-slate-500">
                   {item.category} • {item.isVeg ? 'Veg' : 'Non-Veg'} • {formatINR(item.price)}
                 </div>
@@ -192,8 +192,8 @@ export const RestaurantOrdersPage: React.FC = () => {
 
   return (
     <div className="space-y-4">
-      <div className="bg-white rounded-2xl border border-slate-200 p-5">
-        <h2 className="font-display font-bold text-lg text-[#10264A]">
+      <div className="bg-white rounded-2xl border border-[#E4EBE6] p-5">
+        <h2 className="font-display font-bold text-lg text-[#172B4D]">
           Incoming Kitchen Orders ({foodOrders.length})
         </h2>
         <p className="text-xs text-slate-500">
@@ -202,18 +202,18 @@ export const RestaurantOrdersPage: React.FC = () => {
       </div>
 
       {foodOrders.length === 0 ? (
-        <div className="bg-white rounded-2xl border border-slate-200 p-10 text-center text-sm text-slate-500">
+        <div className="bg-white rounded-2xl border border-[#E4EBE6] p-10 text-center text-sm text-slate-500">
           No food orders yet. Place a demo order from the Food section to test kitchen workflow!
         </div>
       ) : (
         foodOrders.map((o) => (
-          <div key={o.id} className="bg-white rounded-2xl border border-slate-200 p-5 space-y-3">
+          <div key={o.id} className="bg-white rounded-2xl border border-[#E4EBE6] p-5 space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2">
-                <span className="font-bold text-sm text-[#10264A]">{o.id}</span>
+                <span className="font-bold text-sm text-[#172B4D]">{o.id}</span>
                 <StatusBadge status={o.status} />
               </div>
-              <span className="font-bold text-sm text-[#10264A]">{formatINR(o.total)}</span>
+              <span className="font-bold text-sm text-[#172B4D]">{formatINR(o.total)}</span>
             </div>
             <div className="text-xs text-slate-600">
               {o.items.map((i) => `${i.quantity}× ${i.productName}`).join(', ')}
@@ -229,7 +229,7 @@ export const RestaurantOrdersPage: React.FC = () => {
                   </button>
                   <button
                     onClick={() => updateOrderStatus(o.id, 'Confirmed', 'Accepted by kitchen')}
-                    className="px-3.5 py-1.5 rounded-xl bg-[#0866E8] text-white text-xs font-semibold cursor-pointer"
+                    className="px-3.5 py-1.5 rounded-xl bg-[#168A55] text-white text-xs font-semibold cursor-pointer"
                   >
                     Accept Order
                   </button>
@@ -238,7 +238,7 @@ export const RestaurantOrdersPage: React.FC = () => {
               {o.status === 'Confirmed' && (
                 <button
                   onClick={() => updateOrderStatus(o.id, 'Preparing', 'Chef preparing order')}
-                  className="px-3.5 py-1.5 rounded-xl bg-[#FF6B00] text-white text-xs font-semibold cursor-pointer"
+                  className="px-3.5 py-1.5 rounded-xl bg-[#FF9F1C] text-white text-xs font-semibold cursor-pointer"
                 >
                   Start Preparing
                 </button>
@@ -261,11 +261,11 @@ export const RestaurantOrdersPage: React.FC = () => {
 
 export const RestaurantAgreementsPage: React.FC = () => {
   return (
-    <div className="bg-white rounded-2xl border border-slate-200 p-6 space-y-4">
+    <div className="bg-white rounded-2xl border border-[#E4EBE6] p-6 space-y-4">
       <div className="flex items-center gap-3">
-        <FileText className="w-6 h-6 text-[#0866E8]" />
+        <FileText className="w-6 h-6 text-[#168A55]" />
         <div>
-          <h2 className="font-display font-bold text-lg text-[#10264A]">
+          <h2 className="font-display font-bold text-lg text-[#172B4D]">
             Restaurant Partner Agreement
           </h2>
           <p className="text-xs text-slate-500">
@@ -275,7 +275,7 @@ export const RestaurantAgreementsPage: React.FC = () => {
       </div>
       <Link
         to="/agreements/agr-restaurant"
-        className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#0866E8] text-white text-xs font-semibold"
+        className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#168A55] text-white text-xs font-semibold"
       >
         <CheckCircle2 className="w-4 h-4" /> Open Restaurant Partner Agreement
       </Link>

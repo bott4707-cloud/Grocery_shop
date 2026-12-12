@@ -5,7 +5,7 @@ import { Footer } from './Footer';
 
 export const CustomerLayout: React.FC = () => {
   return (
-    <div className="min-h-screen flex flex-col bg-[#F4F6F9]">
+    <div className="min-h-screen flex flex-col bg-[#F7F9F7]">
       <Navbar />
       <main className="flex-1">
         <Outlet />

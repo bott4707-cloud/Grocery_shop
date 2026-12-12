@@ -27,13 +27,13 @@ export const AdminSellersPage: React.FC = () => {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search shops or city..."
-            className="w-full bg-white border border-slate-200 rounded-xl pl-10 pr-3.5 py-2 text-sm"
+            className="w-full bg-white border border-[#E4EBE6] rounded-xl pl-10 pr-3.5 py-2 text-sm"
           />
         </div>
         <select
           value={statusFilter}
           onChange={(e) => setStatusFilter(e.target.value)}
-          className="bg-white border border-slate-200 rounded-xl px-3.5 py-2 text-xs font-semibold"
+          className="bg-white border border-[#E4EBE6] rounded-xl px-3.5 py-2 text-xs font-semibold"
         >
           <option value="All">All Statuses</option>
           <option value="Active">Active</option>
@@ -41,7 +41,7 @@ export const AdminSellersPage: React.FC = () => {
         </select>
       </div>
 
-      <div className="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs">
+      <div className="bg-white rounded-2xl border border-[#E4EBE6] overflow-hidden shadow-xs">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs sm:text-sm">
             <thead className="bg-slate-50 text-slate-500 text-xs uppercase">
@@ -57,7 +57,7 @@ export const AdminSellersPage: React.FC = () => {
             <tbody className="divide-y divide-slate-100">
               {filtered.map((s) => (
                 <tr key={s.id}>
-                  <td className="px-5 py-3 font-semibold text-[#10264A]">
+                  <td className="px-5 py-3 font-semibold text-[#172B4D]">
                     <div>{s.name}</div>
                     <div className="text-[11px] text-slate-400 font-normal">{s.category}</div>
                   </td>
@@ -68,7 +68,7 @@ export const AdminSellersPage: React.FC = () => {
                       onClick={() => toggleStoreVerification(s.id)}
                       className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold cursor-pointer ${
                         s.isVerified
-                          ? 'bg-blue-50 text-[#0866E8]'
+                          ? 'bg-emerald-50 text-[#168A55]'
                           : 'bg-slate-100 text-slate-500'
                       }`}
                     >
@@ -108,8 +108,8 @@ export const AdminApplicationsPage: React.FC = () => {
 
   return (
     <div className="space-y-4">
-      <div className="bg-white rounded-2xl border border-slate-200 p-5">
-        <h2 className="font-display font-bold text-lg text-[#10264A]">
+      <div className="bg-white rounded-2xl border border-[#E4EBE6] p-5">
+        <h2 className="font-display font-bold text-lg text-[#172B4D]">
           Seller Onboarding Applications
         </h2>
         <p className="text-xs text-slate-500">
@@ -121,7 +121,7 @@ export const AdminApplicationsPage: React.FC = () => {
         {applications.map((app) => (
           <div
             key={app.id}
-            className="bg-white rounded-2xl border border-slate-200 p-5 space-y-4 shadow-xs"
+            className="bg-white rounded-2xl border border-[#E4EBE6] p-5 space-y-4 shadow-xs"
           >
             <div className="flex items-start justify-between gap-3">
               <div className="flex items-center gap-3">
@@ -131,10 +131,10 @@ export const AdminApplicationsPage: React.FC = () => {
                   onError={(e) => {
                     (e.currentTarget as HTMLImageElement).src = makeSvgFallback(app.shopName);
                   }}
-                  className="w-12 h-12 rounded-xl object-cover border border-slate-200"
+                  className="w-12 h-12 rounded-xl object-cover border border-[#E4EBE6]"
                 />
                 <div>
-                  <h3 className="font-bold text-sm text-[#10264A]">{app.shopName}</h3>
+                  <h3 className="font-bold text-sm text-[#172B4D]">{app.shopName}</h3>
                   <div className="text-xs text-slate-500">
                     Owner: {app.ownerName} • {app.city}
                   </div>
@@ -198,11 +198,11 @@ export const AdminCustomersPage: React.FC = () => {
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           placeholder="Search customers..."
-          className="w-full bg-white border border-slate-200 rounded-xl pl-10 pr-3.5 py-2 text-sm"
+          className="w-full bg-white border border-[#E4EBE6] rounded-xl pl-10 pr-3.5 py-2 text-sm"
         />
       </div>
 
-      <div className="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs">
+      <div className="bg-white rounded-2xl border border-[#E4EBE6] overflow-hidden shadow-xs">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs sm:text-sm">
             <thead className="bg-slate-50 text-slate-500 text-xs uppercase">
@@ -219,7 +219,7 @@ export const AdminCustomersPage: React.FC = () => {
               {filtered.map((c) => (
                 <tr key={c.id}>
                   <td className="px-5 py-3">
-                    <div className="font-semibold text-[#10264A]">{c.name}</div>
+                    <div className="font-semibold text-[#172B4D]">{c.name}</div>
                     <div className="text-[11px] text-slate-400">{c.email}</div>
                   </td>
                   <td className="px-5 py-3">{c.city}</td>
@@ -278,11 +278,11 @@ export const AdminProductsPage: React.FC = () => {
             setPage(1);
           }}
           placeholder="Search products or shop..."
-          className="w-full bg-white border border-slate-200 rounded-xl pl-10 pr-3.5 py-2 text-sm"
+          className="w-full bg-white border border-[#E4EBE6] rounded-xl pl-10 pr-3.5 py-2 text-sm"
         />
       </div>
 
-      <div className="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs">
+      <div className="bg-white rounded-2xl border border-[#E4EBE6] overflow-hidden shadow-xs">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs sm:text-sm">
             <thead className="bg-slate-50 text-slate-500 text-xs uppercase">
@@ -297,7 +297,7 @@ export const AdminProductsPage: React.FC = () => {
             <tbody className="divide-y divide-slate-100">
               {slice.map((p) => (
                 <tr key={p.id}>
-                  <td className="px-5 py-3 font-semibold text-[#10264A]">{p.name}</td>
+                  <td className="px-5 py-3 font-semibold text-[#172B4D]">{p.name}</td>
                   <td className="px-5 py-3 text-slate-600">{p.storeName}</td>
                   <td className="px-5 py-3 font-bold">{formatINR(p.sellingPrice)}</td>
                   <td className="px-5 py-3">
@@ -334,14 +334,14 @@ export const AdminProductsPage: React.FC = () => {
             <button
               disabled={page <= 1}
               onClick={() => setPage((p) => p - 1)}
-              className="px-3 py-1 rounded-lg border border-slate-200 disabled:opacity-40 cursor-pointer"
+              className="px-3 py-1 rounded-lg border border-[#E4EBE6] disabled:opacity-40 cursor-pointer"
             >
               Prev
             </button>
             <button
               disabled={page >= totalPages}
               onClick={() => setPage((p) => p + 1)}
-              className="px-3 py-1 rounded-lg border border-slate-200 disabled:opacity-40 cursor-pointer"
+              className="px-3 py-1 rounded-lg border border-[#E4EBE6] disabled:opacity-40 cursor-pointer"
             >
               Next
             </button>
@@ -357,8 +357,8 @@ export const AdminReportsPage: React.FC = () => {
 
   return (
     <div className="space-y-4">
-      <div className="bg-white rounded-2xl border border-slate-200 p-5">
-        <h2 className="font-display font-bold text-lg text-[#10264A]">Product Reports</h2>
+      <div className="bg-white rounded-2xl border border-[#E4EBE6] p-5">
+        <h2 className="font-display font-bold text-lg text-[#172B4D]">Product Reports</h2>
         <p className="text-xs text-slate-500">
           Review customer flags and suspend non-compliant listings.
         </p>
@@ -368,11 +368,11 @@ export const AdminReportsPage: React.FC = () => {
         {reports.map((rep) => (
           <div
             key={rep.id}
-            className="bg-white rounded-2xl border border-slate-200 p-5 flex flex-wrap items-center justify-between gap-4 shadow-xs"
+            className="bg-white rounded-2xl border border-[#E4EBE6] p-5 flex flex-wrap items-center justify-between gap-4 shadow-xs"
           >
             <div className="space-y-1">
               <div className="flex items-center gap-2">
-                <span className="font-bold text-sm text-[#10264A]">{rep.productName}</span>
+                <span className="font-bold text-sm text-[#172B4D]">{rep.productName}</span>
                 <StatusBadge status={rep.status} />
               </div>
               <div className="text-xs text-slate-500">
@@ -387,7 +387,7 @@ export const AdminReportsPage: React.FC = () => {
               <div className="flex flex-wrap gap-2">
                 <button
                   onClick={() => resolveReport(rep.id, 'Dismissed')}
-                  className="px-3.5 py-2 rounded-xl border border-slate-200 text-xs font-semibold cursor-pointer"
+                  className="px-3.5 py-2 rounded-xl border border-[#E4EBE6] text-xs font-semibold cursor-pointer"
                 >
                   Dismiss
                 </button>

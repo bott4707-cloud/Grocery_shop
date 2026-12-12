@@ -15,13 +15,13 @@ export const DeliveryOverviewPage: React.FC = () => {
 
   return (
     <div className="space-y-6">
-      <div className="bg-white rounded-2xl border border-slate-200 p-5 flex flex-wrap items-center justify-between gap-4">
+      <div className="bg-white rounded-2xl border border-[#E4EBE6] p-5 flex flex-wrap items-center justify-between gap-4">
         <div className="flex items-center gap-3">
-          <div className="w-12 h-12 rounded-2xl bg-blue-50 text-[#0866E8] flex items-center justify-center">
+          <div className="w-12 h-12 rounded-2xl bg-emerald-50 text-[#168A55] flex items-center justify-center">
             <Bike className="w-6 h-6" />
           </div>
           <div>
-            <h2 className="font-display font-bold text-lg text-[#10264A]">
+            <h2 className="font-display font-bold text-lg text-[#172B4D]">
               Ramesh Gowda — Delivery Partner
             </h2>
             <p className="text-xs text-slate-500">Ather 450X EV • KA-03-EV-4821 • Bengaluru Zone</p>
@@ -41,22 +41,22 @@ export const DeliveryOverviewPage: React.FC = () => {
       </div>
 
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="bg-white rounded-2xl border border-slate-200 p-4">
+        <div className="bg-white rounded-2xl border border-[#E4EBE6] p-4">
           <div className="text-xs text-slate-500">Assigned / Active Tasks</div>
-          <div className="text-2xl font-display font-extrabold text-[#0866E8] mt-1">{active.length}</div>
+          <div className="text-2xl font-display font-extrabold text-[#168A55] mt-1">{active.length}</div>
         </div>
-        <div className="bg-white rounded-2xl border border-slate-200 p-4">
+        <div className="bg-white rounded-2xl border border-[#E4EBE6] p-4">
           <div className="text-xs text-slate-500">Completed Deliveries</div>
           <div className="text-2xl font-display font-extrabold text-emerald-700 mt-1">{completed.length}</div>
         </div>
-        <div className="bg-white rounded-2xl border border-slate-200 p-4">
+        <div className="bg-white rounded-2xl border border-[#E4EBE6] p-4">
           <div className="text-xs text-slate-500">Demo Earnings</div>
-          <div className="text-2xl font-display font-extrabold text-[#10264A] mt-1 flex items-center gap-1">
+          <div className="text-2xl font-display font-extrabold text-[#172B4D] mt-1 flex items-center gap-1">
             <IndianRupee className="w-5 h-5 text-emerald-600" />
             {demoEarnings}
           </div>
         </div>
-        <div className="bg-white rounded-2xl border border-slate-200 p-4">
+        <div className="bg-white rounded-2xl border border-[#E4EBE6] p-4">
           <div className="text-xs text-slate-500">Partner Rating</div>
           <div className="text-2xl font-display font-extrabold text-amber-600 mt-1">4.9 ★</div>
         </div>
@@ -96,8 +96,8 @@ export const DeliveryTasksPage: React.FC<{ historyOnly?: boolean }> = ({ history
 
   return (
     <div className="space-y-4">
-      <div className="bg-white rounded-2xl border border-slate-200 p-5">
-        <h2 className="font-display font-bold text-lg text-[#10264A]">
+      <div className="bg-white rounded-2xl border border-[#E4EBE6] p-5">
+        <h2 className="font-display font-bold text-lg text-[#172B4D]">
           {historyOnly ? `Delivery History (${tasks.length})` : `Active Delivery Tasks (${tasks.length})`}
         </h2>
         <p className="text-xs text-slate-500">
@@ -106,13 +106,13 @@ export const DeliveryTasksPage: React.FC<{ historyOnly?: boolean }> = ({ history
       </div>
 
       {tasks.map((order) => (
-        <div key={order.id} className="bg-white rounded-2xl border border-slate-200 p-5 space-y-3 shadow-xs">
+        <div key={order.id} className="bg-white rounded-2xl border border-[#E4EBE6] p-5 space-y-3 shadow-xs">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2">
-              <span className="font-bold text-sm text-[#10264A]">{order.id}</span>
+              <span className="font-bold text-sm text-[#172B4D]">{order.id}</span>
               <StatusBadge status={order.status} />
             </div>
-            <span className="font-bold text-sm text-[#10264A]">{formatINR(order.total)}</span>
+            <span className="font-bold text-sm text-[#172B4D]">{formatINR(order.total)}</span>
           </div>
 
           <div className="grid sm:grid-cols-2 gap-3 text-xs text-slate-600 bg-slate-50 p-3 rounded-xl">
@@ -120,7 +120,7 @@ export const DeliveryTasksPage: React.FC<{ historyOnly?: boolean }> = ({ history
               <strong>Pickup From:</strong> {order.storeName}
             </div>
             <div className="flex items-start gap-1">
-              <MapPin className="w-3.5 h-3.5 text-[#0866E8] shrink-0 mt-0.5" />
+              <MapPin className="w-3.5 h-3.5 text-[#168A55] shrink-0 mt-0.5" />
               <span>
                 <strong>Drop to {order.customerName}:</strong> {order.shippingAddress}
               </span>
@@ -134,7 +134,7 @@ export const DeliveryTasksPage: React.FC<{ historyOnly?: boolean }> = ({ history
                   onClick={() =>
                     updateOrderStatus(order.id, 'Dispatched', 'Rider accepted & marked Out for Delivery')
                   }
-                  className="px-4 py-2 rounded-xl bg-[#0866E8] text-white text-xs font-semibold cursor-pointer"
+                  className="px-4 py-2 rounded-xl bg-[#168A55] text-white text-xs font-semibold cursor-pointer"
                 >
                   Accept & Mark Out for Delivery
                 </button>
@@ -180,7 +180,7 @@ export const DeliveryTasksPage: React.FC<{ historyOnly?: boolean }> = ({ history
               required
               value={enteredOtp}
               onChange={(e) => setEnteredOtp(e.target.value)}
-              className="w-full border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm font-mono"
+              className="w-full border border-[#E4EBE6] rounded-xl px-3.5 py-2.5 text-sm font-mono"
             />
             <button
               type="submit"
@@ -197,7 +197,7 @@ export const DeliveryTasksPage: React.FC<{ historyOnly?: boolean }> = ({ history
           <select
             value={failReason}
             onChange={(e) => setFailReason(e.target.value)}
-            className="w-full border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs"
+            className="w-full border border-[#E4EBE6] rounded-xl px-3.5 py-2.5 text-xs"
           >
             <option>Customer unavailable at doorstep</option>
             <option>Incorrect or incomplete address</option>

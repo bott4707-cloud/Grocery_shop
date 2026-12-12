@@ -14,8 +14,8 @@ export const StoreDetailsPage: React.FC = () => {
   if (!store) {
     return (
       <div className="max-w-4xl mx-auto px-4 py-16 text-center space-y-3">
-        <h1 className="text-2xl font-display font-bold text-[#10264A]">Store not found</h1>
-        <Link to="/" className="text-sm font-semibold text-[#0866E8] hover:underline">
+        <h1 className="text-2xl font-display font-bold text-[#172B4D]">Store not found</h1>
+        <Link to="/" className="text-sm font-semibold text-[#168A55] hover:underline">
           ← Return Home
         </Link>
       </div>
@@ -30,7 +30,7 @@ export const StoreDetailsPage: React.FC = () => {
   return (
     <div className="w-full px-4 sm:px-6 lg:px-8 py-8 space-y-8">
       {/* Store Banner Header */}
-      <div className="bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-xs">
+      <div className="bg-white rounded-3xl border border-[#E4EBE6] overflow-hidden shadow-xs">
         <div className="h-44 sm:h-56 bg-slate-200 relative">
           <img
             src={store.banner}
@@ -53,11 +53,11 @@ export const StoreDetailsPage: React.FC = () => {
             />
             <div className="space-y-1">
               <div className="flex flex-wrap items-center gap-2">
-                <h1 className="text-2xl sm:text-3xl font-display font-bold text-[#10264A]">
+                <h1 className="text-2xl sm:text-3xl font-display font-bold text-[#172B4D]">
                   {store.name}
                 </h1>
                 {store.isVerified && (
-                  <span className="inline-flex items-center gap-1 bg-blue-50 text-[#0866E8] text-xs font-bold px-2.5 py-0.5 rounded-full">
+                  <span className="inline-flex items-center gap-1 bg-emerald-50 text-[#168A55] text-xs font-bold px-2.5 py-0.5 rounded-full">
                     <BadgeCheck className="w-3.5 h-3.5" /> Verified Seller
                   </span>
                 )}
@@ -65,10 +65,10 @@ export const StoreDetailsPage: React.FC = () => {
               <p className="text-sm text-slate-600 max-w-2xl">{store.description}</p>
               <div className="flex flex-wrap items-center gap-4 text-xs text-slate-500 pt-1">
                 <span className="flex items-center gap-1">
-                  <MapPin className="w-3.5 h-3.5 text-[#FF6B00]" /> {store.address}, {store.city}
+                  <MapPin className="w-3.5 h-3.5 text-[#FF9F1C]" /> {store.address}, {store.city}
                 </span>
                 <span className="flex items-center gap-1">
-                  <Clock className="w-3.5 h-3.5 text-[#0866E8]" /> {store.openHours}
+                  <Clock className="w-3.5 h-3.5 text-[#168A55]" /> {store.openHours}
                 </span>
                 <span className="flex items-center gap-1">
                   <Phone className="w-3.5 h-3.5 text-emerald-600" /> {store.phone}
@@ -98,7 +98,7 @@ export const StoreDetailsPage: React.FC = () => {
 
       {/* Store Products */}
       <section className="space-y-4">
-        <h2 className="text-xl font-display font-bold text-[#10264A]">
+        <h2 className="text-xl font-display font-bold text-[#172B4D]">
           Products from {store.name} ({storeProducts.length})
         </h2>
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
@@ -111,14 +111,14 @@ export const StoreDetailsPage: React.FC = () => {
       {/* Store Reviews */}
       {storeReviews.length > 0 && (
         <section className="space-y-4">
-          <h2 className="text-xl font-display font-bold text-[#10264A]">
+          <h2 className="text-xl font-display font-bold text-[#172B4D]">
             Recent Shop Reviews
           </h2>
           <div className="grid md:grid-cols-2 gap-4">
             {storeReviews.map((rev) => (
-              <div key={rev.id} className="bg-white rounded-2xl border border-slate-200 p-5 space-y-2">
+              <div key={rev.id} className="bg-white rounded-2xl border border-[#E4EBE6] p-5 space-y-2">
                 <div className="flex items-center justify-between">
-                  <span className="font-bold text-sm text-[#10264A]">{rev.title}</span>
+                  <span className="font-bold text-sm text-[#172B4D]">{rev.title}</span>
                   <span className="inline-flex items-center gap-1 bg-emerald-600 text-white text-xs font-bold px-2 py-0.5 rounded-md">
                     {rev.rating} <Star className="w-3 h-3 fill-current" />
                   </span>

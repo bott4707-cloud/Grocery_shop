@@ -36,7 +36,7 @@ export const FoodPage: React.FC = () => {
   return (
     <div className="w-full px-4 sm:px-6 lg:px-8 py-6 space-y-6">
       {/* Zomato-Inspired Food Banner */}
-      <div className="bg-gradient-to-r from-[#10264A] via-[#1A3A6E] to-[#FF6B00] rounded-3xl p-6 sm:p-8 text-white flex flex-wrap items-center justify-between gap-6">
+      <div className="bg-gradient-to-r from-[#172B4D] via-[#1A3A6E] to-[#FF9F1C] rounded-3xl p-6 sm:p-8 text-white flex flex-wrap items-center justify-between gap-6">
         <div className="space-y-2 max-w-2xl">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 text-xs font-bold">
             <UtensilsCrossed className="w-3.5 h-3.5" /> Local Restaurants & Hot Meals
@@ -70,8 +70,8 @@ export const FoodPage: React.FC = () => {
               onClick={() => setCuisine(c)}
               className={`shrink-0 px-3.5 py-1.5 rounded-xl text-xs font-semibold border cursor-pointer ${
                 cuisine === c
-                  ? 'bg-[#0866E8] text-white border-[#0866E8]'
-                  : 'bg-white text-slate-700 border-slate-200 hover:border-[#0866E8]'
+                  ? 'bg-[#168A55] text-white border-[#168A55]'
+                  : 'bg-white text-slate-700 border-[#E4EBE6] hover:border-[#168A55]'
               }`}
             >
               {c}
@@ -80,7 +80,7 @@ export const FoodPage: React.FC = () => {
         </div>
 
         <div className="flex items-center gap-3">
-          <label className="inline-flex items-center gap-2 bg-white border border-slate-200 px-3.5 py-1.5 rounded-xl text-xs font-semibold text-emerald-700 cursor-pointer">
+          <label className="inline-flex items-center gap-2 bg-white border border-[#E4EBE6] px-3.5 py-1.5 rounded-xl text-xs font-semibold text-emerald-700 cursor-pointer">
             <input
               type="checkbox"
               checked={pureVegOnly}
@@ -92,7 +92,7 @@ export const FoodPage: React.FC = () => {
           {foodCount > 0 && (
             <Link
               to={`/restaurant/${foodCart[0].item.restaurantId}`}
-              className="px-3.5 py-1.5 rounded-xl bg-[#FF6B00] text-white text-xs font-bold"
+              className="px-3.5 py-1.5 rounded-xl bg-[#FF9F1C] text-white text-xs font-bold"
             >
               Food Cart ({foodCount})
             </Link>
@@ -102,8 +102,8 @@ export const FoodPage: React.FC = () => {
 
       {/* Restaurant Cards */}
       {filtered.length === 0 ? (
-        <div className="bg-white rounded-2xl border border-slate-200 p-10 text-center space-y-2">
-          <div className="font-bold text-[#10264A]">No matching restaurants found</div>
+        <div className="bg-white rounded-2xl border border-[#E4EBE6] p-10 text-center space-y-2">
+          <div className="font-bold text-[#172B4D]">No matching restaurants found</div>
           <p className="text-xs text-slate-500">
             Try switching city to "All Cities" or clearing your cuisine filter.
           </p>
@@ -114,7 +114,7 @@ export const FoodPage: React.FC = () => {
             <Link
               key={rest.id}
               to={`/restaurant/${rest.id}`}
-              className="group bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs hover:shadow-lg transition-all flex flex-col"
+              className="group bg-white rounded-2xl border border-[#E4EBE6] overflow-hidden shadow-xs hover:shadow-lg transition-all flex flex-col"
             >
               <div className="relative h-44 bg-slate-100 overflow-hidden">
                 <img
@@ -126,7 +126,7 @@ export const FoodPage: React.FC = () => {
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                 />
                 {rest.offerText && (
-                  <span className="absolute bottom-2.5 left-2.5 bg-[#0866E8] text-white text-[11px] font-bold px-2.5 py-1 rounded-lg flex items-center gap-1 shadow-sm">
+                  <span className="absolute bottom-2.5 left-2.5 bg-[#168A55] text-white text-[11px] font-bold px-2.5 py-1 rounded-lg flex items-center gap-1 shadow-sm">
                     <Tag className="w-3 h-3" /> {rest.offerText}
                   </span>
                 )}
@@ -140,7 +140,7 @@ export const FoodPage: React.FC = () => {
               <div className="p-4 flex-1 flex flex-col justify-between space-y-2">
                 <div>
                   <div className="flex items-center justify-between gap-2">
-                    <h3 className="font-display font-bold text-base text-[#10264A] group-hover:text-[#0866E8] truncate">
+                    <h3 className="font-display font-bold text-base text-[#172B4D] group-hover:text-[#168A55] truncate">
                       {rest.name}
                     </h3>
                     <span className="inline-flex items-center gap-0.5 bg-emerald-600 text-white text-xs font-bold px-1.5 py-0.5 rounded-md shrink-0">
@@ -154,11 +154,11 @@ export const FoodPage: React.FC = () => {
 
                 <div className="pt-2 border-t border-slate-100 flex items-center justify-between text-xs text-slate-600">
                   <span className="flex items-center gap-1 truncate">
-                    <MapPin className="w-3.5 h-3.5 text-[#FF6B00] shrink-0" />
+                    <MapPin className="w-3.5 h-3.5 text-[#FF9F1C] shrink-0" />
                     <span className="truncate">{rest.area}</span>
                   </span>
-                  <span className="flex items-center gap-1 font-semibold text-[#10264A] shrink-0">
-                    <Clock className="w-3.5 h-3.5 text-[#0866E8]" /> {rest.deliveryTime}
+                  <span className="flex items-center gap-1 font-semibold text-[#172B4D] shrink-0">
+                    <Clock className="w-3.5 h-3.5 text-[#168A55]" /> {rest.deliveryTime}
                   </span>
                 </div>
               </div>

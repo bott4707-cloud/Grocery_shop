@@ -136,7 +136,7 @@ export const SearchResultsPage: React.FC = () => {
   return (
     <div className="w-full px-4 sm:px-6 lg:px-8 py-8 space-y-6">
       {/* Search Bar & Quick Chips */}
-      <div className="bg-white rounded-2xl border border-slate-200 p-5 space-y-4 shadow-xs">
+      <div className="bg-white rounded-2xl border border-[#E4EBE6] p-5 space-y-4 shadow-xs">
         <form
           onSubmit={(e) => {
             e.preventDefault();
@@ -151,7 +151,7 @@ export const SearchResultsPage: React.FC = () => {
               value={localInput}
               onChange={(e) => setLocalInput(e.target.value)}
               placeholder="Search products, groceries, restaurants, dishes, or brands..."
-              className="w-full border border-slate-200 rounded-xl pl-10 pr-10 py-2.5 text-sm focus:outline-none focus:border-[#0866E8]"
+              className="w-full border border-[#E4EBE6] rounded-xl pl-10 pr-10 py-2.5 text-sm focus:outline-none focus:border-[#168A55]"
             />
             {localInput && (
               <button
@@ -165,14 +165,14 @@ export const SearchResultsPage: React.FC = () => {
           </div>
           <button
             type="submit"
-            className="px-5 py-2.5 rounded-xl bg-[#0866E8] hover:bg-[#0652BC] text-white text-sm font-semibold cursor-pointer"
+            className="px-5 py-2.5 rounded-xl bg-[#168A55] hover:bg-[#116B45] text-white text-sm font-semibold cursor-pointer"
           >
             Search
           </button>
           <button
             type="button"
             onClick={() => setShowFilters(!showFilters)}
-            className="lg:hidden px-4 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold flex items-center gap-1.5"
+            className="lg:hidden px-4 py-2.5 rounded-xl border border-[#E4EBE6] text-xs font-semibold flex items-center gap-1.5"
           >
             <SlidersHorizontal className="w-4 h-4" /> Filters
           </button>
@@ -186,7 +186,7 @@ export const SearchResultsPage: React.FC = () => {
                 <button
                   key={rs}
                   onClick={() => applyQuery(rs)}
-                  className="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-blue-50 hover:text-[#0866E8] text-slate-700 cursor-pointer"
+                  className="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-emerald-50 hover:text-[#168A55] text-slate-700 cursor-pointer"
                 >
                   {rs}
                 </button>
@@ -198,7 +198,7 @@ export const SearchResultsPage: React.FC = () => {
             <button
               key={ps}
               onClick={() => applyQuery(ps)}
-              className="px-2.5 py-1 rounded-lg bg-blue-50 text-[#0866E8] hover:bg-blue-100 cursor-pointer"
+              className="px-2.5 py-1 rounded-lg bg-emerald-50 text-[#168A55] hover:bg-blue-100 cursor-pointer"
             >
               {ps}
             </button>
@@ -209,7 +209,7 @@ export const SearchResultsPage: React.FC = () => {
       {/* Header & Sort */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-xl sm:text-2xl font-display font-bold text-[#10264A]">
+          <h1 className="text-xl sm:text-2xl font-display font-bold text-[#172B4D]">
             {query ? `Results for "${query}"` : 'Universal Marketplace Search'}
           </h1>
           <p className="text-xs sm:text-sm text-slate-500">
@@ -220,7 +220,7 @@ export const SearchResultsPage: React.FC = () => {
         <select
           value={sortBy}
           onChange={(e) => setSortBy(e.target.value)}
-          className="bg-white border border-slate-200 rounded-xl px-3.5 py-2 text-xs sm:text-sm font-medium"
+          className="bg-white border border-[#E4EBE6] rounded-xl px-3.5 py-2 text-xs sm:text-sm font-medium"
         >
           <option value="relevance">Sort: Relevance</option>
           <option value="price-asc">Price: Low to High</option>
@@ -234,15 +234,15 @@ export const SearchResultsPage: React.FC = () => {
       {/* Main Grid: Filters + Results */}
       <div className="grid lg:grid-cols-12 gap-6 items-start">
         <aside
-          className={`lg:col-span-3 bg-white rounded-2xl border border-slate-200 p-5 space-y-4 ${
+          className={`lg:col-span-3 bg-white rounded-2xl border border-[#E4EBE6] p-5 space-y-4 ${
             showFilters ? 'block' : 'hidden lg:block'
           }`}
         >
           <div className="flex items-center justify-between">
-            <h2 className="font-display font-bold text-sm text-[#10264A]">Advanced Filters</h2>
+            <h2 className="font-display font-bold text-sm text-[#172B4D]">Advanced Filters</h2>
             <button
               onClick={resetAllFilters}
-              className="text-xs font-semibold text-[#0866E8] hover:underline cursor-pointer"
+              className="text-xs font-semibold text-[#168A55] hover:underline cursor-pointer"
             >
               Reset All
             </button>
@@ -253,7 +253,7 @@ export const SearchResultsPage: React.FC = () => {
             <select
               value={catFilter}
               onChange={(e) => setCatFilter(e.target.value)}
-              className="w-full border border-slate-200 rounded-xl px-3 py-2 text-xs"
+              className="w-full border border-[#E4EBE6] rounded-xl px-3 py-2 text-xs"
             >
               <option value="All">All Categories</option>
               {uniqueCategories.map((c) => (
@@ -269,7 +269,7 @@ export const SearchResultsPage: React.FC = () => {
             <select
               value={brandFilter}
               onChange={(e) => setBrandFilter(e.target.value)}
-              className="w-full border border-slate-200 rounded-xl px-3 py-2 text-xs"
+              className="w-full border border-[#E4EBE6] rounded-xl px-3 py-2 text-xs"
             >
               <option value="All">All Brands</option>
               {uniqueBrands.map((b) => (
@@ -285,7 +285,7 @@ export const SearchResultsPage: React.FC = () => {
             <select
               value={sellerFilter}
               onChange={(e) => setSellerFilter(e.target.value)}
-              className="w-full border border-slate-200 rounded-xl px-3 py-2 text-xs"
+              className="w-full border border-[#E4EBE6] rounded-xl px-3 py-2 text-xs"
             >
               <option value="All">All Local Shops</option>
               {stores.map((s) => (
@@ -299,7 +299,7 @@ export const SearchResultsPage: React.FC = () => {
           <div>
             <div className="flex justify-between text-xs font-semibold text-slate-600 mb-1">
               <span>Max Price</span>
-              <span className="text-[#0866E8]">₹{maxPrice}</span>
+              <span className="text-[#168A55]">₹{maxPrice}</span>
             </div>
             <input
               type="range"
@@ -308,7 +308,7 @@ export const SearchResultsPage: React.FC = () => {
               step={100}
               value={maxPrice}
               onChange={(e) => setMaxPrice(Number(e.target.value))}
-              className="w-full accent-[#0866E8]"
+              className="w-full accent-[#168A55]"
             />
           </div>
 
@@ -318,7 +318,7 @@ export const SearchResultsPage: React.FC = () => {
               <select
                 value={minRating}
                 onChange={(e) => setMinRating(Number(e.target.value))}
-                className="w-full border border-slate-200 rounded-xl px-2 py-1.5 text-xs"
+                className="w-full border border-[#E4EBE6] rounded-xl px-2 py-1.5 text-xs"
               >
                 <option value={0}>Any</option>
                 <option value={4}>4★ & up</option>
@@ -330,7 +330,7 @@ export const SearchResultsPage: React.FC = () => {
               <select
                 value={minDiscount}
                 onChange={(e) => setMinDiscount(Number(e.target.value))}
-                className="w-full border border-slate-200 rounded-xl px-2 py-1.5 text-xs"
+                className="w-full border border-[#E4EBE6] rounded-xl px-2 py-1.5 text-xs"
               >
                 <option value={0}>Any</option>
                 <option value={15}>15%+ Off</option>
@@ -344,7 +344,7 @@ export const SearchResultsPage: React.FC = () => {
             <select
               value={deliveryType}
               onChange={(e) => setDeliveryType(e.target.value as 'all' | 'delivery' | 'pickup')}
-              className="w-full border border-slate-200 rounded-xl px-3 py-2 text-xs"
+              className="w-full border border-[#E4EBE6] rounded-xl px-3 py-2 text-xs"
             >
               <option value="all">Delivery & Store Pickup</option>
               <option value="delivery">Home Delivery Available</option>
@@ -357,7 +357,7 @@ export const SearchResultsPage: React.FC = () => {
               type="checkbox"
               checked={inStockOnly}
               onChange={(e) => setInStockOnly(e.target.checked)}
-              className="accent-[#0866E8]"
+              className="accent-[#168A55]"
             />
             In-Stock Availability Only
           </label>
@@ -367,15 +367,15 @@ export const SearchResultsPage: React.FC = () => {
           {/* Matching Restaurants / Food */}
           {(matchingRestaurants.length > 0 || matchingFood.length > 0) && (
             <section className="space-y-3">
-              <h2 className="text-base font-display font-bold text-[#10264A] flex items-center gap-2">
-                <Utensils className="w-4 h-4 text-[#FF6B00]" /> Restaurants & Food Matches
+              <h2 className="text-base font-display font-bold text-[#172B4D] flex items-center gap-2">
+                <Utensils className="w-4 h-4 text-[#FF9F1C]" /> Restaurants & Food Matches
               </h2>
               <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
                 {matchingRestaurants.map((r) => (
                   <Link
                     key={r.id}
                     to={`/restaurant/${r.id}`}
-                    className="bg-white rounded-2xl border border-slate-200 p-4 flex items-center gap-3 hover:border-[#FF6B00]"
+                    className="bg-white rounded-2xl border border-[#E4EBE6] p-4 flex items-center gap-3 hover:border-[#FF9F1C]"
                   >
                     <img
                       src={r.image}
@@ -386,7 +386,7 @@ export const SearchResultsPage: React.FC = () => {
                       className="w-14 h-14 rounded-xl object-cover shrink-0"
                     />
                     <div className="min-w-0">
-                      <div className="font-bold text-sm text-[#10264A] truncate">{r.name}</div>
+                      <div className="font-bold text-sm text-[#172B4D] truncate">{r.name}</div>
                       <div className="text-xs text-slate-500 flex items-center gap-1">
                         <MapPin className="w-3 h-3" /> {r.area}
                       </div>
@@ -403,7 +403,7 @@ export const SearchResultsPage: React.FC = () => {
                   <Link
                     key={f.id}
                     to={`/restaurant/${f.restaurantId}`}
-                    className="bg-white rounded-2xl border border-slate-200 p-4 flex items-center gap-3 hover:border-[#FF6B00]"
+                    className="bg-white rounded-2xl border border-[#E4EBE6] p-4 flex items-center gap-3 hover:border-[#FF9F1C]"
                   >
                     <img
                       src={f.image}
@@ -414,9 +414,9 @@ export const SearchResultsPage: React.FC = () => {
                       className="w-14 h-14 rounded-xl object-cover shrink-0"
                     />
                     <div className="min-w-0">
-                      <div className="font-bold text-sm text-[#10264A] truncate">{f.name}</div>
+                      <div className="font-bold text-sm text-[#172B4D] truncate">{f.name}</div>
                       <div className="text-xs text-slate-500">{f.category}</div>
-                      <div className="text-xs font-bold text-[#0866E8] mt-0.5">
+                      <div className="text-xs font-bold text-[#168A55] mt-0.5">
                         {formatINR(f.price)}
                       </div>
                     </div>
@@ -428,9 +428,9 @@ export const SearchResultsPage: React.FC = () => {
 
           {/* Product Matches or Recommended Alternatives */}
           {matchingProducts.length === 0 && matchingFood.length === 0 && matchingRestaurants.length === 0 ? (
-            <div className="bg-white rounded-2xl border border-slate-200 p-8 space-y-5">
+            <div className="bg-white rounded-2xl border border-[#E4EBE6] p-8 space-y-5">
               <div className="text-center space-y-2">
-                <div className="font-bold text-lg text-[#10264A]">
+                <div className="font-bold text-lg text-[#172B4D]">
                   No results found for "{query}"
                 </div>
                 <p className="text-sm text-slate-500">
@@ -441,13 +441,13 @@ export const SearchResultsPage: React.FC = () => {
                     applyQuery('');
                     resetAllFilters();
                   }}
-                  className="px-4 py-2 rounded-xl bg-[#0866E8] text-white text-xs font-semibold cursor-pointer"
+                  className="px-4 py-2 rounded-xl bg-[#168A55] text-white text-xs font-semibold cursor-pointer"
                 >
                   Clear Search & Filters
                 </button>
               </div>
               <div>
-                <h3 className="font-display font-bold text-sm text-[#10264A] mb-3">
+                <h3 className="font-display font-bold text-sm text-[#172B4D] mb-3">
                   Recommended Alternatives
                 </h3>
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-4">

@@ -27,12 +27,12 @@ export const LoginPage: React.FC = () => {
 
   return (
     <div className="max-w-md mx-auto px-4 py-12">
-      <div className="bg-white rounded-3xl border border-slate-200 shadow-lg p-6 sm:p-8 space-y-6">
+      <div className="bg-white rounded-3xl border border-[#E4EBE6] shadow-lg p-6 sm:p-8 space-y-6">
         <div className="text-center space-y-1.5">
-          <span className="inline-block text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-amber-50 text-[#FF6B00] border border-amber-200">
+          <span className="inline-block text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-amber-50 text-[#FF9F1C] border border-amber-200">
             Simulated Frontend Login (Demo)
           </span>
-          <h1 className="text-2xl font-display font-bold text-[#10264A]">
+          <h1 className="text-2xl font-display font-bold text-[#172B4D]">
             Sign in to LocalMart
           </h1>
           <p className="text-xs text-slate-500">
@@ -60,7 +60,7 @@ export const LoginPage: React.FC = () => {
               }}
               className={`py-2 rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
                 role === r.key
-                  ? 'bg-white text-[#0866E8] shadow-xs'
+                  ? 'bg-white text-[#168A55] shadow-xs'
                   : 'text-slate-600 hover:text-slate-900'
               }`}
             >
@@ -87,7 +87,7 @@ export const LoginPage: React.FC = () => {
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="w-full border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#0866E8]"
+              className="w-full border border-[#E4EBE6] rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#168A55]"
             />
           </div>
           <div>
@@ -99,12 +99,12 @@ export const LoginPage: React.FC = () => {
               required
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="w-full border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#0866E8]"
+              className="w-full border border-[#E4EBE6] rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#168A55]"
             />
           </div>
           <button
             type="submit"
-            className="w-full py-3 rounded-xl bg-[#0866E8] hover:bg-[#0652BC] text-white font-semibold text-sm transition-colors cursor-pointer"
+            className="w-full py-3 rounded-xl bg-[#168A55] hover:bg-[#116B45] text-white font-semibold text-sm transition-colors cursor-pointer"
           >
             Sign In as {role.charAt(0).toUpperCase() + role.slice(1)}
           </button>
@@ -122,7 +122,7 @@ export const LoginPage: React.FC = () => {
                 quickDemoLogin('customer');
                 navigate('/');
               }}
-              className="py-2 px-2 rounded-xl border border-slate-200 hover:border-[#0866E8] text-xs font-semibold text-[#10264A] cursor-pointer"
+              className="py-2 px-2 rounded-xl border border-[#E4EBE6] hover:border-[#168A55] text-xs font-semibold text-[#172B4D] cursor-pointer"
             >
               Customer
             </button>
@@ -132,7 +132,7 @@ export const LoginPage: React.FC = () => {
                 quickDemoLogin('seller', 'store-1');
                 navigate('/seller');
               }}
-              className="py-2 px-2 rounded-xl border border-slate-200 hover:border-[#0866E8] text-xs font-semibold text-[#0866E8] cursor-pointer"
+              className="py-2 px-2 rounded-xl border border-[#E4EBE6] hover:border-[#168A55] text-xs font-semibold text-[#168A55] cursor-pointer"
             >
               Seller Hub
             </button>
@@ -142,7 +142,7 @@ export const LoginPage: React.FC = () => {
                 quickDemoLogin('admin');
                 navigate('/admin');
               }}
-              className="py-2 px-2 rounded-xl border border-slate-200 hover:border-[#FF6B00] text-xs font-semibold text-[#FF6B00] cursor-pointer"
+              className="py-2 px-2 rounded-xl border border-[#E4EBE6] hover:border-[#FF9F1C] text-xs font-semibold text-[#FF9F1C] cursor-pointer"
             >
               Admin
             </button>
@@ -151,7 +151,7 @@ export const LoginPage: React.FC = () => {
 
         <div className="text-center text-xs text-slate-500">
           New to LocalMart?{' '}
-          <Link to="/register" className="text-[#0866E8] font-semibold hover:underline">
+          <Link to="/register" className="text-[#168A55] font-semibold hover:underline">
             Create Customer Account
           </Link>
         </div>

@@ -46,14 +46,14 @@ export const OrderTimeline: React.FC<OrderTimelineProps> = ({
               {idx > 0 && (
                 <div
                   className={`absolute top-4 right-1/2 w-full h-1 -z-0 ${
-                    currentIdx >= idx ? 'bg-[#0866E8]' : 'bg-slate-200'
+                    currentIdx >= idx ? 'bg-[#168A55]' : 'bg-slate-200'
                   }`}
                 />
               )}
               <div
                 className={`relative z-10 w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold border-2 transition-all ${
                   completed
-                    ? 'bg-[#0866E8] border-[#0866E8] text-white shadow-sm'
+                    ? 'bg-[#168A55] border-[#168A55] text-white shadow-sm'
                     : 'bg-white border-slate-300 text-slate-400'
                 } ${isCurrent ? 'ring-4 ring-blue-100' : ''}`}
               >
@@ -61,7 +61,7 @@ export const OrderTimeline: React.FC<OrderTimelineProps> = ({
               </div>
               <span
                 className={`mt-2 text-xs text-center font-medium leading-tight ${
-                  completed ? 'text-[#10264A] font-semibold' : 'text-slate-400'
+                  completed ? 'text-[#172B4D] font-semibold' : 'text-slate-400'
                 }`}
               >
                 {step}
@@ -75,19 +75,19 @@ export const OrderTimeline: React.FC<OrderTimelineProps> = ({
       <div className="bg-slate-50 rounded-xl p-4 border border-slate-100 space-y-3">
         <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-slate-500">
           {fulfilmentType === 'pickup' ? (
-            <Store className="w-4 h-4 text-[#FF6B00]" />
+            <Store className="w-4 h-4 text-[#FF9F1C]" />
           ) : (
-            <Truck className="w-4 h-4 text-[#0866E8]" />
+            <Truck className="w-4 h-4 text-[#168A55]" />
           )}
           <span>Fulfilment Activity Log</span>
         </div>
         <div className="space-y-3">
           {[...timeline].reverse().map((ev, i) => (
             <div key={i} className="flex items-start gap-3 text-sm">
-              <div className="mt-1 w-2 h-2 rounded-full bg-[#0866E8] shrink-0" />
+              <div className="mt-1 w-2 h-2 rounded-full bg-[#168A55] shrink-0" />
               <div className="flex-1">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="font-semibold text-[#10264A]">{ev.status}</span>
+                  <span className="font-semibold text-[#172B4D]">{ev.status}</span>
                   <span className="text-xs text-slate-400 flex items-center gap-1">
                     <Clock className="w-3 h-3" />
                     {formatDateTime(ev.timestamp)}

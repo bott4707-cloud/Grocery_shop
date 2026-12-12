@@ -84,7 +84,7 @@ export const CheckoutPage: React.FC = () => {
           <span className="inline-block text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-emerald-50 text-emerald-700">
             Demo Order Confirmed
           </span>
-          <h1 className="text-2xl sm:text-3xl font-display font-bold text-[#10264A]">
+          <h1 className="text-2xl sm:text-3xl font-display font-bold text-[#172B4D]">
             Thank you for shopping local!
           </h1>
           <p className="text-sm text-slate-600">
@@ -95,10 +95,10 @@ export const CheckoutPage: React.FC = () => {
             {placedOrders.map((ord) => (
               <div
                 key={ord.id}
-                className="p-4 rounded-2xl bg-slate-50 border border-slate-200 flex flex-wrap items-center justify-between gap-4"
+                className="p-4 rounded-2xl bg-slate-50 border border-[#E4EBE6] flex flex-wrap items-center justify-between gap-4"
               >
                 <div>
-                  <div className="font-bold text-sm text-[#10264A]">
+                  <div className="font-bold text-sm text-[#172B4D]">
                     {ord.id} • {ord.storeName}
                   </div>
                   <div className="text-xs text-slate-500 mt-0.5">
@@ -108,12 +108,12 @@ export const CheckoutPage: React.FC = () => {
                   </div>
                 </div>
                 <div className="flex items-center gap-3">
-                  <span className="font-bold text-sm text-[#10264A]">
+                  <span className="font-bold text-sm text-[#172B4D]">
                     {formatINR(ord.total)}
                   </span>
                   <Link
                     to={`/orders/${ord.id}/track`}
-                    className="px-3.5 py-1.5 rounded-xl bg-[#0866E8] text-white text-xs font-semibold hover:bg-[#0652BC]"
+                    className="px-3.5 py-1.5 rounded-xl bg-[#168A55] text-white text-xs font-semibold hover:bg-[#116B45]"
                   >
                     Track Order
                   </Link>
@@ -125,13 +125,13 @@ export const CheckoutPage: React.FC = () => {
           <div className="pt-4 flex flex-wrap justify-center gap-3">
             <Link
               to="/orders"
-              className="px-5 py-2.5 rounded-xl bg-[#10264A] text-white text-sm font-semibold"
+              className="px-5 py-2.5 rounded-xl bg-[#172B4D] text-white text-sm font-semibold"
             >
               View All Orders
             </Link>
             <Link
               to="/"
-              className="px-5 py-2.5 rounded-xl border border-slate-200 text-slate-700 text-sm font-semibold"
+              className="px-5 py-2.5 rounded-xl border border-[#E4EBE6] text-slate-700 text-sm font-semibold"
             >
               Continue Shopping
             </Link>
@@ -144,10 +144,10 @@ export const CheckoutPage: React.FC = () => {
   if (cart.length === 0) {
     return (
       <div className="max-w-2xl mx-auto px-4 py-16 text-center space-y-4">
-        <h1 className="text-2xl font-display font-bold text-[#10264A]">Nothing to checkout</h1>
+        <h1 className="text-2xl font-display font-bold text-[#172B4D]">Nothing to checkout</h1>
         <Link
           to="/products"
-          className="inline-block px-6 py-3 rounded-xl bg-[#0866E8] text-white text-sm font-semibold"
+          className="inline-block px-6 py-3 rounded-xl bg-[#168A55] text-white text-sm font-semibold"
         >
           Browse Products
         </Link>
@@ -171,7 +171,7 @@ export const CheckoutPage: React.FC = () => {
     <div className="w-full px-4 sm:px-6 lg:px-8 py-8 space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-display font-bold text-[#10264A]">
+          <h1 className="text-2xl sm:text-3xl font-display font-bold text-[#172B4D]">
             Multi-Store Checkout
           </h1>
           <p className="text-xs sm:text-sm text-slate-500">
@@ -179,7 +179,7 @@ export const CheckoutPage: React.FC = () => {
           </p>
         </div>
         <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-amber-50 border border-amber-200 text-xs font-semibold text-amber-800">
-          <ShieldAlert className="w-4 h-4 text-[#FF6B00]" />
+          <ShieldAlert className="w-4 h-4 text-[#FF9F1C]" />
           Simulated Checkout & Payment Demo — No real payment collected
         </div>
       </div>
@@ -202,17 +202,17 @@ export const CheckoutPage: React.FC = () => {
             return (
               <div
                 key={storeId}
-                className="bg-white rounded-2xl border border-slate-200 p-5 space-y-4 shadow-xs"
+                className="bg-white rounded-2xl border border-[#E4EBE6] p-5 space-y-4 shadow-xs"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
                   <div className="flex items-center gap-2">
-                    <Store className="w-4 h-4 text-[#0866E8]" />
-                    <span className="font-bold text-sm text-[#10264A]">
+                    <Store className="w-4 h-4 text-[#168A55]" />
+                    <span className="font-bold text-sm text-[#172B4D]">
                       {store?.name || items[0].product.storeName}
                     </span>
                     <span className="text-xs text-slate-400">({store?.city})</span>
                   </div>
-                  <span className="text-sm font-bold text-[#10264A]">
+                  <span className="text-sm font-bold text-[#172B4D]">
                     {formatINR(storeSub)}
                   </span>
                 </div>
@@ -240,13 +240,13 @@ export const CheckoutPage: React.FC = () => {
                     }
                     className={`p-3.5 rounded-xl border-2 text-left transition-all cursor-pointer ${
                       selectedMode === 'delivery'
-                        ? 'border-[#0866E8] bg-blue-50/50'
-                        : 'border-slate-200 hover:border-slate-300'
+                        ? 'border-[#168A55] bg-emerald-50/50'
+                        : 'border-[#E4EBE6] hover:border-slate-300'
                     }`}
                   >
                     <div className="flex items-center justify-between">
-                      <span className="font-bold text-xs text-[#10264A] flex items-center gap-1.5">
-                        <Truck className="w-4 h-4 text-[#0866E8]" /> Home Delivery
+                      <span className="font-bold text-xs text-[#172B4D] flex items-center gap-1.5">
+                        <Truck className="w-4 h-4 text-[#168A55]" /> Home Delivery
                       </span>
                       <span className="text-xs font-bold text-emerald-700">
                         {delFee === 0 ? 'FREE' : formatINR(delFee)}
@@ -264,13 +264,13 @@ export const CheckoutPage: React.FC = () => {
                     }
                     className={`p-3.5 rounded-xl border-2 text-left transition-all cursor-pointer ${
                       selectedMode === 'pickup'
-                        ? 'border-[#FF6B00] bg-orange-50/50'
-                        : 'border-slate-200 hover:border-slate-300'
+                        ? 'border-[#FF9F1C] bg-orange-50/50'
+                        : 'border-[#E4EBE6] hover:border-slate-300'
                     }`}
                   >
                     <div className="flex items-center justify-between">
-                      <span className="font-bold text-xs text-[#10264A] flex items-center gap-1.5">
-                        <Zap className="w-4 h-4 text-[#FF6B00]" /> Store Pickup
+                      <span className="font-bold text-xs text-[#172B4D] flex items-center gap-1.5">
+                        <Zap className="w-4 h-4 text-[#FF9F1C]" /> Store Pickup
                       </span>
                       <span className="text-xs font-bold text-emerald-700">FREE</span>
                     </div>
@@ -314,8 +314,8 @@ export const CheckoutPage: React.FC = () => {
                             }
                             className={`p-2.5 rounded-xl border text-left transition-all cursor-pointer ${
                               activeSpeed
-                                ? 'border-[#0866E8] bg-blue-50 text-[#10264A]'
-                                : 'border-slate-200 hover:border-slate-300 text-slate-700'
+                                ? 'border-[#168A55] bg-emerald-50 text-[#172B4D]'
+                                : 'border-[#E4EBE6] hover:border-slate-300 text-slate-700'
                             }`}
                           >
                             <div className="text-xs font-bold">{tier.title}</div>
@@ -332,22 +332,22 @@ export const CheckoutPage: React.FC = () => {
 
           {/* Delivery Address & Instructions */}
           {hasAnyDelivery && (
-            <div className="bg-white rounded-2xl border border-slate-200 p-5 space-y-4">
+            <div className="bg-white rounded-2xl border border-[#E4EBE6] p-5 space-y-4">
               <div className="space-y-2">
-                <div className="flex items-center gap-2 font-bold text-sm text-[#10264A]">
-                  <MapPin className="w-4 h-4 text-[#0866E8]" /> Delivery Address
+                <div className="flex items-center gap-2 font-bold text-sm text-[#172B4D]">
+                  <MapPin className="w-4 h-4 text-[#168A55]" /> Delivery Address
                 </div>
                 <textarea
                   rows={2}
                   required
                   value={shippingAddress}
                   onChange={(e) => setShippingAddress(e.target.value)}
-                  className="w-full border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#0866E8]"
+                  className="w-full border border-[#E4EBE6] rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#168A55]"
                 />
               </div>
 
               <div className="space-y-2">
-                <div className="text-xs font-bold text-[#10264A]">
+                <div className="text-xs font-bold text-[#172B4D]">
                   Delivery Instructions (Optional)
                 </div>
                 <div className="flex flex-wrap gap-2">
@@ -363,8 +363,8 @@ export const CheckoutPage: React.FC = () => {
                       onClick={() => setDeliveryInstructions(inst)}
                       className={`px-3 py-1.5 rounded-xl border text-xs font-medium cursor-pointer ${
                         deliveryInstructions === inst
-                          ? 'border-[#0866E8] bg-blue-50 text-[#0866E8] font-semibold'
-                          : 'border-slate-200 text-slate-600 hover:bg-slate-50'
+                          ? 'border-[#168A55] bg-emerald-50 text-[#168A55] font-semibold'
+                          : 'border-[#E4EBE6] text-slate-600 hover:bg-slate-50'
                       }`}
                     >
                       {inst}
@@ -376,10 +376,10 @@ export const CheckoutPage: React.FC = () => {
           )}
 
           {/* Simulated Payment */}
-          <div className="bg-white rounded-2xl border border-slate-200 p-5 space-y-3">
+          <div className="bg-white rounded-2xl border border-[#E4EBE6] p-5 space-y-3">
             <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2 font-bold text-sm text-[#10264A]">
-                <CreditCard className="w-4 h-4 text-[#0866E8]" /> Payment Method (Demonstration)
+              <div className="flex items-center gap-2 font-bold text-sm text-[#172B4D]">
+                <CreditCard className="w-4 h-4 text-[#168A55]" /> Payment Method (Demonstration)
               </div>
               <span className="text-[11px] text-slate-400">No real charges</span>
             </div>
@@ -391,8 +391,8 @@ export const CheckoutPage: React.FC = () => {
                   onClick={() => setPaymentMethod(pm)}
                   className={`py-2.5 px-3 rounded-xl border text-xs font-semibold cursor-pointer ${
                     paymentMethod === pm
-                      ? 'border-[#0866E8] bg-blue-50 text-[#0866E8]'
-                      : 'border-slate-200 text-slate-600'
+                      ? 'border-[#168A55] bg-emerald-50 text-[#168A55]'
+                      : 'border-[#E4EBE6] text-slate-600'
                   }`}
                 >
                   {pm} (Demo)
@@ -404,8 +404,8 @@ export const CheckoutPage: React.FC = () => {
 
         {/* Summary */}
         <div className="lg:col-span-4">
-          <div className="bg-white rounded-2xl border border-slate-200 p-6 space-y-4 sticky top-24 shadow-xs">
-            <h2 className="font-display font-bold text-lg text-[#10264A]">Checkout Summary</h2>
+          <div className="bg-white rounded-2xl border border-[#E4EBE6] p-6 space-y-4 sticky top-24 shadow-xs">
+            <h2 className="font-display font-bold text-lg text-[#172B4D]">Checkout Summary</h2>
             <div className="space-y-2 text-sm">
               <div className="flex justify-between text-slate-600">
                 <span>Shops in Order</span>
@@ -423,14 +423,14 @@ export const CheckoutPage: React.FC = () => {
               </div>
             </div>
             <div className="border-t border-slate-100 pt-3 flex justify-between items-center">
-              <span className="font-bold text-[#10264A]">Total Payable</span>
-              <span className="text-2xl font-display font-extrabold text-[#10264A]">
+              <span className="font-bold text-[#172B4D]">Total Payable</span>
+              <span className="text-2xl font-display font-extrabold text-[#172B4D]">
                 {formatINR(totals.total)}
               </span>
             </div>
             <button
               type="submit"
-              className="w-full py-3.5 rounded-xl bg-[#0866E8] hover:bg-[#0652BC] text-white font-semibold text-sm transition-colors cursor-pointer"
+              className="w-full py-3.5 rounded-xl bg-[#168A55] hover:bg-[#116B45] text-white font-semibold text-sm transition-colors cursor-pointer"
             >
               Place Demo Order(s)
             </button>

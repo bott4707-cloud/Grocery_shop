@@ -1,12 +1,19 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import {
+  Activity,
+  AlertTriangle,
+  ArrowUpRight,
   CheckCircle2,
   Clock,
   IndianRupee,
   Package,
   PlusCircle,
+  RotateCcw,
+  ShieldCheck,
   ShoppingBag,
+  TrendingUp,
+  Wallet,
 } from 'lucide-react';
 import {
   Area,
@@ -18,6 +25,7 @@ import {
   YAxis,
 } from 'recharts';
 import { useApp } from '../../context/AppContext';
+import { INITIAL_SELLER_PAYOUTS, INITIAL_SELLER_RETURNS } from '../../data/mockSellerData';
 import { StatusBadge } from '../../components/common/StatusBadge';
 import { formatDateTime, formatINR } from '../../utils/format';
 
@@ -39,80 +47,153 @@ export const SellerOverviewPage: React.FC = () => {
   const myProducts = products.filter((p) => p.storeId === storeId);
   const myOrders = orders.filter((o) => o.storeId === storeId);
 
-  const totalSales = myOrders.reduce((s, o) => s + o.total, 0);
-  const pendingOrders = myOrders.filter(
-    (o) => !['Delivered', 'Collected', 'Cancelled'].includes(o.status)
+  // Dynamically calculated metrics from shared mock data
+  const todaySales = myOrders
+    .filter((o) => o.status !== 'Cancelled')
+    .slice(0, 3)
+    .reduce((s, o) => s + o.total, 0);
+  const newOrdersCount = myOrders.filter((o) => o.status === 'Pending').length;
+  const awaitingFulfilment = myOrders.filter((o) =>
+    ['Confirmed', 'Processing', 'Preparing', 'Packed'].includes(o.status)
   ).length;
-  const completedOrders = myOrders.filter((o) =>
+  const deliveredOrders = myOrders.filter((o) =>
     ['Delivered', 'Collected'].includes(o.status)
   ).length;
+  const pendingReturns = INITIAL_SELLER_RETURNS.filter((r) => r.status === 'Pending').length;
+  const lowStockCount = myProducts.filter((p) => p.stock <= 10).length;
+
+  const grossSales = myOrders.reduce((s, o) => s + o.total, 0);
+  const netEarnings = Math.round(grossSales * 0.91);
+  const availablePayout = INITIAL_SELLER_PAYOUTS.filter((p) => p.status === 'Pending').reduce(
+    (s, p) => s + p.netPayable,
+    0
+  );
+
+  const bestSelling = [...myProducts]
+    .sort((a, b) => b.reviewCount - a.reviewCount)
+    .slice(0, 4);
 
   const stats = [
     {
-      label: 'Total Products',
-      value: myProducts.length,
-      icon: <Package className="w-5 h-5 text-[#0866E8]" />,
-      bg: 'bg-blue-50',
+      label: "Today's Sales",
+      value: formatINR(todaySales),
+      icon: <TrendingUp className="w-5 h-5 text-[#168A55]" />,
+      bg: 'bg-emerald-50',
     },
     {
       label: 'Total Orders',
       value: myOrders.length,
-      icon: <ShoppingBag className="w-5 h-5 text-indigo-600" />,
-      bg: 'bg-indigo-50',
+      icon: <ShoppingBag className="w-5 h-5 text-[#172B4D]" />,
+      bg: 'bg-slate-100',
     },
     {
-      label: 'Total Sales',
-      value: formatINR(totalSales),
-      icon: <IndianRupee className="w-5 h-5 text-emerald-600" />,
+      label: 'New Orders',
+      value: newOrdersCount,
+      icon: <Clock className="w-5 h-5 text-[#FF9F1C]" />,
+      bg: 'bg-amber-50',
+    },
+    {
+      label: 'Awaiting Fulfilment',
+      value: awaitingFulfilment,
+      icon: <Package className="w-5 h-5 text-[#2563EB]" />,
+      bg: 'bg-blue-50',
+    },
+    {
+      label: 'Delivered Orders',
+      value: deliveredOrders,
+      icon: <CheckCircle2 className="w-5 h-5 text-[#15803D]" />,
       bg: 'bg-emerald-50',
     },
     {
-      label: 'Pending Orders',
-      value: pendingOrders,
-      icon: <Clock className="w-5 h-5 text-[#FF6B00]" />,
-      bg: 'bg-orange-50',
+      label: 'Pending Returns',
+      value: pendingReturns,
+      icon: <RotateCcw className="w-5 h-5 text-[#D97706]" />,
+      bg: 'bg-amber-50',
     },
     {
-      label: 'Completed Orders',
-      value: completedOrders,
-      icon: <CheckCircle2 className="w-5 h-5 text-emerald-600" />,
+      label: 'Low-Stock Items',
+      value: lowStockCount,
+      icon: <AlertTriangle className="w-5 h-5 text-[#DC2626]" />,
+      bg: 'bg-rose-50',
+    },
+    {
+      label: 'Net Seller Earnings',
+      value: formatINR(netEarnings),
+      icon: <IndianRupee className="w-5 h-5 text-[#168A55]" />,
       bg: 'bg-emerald-50',
+    },
+    {
+      label: 'Available Payout',
+      value: formatINR(availablePayout),
+      icon: <Wallet className="w-5 h-5 text-[#172B4D]" />,
+      bg: 'bg-slate-100',
+    },
+  ];
+
+  const importantTasks = [
+    {
+      title: `${newOrdersCount} new order(s) need acceptance`,
+      to: '/seller/orders/new',
+      urgent: newOrdersCount > 0,
+    },
+    {
+      title: `${lowStockCount} product(s) are low or out of stock`,
+      to: '/seller/inventory',
+      urgent: lowStockCount > 0,
+    },
+    {
+      title: `${pendingReturns} return request(s) awaiting seller response`,
+      to: '/seller/returns',
+      urgent: pendingReturns > 0,
+    },
+    {
+      title: 'Review Seller Agreement & Commission Terms',
+      to: '/seller/agreements',
+      urgent: false,
     },
   ];
 
   return (
     <div className="space-y-6">
-      {/* Welcome Banner */}
-      <div className="bg-white rounded-2xl border border-slate-200 p-5 flex flex-wrap items-center justify-between gap-4">
+      {/* Store Header */}
+      <div className="bg-white rounded-2xl border border-[#E4EBE6] p-5 flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h2 className="text-xl font-display font-bold text-[#10264A]">
-            {store?.name || 'Seller Overview'}
+          <h2 className="text-xl font-display font-bold text-[#172B4D]">
+            {store?.name || 'Seller Command Center'}
           </h2>
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-[#66756D]">
             {store?.address}, {store?.city} • {store?.openHours}
           </p>
         </div>
-        <Link
-          to="/seller/add-product"
-          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#0866E8] hover:bg-[#0652BC] text-white text-xs font-semibold transition-colors"
-        >
-          <PlusCircle className="w-4 h-4" /> Add New Product
-        </Link>
+        <div className="flex flex-wrap gap-2">
+          <Link
+            to="/seller/finance"
+            className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-[#E4EBE6] text-[#263A32] hover:bg-slate-50 text-xs font-semibold"
+          >
+            <Wallet className="w-4 h-4 text-[#168A55]" /> Payouts & Finance
+          </Link>
+          <Link
+            to="/seller/add-product"
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#168A55] hover:bg-[#116B45] text-white text-xs font-semibold transition-colors"
+          >
+            <PlusCircle className="w-4 h-4" /> Add New Product
+          </Link>
+        </div>
       </div>
 
-      {/* Stat Cards */}
-      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
+      {/* 9 Actionable KPI Cards */}
+      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5">
         {stats.map((st) => (
           <div
             key={st.label}
-            className="bg-white rounded-2xl border border-slate-200 p-4 flex items-center gap-3.5 shadow-xs"
+            className="bg-white rounded-2xl border border-[#E4EBE6] p-4 flex items-center gap-3 shadow-xs"
           >
-            <div className={`w-11 h-11 rounded-xl ${st.bg} flex items-center justify-center shrink-0`}>
+            <div className={`w-10 h-10 rounded-xl ${st.bg} flex items-center justify-center shrink-0`}>
               {st.icon}
             </div>
-            <div>
-              <div className="text-xs text-slate-500">{st.label}</div>
-              <div className="text-xl font-display font-extrabold text-[#10264A]">
+            <div className="min-w-0">
+              <div className="text-[11px] text-[#66756D] truncate">{st.label}</div>
+              <div className="text-lg font-display font-extrabold text-[#172B4D]">
                 {st.value}
               </div>
             </div>
@@ -120,92 +201,147 @@ export const SellerOverviewPage: React.FC = () => {
         ))}
       </div>
 
-      {/* Sales Chart */}
-      <div className="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
-        <div className="flex items-center justify-between mb-4">
-          <div>
-            <h3 className="font-display font-bold text-base text-[#10264A]">
-              Weekly Sales Performance
-            </h3>
-            <p className="text-xs text-slate-500">Combined Delivery & Store Pickup revenue (₹)</p>
+      {/* Sales Graph + Account Health & Tasks */}
+      <div className="grid lg:grid-cols-12 gap-6">
+        <div className="lg:col-span-8 bg-white rounded-2xl border border-[#E4EBE6] p-5 shadow-xs">
+          <div className="flex items-center justify-between mb-4">
+            <div>
+              <h3 className="font-display font-bold text-base text-[#172B4D]">
+                Weekly Sales Performance
+              </h3>
+              <p className="text-xs text-[#66756D]">Combined Delivery & Store Pickup revenue (₹)</p>
+            </div>
+            <Link to="/seller/analytics" className="text-xs font-semibold text-[#168A55] hover:underline">
+              Full Analytics →
+            </Link>
           </div>
-          <Link to="/seller/analytics" className="text-xs font-semibold text-[#0866E8] hover:underline">
-            Full Analytics →
-          </Link>
+          <div className="h-64 w-full">
+            <ResponsiveContainer width="100%" height="100%">
+              <AreaChart data={WEEKLY_SALES}>
+                <defs>
+                  <linearGradient id="sellerSales" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="5%" stopColor="#168A55" stopOpacity={0.25} />
+                    <stop offset="95%" stopColor="#168A55" stopOpacity={0} />
+                  </linearGradient>
+                </defs>
+                <CartesianGrid strokeDasharray="3 3" stroke="#E4EBE6" />
+                <XAxis dataKey="day" tick={{ fontSize: 12 }} />
+                <YAxis tick={{ fontSize: 12 }} />
+                <Tooltip />
+                <Area
+                  type="monotone"
+                  dataKey="sales"
+                  stroke="#168A55"
+                  strokeWidth={2.5}
+                  fillOpacity={1}
+                  fill="url(#sellerSales)"
+                />
+              </AreaChart>
+            </ResponsiveContainer>
+          </div>
         </div>
-        <div className="h-64 w-full">
-          <ResponsiveContainer width="100%" height="100%">
-            <AreaChart data={WEEKLY_SALES}>
-              <defs>
-                <linearGradient id="sellerSales" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="5%" stopColor="#0866E8" stopOpacity={0.25} />
-                  <stop offset="95%" stopColor="#0866E8" stopOpacity={0} />
-                </linearGradient>
-              </defs>
-              <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" />
-              <XAxis dataKey="day" tick={{ fontSize: 12 }} />
-              <YAxis tick={{ fontSize: 12 }} />
-              <Tooltip />
-              <Area
-                type="monotone"
-                dataKey="sales"
-                stroke="#0866E8"
-                strokeWidth={2.5}
-                fillOpacity={1}
-                fill="url(#sellerSales)"
-              />
-            </AreaChart>
-          </ResponsiveContainer>
+
+        <div className="lg:col-span-4 space-y-4">
+          {/* Account Health Card */}
+          <div className="bg-white rounded-2xl border border-[#E4EBE6] p-5 space-y-3 shadow-xs">
+            <div className="flex items-center justify-between">
+              <h3 className="font-display font-bold text-sm text-[#172B4D] flex items-center gap-2">
+                <ShieldCheck className="w-4 h-4 text-[#168A55]" /> Account Health
+              </h3>
+              <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-50 text-[#15803D]">
+                Healthy (98%)
+              </span>
+            </div>
+            <div className="grid grid-cols-2 gap-2 text-xs">
+              <div className="p-2.5 rounded-xl bg-[#F7F9F7]">
+                <div className="text-[#66756D]">Fulfilment Rate</div>
+                <div className="font-bold text-[#172B4D] text-sm">97.4%</div>
+              </div>
+              <div className="p-2.5 rounded-xl bg-[#F7F9F7]">
+                <div className="text-[#66756D]">Seller Rating</div>
+                <div className="font-bold text-[#172B4D] text-sm">{store?.rating || 4.8} ★</div>
+              </div>
+            </div>
+            <Link
+              to="/seller/performance"
+              className="block text-xs font-semibold text-[#168A55] hover:underline"
+            >
+              View Performance Metrics →
+            </Link>
+          </div>
+
+          {/* Important Tasks */}
+          <div className="bg-white rounded-2xl border border-[#E4EBE6] p-5 space-y-3 shadow-xs">
+            <h3 className="font-display font-bold text-sm text-[#172B4D]">Important Tasks</h3>
+            <div className="space-y-2">
+              {importantTasks.map((t) => (
+                <Link
+                  key={t.title}
+                  to={t.to}
+                  className="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-[#F7F9F7] hover:bg-emerald-50 border border-[#E4EBE6] text-xs font-medium text-[#263A32]"
+                >
+                  <span className="flex items-center gap-2">
+                    <span
+                      className={`w-2 h-2 rounded-full shrink-0 ${
+                        t.urgent ? 'bg-[#FF9F1C]' : 'bg-[#168A55]'
+                      }`}
+                    />
+                    {t.title}
+                  </span>
+                  <ArrowUpRight className="w-3.5 h-3.5 text-[#66756D] shrink-0" />
+                </Link>
+              ))}
+            </div>
+          </div>
         </div>
       </div>
 
-      {/* Recent Orders Table */}
-      <div className="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs">
-        <div className="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
-          <h3 className="font-display font-bold text-base text-[#10264A]">Recent Shop Orders</h3>
-          <Link to="/seller/orders/new" className="text-xs font-semibold text-[#0866E8] hover:underline">
-            Manage Orders →
-          </Link>
+      {/* Best-Selling Products & Recent Activities */}
+      <div className="grid lg:grid-cols-12 gap-6">
+        <div className="lg:col-span-6 bg-white rounded-2xl border border-[#E4EBE6] p-5 space-y-3 shadow-xs">
+          <div className="flex items-center justify-between">
+            <h3 className="font-display font-bold text-base text-[#172B4D]">Best-Selling Products</h3>
+            <Link to="/seller/products" className="text-xs font-semibold text-[#168A55] hover:underline">
+              Catalogue →
+            </Link>
+          </div>
+          <div className="divide-y divide-slate-100">
+            {bestSelling.map((p) => (
+              <div key={p.id} className="py-2.5 flex items-center justify-between gap-3 text-xs">
+                <div>
+                  <div className="font-semibold text-[#172B4D]">{p.name}</div>
+                  <div className="text-[#66756D]">
+                    SKU: {p.sku} • {p.reviewCount} reviews • Stock: {p.stock}
+                  </div>
+                </div>
+                <div className="font-bold text-[#168A55]">{formatINR(p.sellingPrice)}</div>
+              </div>
+            ))}
+          </div>
         </div>
-        <div className="overflow-x-auto">
-          <table className="w-full text-left text-xs sm:text-sm">
-            <thead className="bg-slate-50 text-slate-500 text-xs uppercase">
-              <tr>
-                <th className="px-5 py-3">Order ID</th>
-                <th className="px-5 py-3">Customer</th>
-                <th className="px-5 py-3">Fulfilment</th>
-                <th className="px-5 py-3">Total</th>
-                <th className="px-5 py-3">Status</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-slate-100">
-              {myOrders.slice(0, 6).map((o) => (
-                <tr key={o.id} className="hover:bg-slate-50/70">
-                  <td className="px-5 py-3 font-semibold text-[#10264A]">
-                    <div>{o.id}</div>
-                    <div className="text-[11px] text-slate-400 font-normal">
-                      {formatDateTime(o.createdAt)}
-                    </div>
-                  </td>
-                  <td className="px-5 py-3">{o.customerName}</td>
-                  <td className="px-5 py-3 capitalize font-medium">
-                    {o.fulfilmentType === 'pickup' ? 'Store Pickup' : 'Home Delivery'}
-                  </td>
-                  <td className="px-5 py-3 font-bold text-[#10264A]">{formatINR(o.total)}</td>
-                  <td className="px-5 py-3">
-                    <StatusBadge status={o.status} />
-                  </td>
-                </tr>
-              ))}
-              {myOrders.length === 0 && (
-                <tr>
-                  <td colSpan={5} className="px-5 py-8 text-center text-slate-400">
-                    No orders yet for this shop.
-                  </td>
-                </tr>
-              )}
-            </tbody>
-          </table>
+
+        <div className="lg:col-span-6 bg-white rounded-2xl border border-[#E4EBE6] p-5 space-y-3 shadow-xs">
+          <div className="flex items-center justify-between">
+            <h3 className="font-display font-bold text-base text-[#172B4D] flex items-center gap-2">
+              <Activity className="w-4 h-4 text-[#168A55]" /> Recent Shop Activities
+            </h3>
+            <Link to="/seller/orders/new" className="text-xs font-semibold text-[#168A55] hover:underline">
+              All Orders →
+            </Link>
+          </div>
+          <div className="divide-y divide-slate-100">
+            {myOrders.slice(0, 4).map((o) => (
+              <div key={o.id} className="py-2.5 flex items-center justify-between gap-3 text-xs">
+                <div>
+                  <div className="font-semibold text-[#172B4D]">
+                    {o.id} — {o.customerName}
+                  </div>
+                  <div className="text-[#66756D]">{formatDateTime(o.createdAt)}</div>
+                </div>
+                <StatusBadge status={o.status} />
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </div>

@@ -534,8 +534,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         deliverySpeed === 'express'
           ? '15–20 mins Express (Blinkit-style)'
           : deliverySpeed === 'same_day'
-          ? 'Same-Day Slot (4:00 PM – 6:00 PM)'
-          : 'Standard Next-Day Delivery';
+            ? 'Same-Day Slot (4:00 PM – 6:00 PM)'
+            : 'Standard Next-Day Delivery';
 
       const order: Order = {
         id: `ORD-2026-${Math.floor(1000 + Math.random() * 9000)}`,
@@ -1123,18 +1123,18 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       prev.map((o) =>
         o.id === orderId
           ? {
-              ...o,
-              failedReason: reason,
-              rescheduledSlot: rescheduledSlot || 'Tomorrow, 10:00 AM – 1:00 PM',
-              timeline: [
-                ...o.timeline,
-                {
-                  status: 'Delivery Attempt Failed',
-                  timestamp: new Date().toISOString(),
-                  note: `Reason: ${reason}. Rescheduled: ${rescheduledSlot || 'Tomorrow, 10 AM – 1 PM'}`,
-                },
-              ],
-            }
+            ...o,
+            failedReason: reason,
+            rescheduledSlot: rescheduledSlot || 'Tomorrow, 10:00 AM – 1:00 PM',
+            timeline: [
+              ...o.timeline,
+              {
+                status: 'Delivery Attempt Failed',
+                timestamp: new Date().toISOString(),
+                note: `Reason: ${reason}. Rescheduled: ${rescheduledSlot || 'Tomorrow, 10 AM – 1 PM'}`,
+              },
+            ],
+          }
           : o
       )
     );
@@ -1147,17 +1147,17 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       prev.map((o) =>
         o.id === orderId
           ? {
-              ...o,
-              status: 'Cancelled',
-              timeline: [
-                ...o.timeline,
-                {
-                  status: 'Cancelled',
-                  timestamp: new Date().toISOString(),
-                  note: 'Order cancelled by customer (Demo refund initiated)',
-                },
-              ],
-            }
+            ...o,
+            status: 'Cancelled',
+            timeline: [
+              ...o.timeline,
+              {
+                status: 'Cancelled',
+                timestamp: new Date().toISOString(),
+                note: 'Order cancelled by customer (Demo refund initiated)',
+              },
+            ],
+          }
           : o
       )
     );
@@ -1170,16 +1170,16 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       prev.map((o) =>
         o.id === orderId
           ? {
-              ...o,
-              timeline: [
-                ...o.timeline,
-                {
-                  status: 'Return Requested',
-                  timestamp: new Date().toISOString(),
-                  note: `Return requested: ${reason} (Demo)`,
-                },
-              ],
-            }
+            ...o,
+            timeline: [
+              ...o.timeline,
+              {
+                status: 'Return Requested',
+                timestamp: new Date().toISOString(),
+                note: `Return requested: ${reason} (Demo)`,
+              },
+            ],
+          }
           : o
       )
     );

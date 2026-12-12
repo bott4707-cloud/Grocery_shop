@@ -49,7 +49,7 @@ export const SellerRegisterPage: React.FC = () => {
           <div className="w-14 h-14 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto">
             <CheckCircle2 className="w-8 h-8" />
           </div>
-          <h1 className="text-2xl font-display font-bold text-[#10264A]">
+          <h1 className="text-2xl font-display font-bold text-[#172B4D]">
             Seller Application Submitted!
           </h1>
           <p className="text-sm text-slate-600">
@@ -61,7 +61,7 @@ export const SellerRegisterPage: React.FC = () => {
                 quickDemoLogin('admin');
                 navigate('/admin/applications');
               }}
-              className="px-5 py-2.5 rounded-xl bg-[#FF6B00] text-white text-sm font-semibold cursor-pointer"
+              className="px-5 py-2.5 rounded-xl bg-[#FF9F1C] text-white text-sm font-semibold cursor-pointer"
             >
               Approve in Admin Demo
             </button>
@@ -70,13 +70,13 @@ export const SellerRegisterPage: React.FC = () => {
                 quickDemoLogin('seller', 'store-1');
                 navigate('/seller');
               }}
-              className="px-5 py-2.5 rounded-xl bg-[#0866E8] text-white text-sm font-semibold cursor-pointer"
+              className="px-5 py-2.5 rounded-xl bg-[#168A55] text-white text-sm font-semibold cursor-pointer"
             >
               Open Seller Demo
             </button>
             <Link
               to="/"
-              className="px-5 py-2.5 rounded-xl border border-slate-200 text-slate-700 text-sm font-semibold"
+              className="px-5 py-2.5 rounded-xl border border-[#E4EBE6] text-slate-700 text-sm font-semibold"
             >
               Back Home
             </Link>
@@ -88,13 +88,13 @@ export const SellerRegisterPage: React.FC = () => {
 
   return (
     <div className="max-w-3xl mx-auto px-4 py-10">
-      <div className="bg-white rounded-3xl border border-slate-200 shadow-lg p-6 sm:p-8 space-y-6">
+      <div className="bg-white rounded-3xl border border-[#E4EBE6] shadow-lg p-6 sm:p-8 space-y-6">
         <div className="flex items-center gap-3 pb-4 border-b border-slate-100">
-          <div className="w-12 h-12 rounded-2xl bg-[#0866E8] text-white flex items-center justify-center shrink-0">
+          <div className="w-12 h-12 rounded-2xl bg-[#168A55] text-white flex items-center justify-center shrink-0">
             <Store className="w-6 h-6" />
           </div>
           <div>
-            <h1 className="text-2xl font-display font-bold text-[#10264A]">
+            <h1 className="text-2xl font-display font-bold text-[#172B4D]">
               Register Your Local Shop
             </h1>
             <p className="text-xs sm:text-sm text-slate-500">
@@ -115,7 +115,7 @@ export const SellerRegisterPage: React.FC = () => {
                 value={ownerName}
                 onChange={(e) => setOwnerName(e.target.value)}
                 placeholder="e.g., Rajesh Anand"
-                className="w-full border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#0866E8]"
+                className="w-full border border-[#E4EBE6] rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#168A55]"
               />
             </div>
             <div>
@@ -128,7 +128,7 @@ export const SellerRegisterPage: React.FC = () => {
                 value={shopName}
                 onChange={(e) => setShopName(e.target.value)}
                 placeholder="e.g., Anand Kirana & Organic Mart"
-                className="w-full border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#0866E8]"
+                className="w-full border border-[#E4EBE6] rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#168A55]"
               />
             </div>
           </div>
@@ -142,7 +142,7 @@ export const SellerRegisterPage: React.FC = () => {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="shop@example.in"
-                className="w-full border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#0866E8]"
+                className="w-full border border-[#E4EBE6] rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#168A55]"
               />
             </div>
             <div>
@@ -153,7 +153,7 @@ export const SellerRegisterPage: React.FC = () => {
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
                 placeholder="+91 98201 11223"
-                className="w-full border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#0866E8]"
+                className="w-full border border-[#E4EBE6] rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#168A55]"
               />
             </div>
           </div>
@@ -166,7 +166,7 @@ export const SellerRegisterPage: React.FC = () => {
               <select
                 value={category}
                 onChange={(e) => setCategory(e.target.value)}
-                className="w-full border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#0866E8]"
+                className="w-full border border-[#E4EBE6] rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#168A55]"
               >
                 {categories.map((c) => (
                   <option key={c.id} value={c.name}>
@@ -180,7 +180,7 @@ export const SellerRegisterPage: React.FC = () => {
               <select
                 value={city}
                 onChange={(e) => setCity(e.target.value)}
-                className="w-full border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#0866E8]"
+                className="w-full border border-[#E4EBE6] rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#168A55]"
               >
                 {['Bengaluru', 'Mumbai', 'Pune', 'New Delhi', 'Kolkata', 'Hyderabad', 'Noida', 'Jaipur'].map(
                   (c) => (
@@ -203,7 +203,7 @@ export const SellerRegisterPage: React.FC = () => {
               value={address}
               onChange={(e) => setAddress(e.target.value)}
               placeholder="Shop number, market/street, landmark, pincode"
-              className="w-full border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#0866E8]"
+              className="w-full border border-[#E4EBE6] rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#168A55]"
             />
           </div>
 
@@ -216,10 +216,10 @@ export const SellerRegisterPage: React.FC = () => {
               <img
                 src={logoPreview}
                 alt="Shop logo preview"
-                className="w-16 h-16 rounded-2xl object-cover border border-slate-200"
+                className="w-16 h-16 rounded-2xl object-cover border border-[#E4EBE6]"
               />
-              <label className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-slate-200 hover:border-[#0866E8] text-xs font-semibold text-slate-700 cursor-pointer">
-                <Upload className="w-4 h-4 text-[#0866E8]" />
+              <label className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-[#E4EBE6] hover:border-[#168A55] text-xs font-semibold text-slate-700 cursor-pointer">
+                <Upload className="w-4 h-4 text-[#168A55]" />
                 Choose Logo Image
                 <input
                   type="file"
@@ -233,7 +233,7 @@ export const SellerRegisterPage: React.FC = () => {
 
           <button
             type="submit"
-            className="w-full py-3.5 rounded-xl bg-[#0866E8] hover:bg-[#0652BC] text-white font-semibold text-sm transition-colors cursor-pointer"
+            className="w-full py-3.5 rounded-xl bg-[#168A55] hover:bg-[#116B45] text-white font-semibold text-sm transition-colors cursor-pointer"
           >
             Submit Seller Registration
           </button>

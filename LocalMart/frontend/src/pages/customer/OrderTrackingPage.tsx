@@ -31,8 +31,8 @@ export const OrderTrackingPage: React.FC = () => {
   if (!order) {
     return (
       <div className="w-full px-4 sm:px-6 lg:px-8 py-16 text-center space-y-3">
-        <h1 className="text-2xl font-display font-bold text-[#10264A]">Order not found</h1>
-        <Link to="/orders" className="text-sm font-semibold text-[#0866E8] hover:underline">
+        <h1 className="text-2xl font-display font-bold text-[#172B4D]">Order not found</h1>
+        <Link to="/orders" className="text-sm font-semibold text-[#168A55] hover:underline">
           ← Back to My Orders
         </Link>
       </div>
@@ -57,7 +57,7 @@ export const OrderTrackingPage: React.FC = () => {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <Link
           to="/orders"
-          className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0866E8] hover:underline"
+          className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#168A55] hover:underline"
         >
           <ArrowLeft className="w-4 h-4" /> Back to My Orders
         </Link>
@@ -71,7 +71,7 @@ export const OrderTrackingPage: React.FC = () => {
                 `Live simulation: Order moved to ${nextDeliveryStatus}`
               )
             }
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#0866E8] hover:bg-[#0652BC] text-white text-xs font-semibold shadow-sm transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#168A55] hover:bg-[#116B45] text-white text-xs font-semibold shadow-sm transition-colors cursor-pointer"
           >
             <Zap className="w-3.5 h-3.5 text-amber-300" />
             Simulate Next Step ({nextDeliveryStatus})
@@ -83,14 +83,14 @@ export const OrderTrackingPage: React.FC = () => {
       {order.fulfilmentType === 'delivery' && (
         <div className="grid lg:grid-cols-12 gap-6">
           {/* Live Route Map */}
-          <div className="lg:col-span-8 bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-xs">
-            <div className="bg-gradient-to-r from-[#10264A] to-[#0866E8] text-white px-6 py-4 flex flex-wrap items-center justify-between gap-3">
+          <div className="lg:col-span-8 bg-white rounded-3xl border border-[#E4EBE6] overflow-hidden shadow-xs">
+            <div className="bg-gradient-to-r from-[#172B4D] to-[#168A55] text-white px-6 py-4 flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-3">
                 <div className="w-10 h-10 rounded-xl bg-white/15 flex items-center justify-center">
                   {isDelivered ? (
                     <CheckCircle2 className="w-5 h-5 text-emerald-300" />
                   ) : (
-                    <Navigation className="w-5 h-5 text-[#FF6B00]" />
+                    <Navigation className="w-5 h-5 text-[#FF9F1C]" />
                   )}
                 </div>
                 <div>
@@ -147,7 +147,7 @@ export const OrderTrackingPage: React.FC = () => {
                 <path
                   d="M 80 180 Q 250 70, 420 140 T 720 90"
                   fill="none"
-                  stroke="#0866E8"
+                  stroke="#168A55"
                   strokeWidth="6"
                   strokeLinecap="round"
                   strokeDasharray="800"
@@ -157,30 +157,30 @@ export const OrderTrackingPage: React.FC = () => {
 
               {/* Map Pins */}
               <div className="relative z-10 flex items-center justify-between text-xs">
-                <div className="bg-white/95 backdrop-blur-xs px-3 py-1.5 rounded-xl border border-slate-200 shadow-xs flex items-center gap-1.5 font-semibold text-[#10264A]">
-                  <Store className="w-3.5 h-3.5 text-[#0866E8]" />
+                <div className="bg-white/95 backdrop-blur-xs px-3 py-1.5 rounded-xl border border-[#E4EBE6] shadow-xs flex items-center gap-1.5 font-semibold text-[#172B4D]">
+                  <Store className="w-3.5 h-3.5 text-[#168A55]" />
                   <span>{order.storeName}</span>
                 </div>
-                <div className="bg-white/95 backdrop-blur-xs px-3 py-1.5 rounded-xl border border-slate-200 shadow-xs flex items-center gap-1.5 font-semibold text-[#10264A]">
-                  <MapPin className="w-3.5 h-3.5 text-[#FF6B00]" />
+                <div className="bg-white/95 backdrop-blur-xs px-3 py-1.5 rounded-xl border border-[#E4EBE6] shadow-xs flex items-center gap-1.5 font-semibold text-[#172B4D]">
+                  <MapPin className="w-3.5 h-3.5 text-[#FF9F1C]" />
                   <span>Your Location</span>
                 </div>
               </div>
 
               {/* Animated Rider Indicator Bar */}
-              <div className="relative z-10 mt-auto bg-white/95 backdrop-blur-xs rounded-2xl border border-slate-200 p-3.5 shadow-sm">
+              <div className="relative z-10 mt-auto bg-white/95 backdrop-blur-xs rounded-2xl border border-[#E4EBE6] p-3.5 shadow-sm">
                 <div className="flex items-center justify-between text-[11px] font-semibold text-slate-500 mb-2">
                   <span>Shop Hub</span>
-                  <span className="text-[#0866E8]">{progressPct}% Route Complete</span>
+                  <span className="text-[#168A55]">{progressPct}% Route Complete</span>
                   <span>Doorstep</span>
                 </div>
                 <div className="relative h-2.5 bg-slate-200 rounded-full overflow-visible">
                   <div
-                    className="h-full bg-gradient-to-r from-[#0866E8] to-emerald-500 rounded-full transition-all duration-500"
+                    className="h-full bg-gradient-to-r from-[#168A55] to-emerald-500 rounded-full transition-all duration-500"
                     style={{ width: `${progressPct}%` }}
                   />
                   <div
-                    className="absolute -top-3 -translate-x-1/2 w-8 h-8 rounded-full bg-[#FF6B00] text-white border-2 border-white shadow-md flex items-center justify-center transition-all duration-500"
+                    className="absolute -top-3 -translate-x-1/2 w-8 h-8 rounded-full bg-[#FF9F1C] text-white border-2 border-white shadow-md flex items-center justify-center transition-all duration-500"
                     style={{ left: `${progressPct}%` }}
                     title="Delivery Rider"
                   >
@@ -194,7 +194,7 @@ export const OrderTrackingPage: React.FC = () => {
           {/* Rider & Delivery OTP Card */}
           <div className="lg:col-span-4 space-y-4">
             {order.deliveryPartner && (
-              <div className="bg-white rounded-3xl border border-slate-200 p-5 space-y-4 shadow-xs">
+              <div className="bg-white rounded-3xl border border-[#E4EBE6] p-5 space-y-4 shadow-xs">
                 <div className="flex items-center justify-between">
                   <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
                     Delivery Partner
@@ -205,14 +205,14 @@ export const OrderTrackingPage: React.FC = () => {
                 </div>
 
                 <div className="flex items-center gap-3">
-                  <div className="w-12 h-12 rounded-2xl bg-blue-50 text-[#0866E8] flex items-center justify-center font-display font-bold text-lg shrink-0">
+                  <div className="w-12 h-12 rounded-2xl bg-emerald-50 text-[#168A55] flex items-center justify-center font-display font-bold text-lg shrink-0">
                     {order.deliveryPartner.name
                       .split(' ')
                       .map((n) => n[0])
                       .join('')}
                   </div>
                   <div className="min-w-0">
-                    <div className="font-bold text-sm text-[#10264A]">
+                    <div className="font-bold text-sm text-[#172B4D]">
                       {order.deliveryPartner.name}
                     </div>
                     <div className="text-xs text-slate-500 truncate">
@@ -229,23 +229,23 @@ export const OrderTrackingPage: React.FC = () => {
                       'info'
                     )
                   }
-                  className="w-full py-2.5 rounded-xl border border-slate-200 hover:border-[#0866E8] text-xs font-semibold text-[#10264A] flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                  className="w-full py-2.5 rounded-xl border border-[#E4EBE6] hover:border-[#168A55] text-xs font-semibold text-[#172B4D] flex items-center justify-center gap-2 transition-colors cursor-pointer"
                 >
-                  <Phone className="w-3.5 h-3.5 text-[#0866E8]" /> Call Rider (Demo)
+                  <Phone className="w-3.5 h-3.5 text-[#168A55]" /> Call Rider (Demo)
                 </button>
               </div>
             )}
 
             {/* 4-Digit Delivery OTP (Flipkart / Amazon Open-Box Style) */}
             {order.deliveryOtp && (
-              <div className="bg-gradient-to-br from-blue-50 to-indigo-50 rounded-3xl border border-blue-200 p-5 space-y-2.5">
-                <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#0866E8]">
+              <div className="bg-gradient-to-br from-blue-50 to-indigo-50 rounded-3xl border border-emerald-200 p-5 space-y-2.5">
+                <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#168A55]">
                   <ShieldCheck className="w-4 h-4" /> Doorstep Delivery OTP
                 </div>
                 <p className="text-xs text-slate-600">
                   Share this 4-digit PIN with your rider only after receiving your package.
                 </p>
-                <div className="bg-white border-2 border-dashed border-[#0866E8] rounded-xl py-2.5 text-center font-display font-extrabold text-2xl tracking-[0.35em] text-[#10264A]">
+                <div className="bg-white border-2 border-dashed border-[#168A55] rounded-xl py-2.5 text-center font-display font-extrabold text-2xl tracking-[0.35em] text-[#172B4D]">
                   {order.deliveryOtp}
                 </div>
               </div>
@@ -255,11 +255,11 @@ export const OrderTrackingPage: React.FC = () => {
       )}
 
       {/* Main Order Details & Timeline Card */}
-      <div className="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 space-y-6 shadow-xs">
+      <div className="bg-white rounded-3xl border border-[#E4EBE6] p-6 sm:p-8 space-y-6 shadow-xs">
         <div className="flex flex-wrap items-start justify-between gap-4 pb-5 border-b border-slate-100">
           <div>
             <div className="flex items-center gap-2.5">
-              <h1 className="text-2xl font-display font-bold text-[#10264A]">{order.id}</h1>
+              <h1 className="text-2xl font-display font-bold text-[#172B4D]">{order.id}</h1>
               <StatusBadge status={order.status} size="md" />
             </div>
             <p className="text-xs text-slate-500 mt-1 flex items-center gap-1.5">
@@ -270,7 +270,7 @@ export const OrderTrackingPage: React.FC = () => {
 
           <div className="text-right">
             <div className="text-xs text-slate-400">Order Total</div>
-            <div className="text-2xl font-display font-extrabold text-[#10264A]">
+            <div className="text-2xl font-display font-extrabold text-[#172B4D]">
               {formatINR(order.total)}
             </div>
             <div className="text-xs text-slate-500">{order.paymentMethod}</div>
@@ -281,11 +281,11 @@ export const OrderTrackingPage: React.FC = () => {
         {order.fulfilmentType === 'pickup' && order.pickupCode && (
           <div className="bg-gradient-to-r from-orange-50 to-amber-50 border border-orange-200 rounded-2xl p-5 flex flex-wrap items-center justify-between gap-4">
             <div className="flex items-center gap-3">
-              <div className="w-11 h-11 rounded-xl bg-[#FF6B00] text-white flex items-center justify-center shrink-0">
+              <div className="w-11 h-11 rounded-xl bg-[#FF9F1C] text-white flex items-center justify-center shrink-0">
                 <KeyRound className="w-5 h-5" />
               </div>
               <div>
-                <div className="text-xs font-bold uppercase tracking-wider text-[#FF6B00]">
+                <div className="text-xs font-bold uppercase tracking-wider text-[#FF9F1C]">
                   Store Pickup Verification Code (Demo)
                 </div>
                 <p className="text-xs text-slate-600 mt-0.5">
@@ -293,7 +293,7 @@ export const OrderTrackingPage: React.FC = () => {
                 </p>
               </div>
             </div>
-            <div className="bg-white border-2 border-dashed border-[#FF6B00] px-5 py-2.5 rounded-xl font-display font-extrabold text-xl tracking-widest text-[#10264A]">
+            <div className="bg-white border-2 border-dashed border-[#FF9F1C] px-5 py-2.5 rounded-xl font-display font-extrabold text-xl tracking-widest text-[#172B4D]">
               {order.pickupCode}
             </div>
           </div>
@@ -308,10 +308,10 @@ export const OrderTrackingPage: React.FC = () => {
 
         {/* Valmo-Inspired 12-Step Shipment Timeline */}
         {order.fulfilmentType === 'delivery' && (
-          <div className="bg-slate-50 rounded-2xl border border-slate-200 p-5 space-y-4">
+          <div className="bg-slate-50 rounded-2xl border border-[#E4EBE6] p-5 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
-                <h3 className="font-display font-bold text-sm text-[#10264A]">
+                <h3 className="font-display font-bold text-sm text-[#172B4D]">
                   Valmo-Inspired 12-Step Shipment Milestones
                 </h3>
                 <p className="text-[11px] text-slate-500">
@@ -321,7 +321,7 @@ export const OrderTrackingPage: React.FC = () => {
               {!isDelivered && (
                 <button
                   onClick={() => advanceShipmentStage(order.id)}
-                  className="px-3.5 py-1.5 rounded-xl bg-[#10264A] hover:bg-[#0866E8] text-white text-xs font-semibold cursor-pointer"
+                  className="px-3.5 py-1.5 rounded-xl bg-[#172B4D] hover:bg-[#168A55] text-white text-xs font-semibold cursor-pointer"
                 >
                   Advance Shipment Hub (+1)
                 </button>
@@ -343,11 +343,11 @@ export const OrderTrackingPage: React.FC = () => {
                     key={label}
                     className={`p-2.5 rounded-xl border text-[11px] leading-tight ${
                       done
-                        ? 'bg-white border-[#0866E8] text-[#10264A] font-semibold shadow-2xs'
-                        : 'bg-slate-100/70 border-slate-200 text-slate-400'
+                        ? 'bg-white border-[#168A55] text-[#172B4D] font-semibold shadow-2xs'
+                        : 'bg-slate-100/70 border-[#E4EBE6] text-slate-400'
                     }`}
                   >
-                    <div className="text-[10px] font-bold text-[#0866E8] mb-0.5">
+                    <div className="text-[10px] font-bold text-[#168A55] mb-0.5">
                       Step {idx + 1}
                     </div>
                     {label}
@@ -370,22 +370,22 @@ export const OrderTrackingPage: React.FC = () => {
         {/* Store & Delivery Info + Items */}
         <div className="grid md:grid-cols-2 gap-6 pt-4 border-t border-slate-100">
           <div className="space-y-3">
-            <h3 className="font-bold text-sm text-[#10264A] flex items-center gap-2">
+            <h3 className="font-bold text-sm text-[#172B4D] flex items-center gap-2">
               {order.fulfilmentType === 'pickup' ? (
                 <>
-                  <Store className="w-4 h-4 text-[#FF6B00]" /> Pickup Store Location
+                  <Store className="w-4 h-4 text-[#FF9F1C]" /> Pickup Store Location
                 </>
               ) : (
                 <>
-                  <Truck className="w-4 h-4 text-[#0866E8]" /> Delivery Details
+                  <Truck className="w-4 h-4 text-[#168A55]" /> Delivery Details
                 </>
               )}
             </h3>
             <div className="p-4 rounded-2xl bg-slate-50 border border-slate-100 text-xs space-y-2">
-              <div className="font-bold text-sm text-[#10264A]">{order.storeName}</div>
+              <div className="font-bold text-sm text-[#172B4D]">{order.storeName}</div>
               {order.fulfilmentType === 'pickup' ? (
                 <div className="text-slate-600 flex items-start gap-1.5">
-                  <MapPin className="w-3.5 h-3.5 text-[#FF6B00] shrink-0 mt-0.5" />
+                  <MapPin className="w-3.5 h-3.5 text-[#FF9F1C] shrink-0 mt-0.5" />
                   <span>
                     {store?.address}, {store?.city} ({store?.openHours})
                   </span>
@@ -393,7 +393,7 @@ export const OrderTrackingPage: React.FC = () => {
               ) : (
                 <>
                   <div className="text-slate-600 flex items-start gap-1.5">
-                    <MapPin className="w-3.5 h-3.5 text-[#0866E8] shrink-0 mt-0.5" />
+                    <MapPin className="w-3.5 h-3.5 text-[#168A55] shrink-0 mt-0.5" />
                     <span>{order.shippingAddress}</span>
                   </div>
                   {order.deliveryInstructions && (
@@ -407,7 +407,7 @@ export const OrderTrackingPage: React.FC = () => {
           </div>
 
           <div className="space-y-3">
-            <h3 className="font-bold text-sm text-[#10264A]">Items in Order</h3>
+            <h3 className="font-bold text-sm text-[#172B4D]">Items in Order</h3>
             <div className="space-y-2">
               {order.items.map((item) => (
                 <div
@@ -426,7 +426,7 @@ export const OrderTrackingPage: React.FC = () => {
                       className="w-11 h-11 rounded-lg object-cover"
                     />
                     <div className="min-w-0">
-                      <div className="text-xs font-bold text-[#10264A] truncate">
+                      <div className="text-xs font-bold text-[#172B4D] truncate">
                         {item.productName}
                       </div>
                       <div className="text-[11px] text-slate-500">
@@ -434,7 +434,7 @@ export const OrderTrackingPage: React.FC = () => {
                       </div>
                     </div>
                   </div>
-                  <div className="text-xs font-bold text-[#10264A] shrink-0">
+                  <div className="text-xs font-bold text-[#172B4D] shrink-0">
                     {formatINR(item.price * item.quantity)}
                   </div>
                 </div>

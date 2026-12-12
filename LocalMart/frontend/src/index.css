@@ -1,17 +1,34 @@
 @import "tailwindcss";
 
 @theme {
-  --color-primary: #0866E8;
-  --color-primary-dark: #0652BC;
-  --color-navy: #10264A;
-  --color-navy-light: #1A3A6E;
-  --color-accent: #FF6B00;
-  --color-accent-hover: #E85F00;
+  --color-primary: #168A55;
+  --color-primary-dark: #116B45;
+  --color-navy: #172B4D;
+  --color-navy-light: #1F3A66;
+  --color-accent: #FF9F1C;
+  --color-accent-hover: #E58C12;
+  --color-bg: #F7F9F7;
+  --color-card: #FFFFFF;
+  --color-text: #263A32;
+  --color-text-muted: #66756D;
+  --color-border: #E4EBE6;
   --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
   --font-display: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
 }
 
 @layer base {
+  :root {
+    --lm-primary: #168A55;
+    --lm-primary-dark: #116B45;
+    --lm-navy: #172B4D;
+    --lm-orange: #FF9F1C;
+    --lm-bg: #F7F9F7;
+    --lm-card: #FFFFFF;
+    --lm-text: #263A32;
+    --lm-text-secondary: #66756D;
+    --lm-border: #E4EBE6;
+  }
+
   html,
   body,
   #root {
@@ -24,8 +41,8 @@
 
   body {
     font-family: var(--font-sans);
-    background-color: #F4F6F9;
-    color: #0F172A;
+    background-color: #F7F9F7;
+    color: #263A32;
     padding-top: env(safe-area-inset-top);
     padding-left: env(safe-area-inset-left);
     padding-right: env(safe-area-inset-right);

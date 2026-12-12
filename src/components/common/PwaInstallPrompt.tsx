@@ -49,8 +49,8 @@ export const PwaInstallPrompt: React.FC = () => {
       )}
 
       {deferredPrompt && !dismissed && (
-        <div className="fixed bottom-20 md:bottom-6 left-4 z-[95] bg-[#10264A] text-white rounded-2xl shadow-2xl border border-white/15 p-3.5 flex items-center gap-3 max-w-xs">
-          <div className="w-10 h-10 rounded-xl bg-[#0866E8] flex items-center justify-center font-display font-extrabold text-lg shrink-0">
+        <div className="fixed bottom-20 md:bottom-6 left-4 z-[95] bg-[#172B4D] text-white rounded-2xl shadow-2xl border border-white/15 p-3.5 flex items-center gap-3 max-w-xs">
+          <div className="w-10 h-10 rounded-xl bg-[#168A55] flex items-center justify-center font-display font-extrabold text-lg shrink-0">
             L
           </div>
           <div className="flex-1 min-w-0">
@@ -61,7 +61,7 @@ export const PwaInstallPrompt: React.FC = () => {
           </div>
           <button
             onClick={handleInstall}
-            className="px-3 py-1.5 rounded-xl bg-[#FF6B00] hover:bg-[#E85F00] text-white text-xs font-semibold flex items-center gap-1 shrink-0 cursor-pointer"
+            className="px-3 py-1.5 rounded-xl bg-[#FF9F1C] hover:bg-[#E58C12] text-white text-xs font-semibold flex items-center gap-1 shrink-0 cursor-pointer"
           >
             <Download className="w-3.5 h-3.5" /> Install
           </button>

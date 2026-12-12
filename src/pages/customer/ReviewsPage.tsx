@@ -34,7 +34,7 @@ export const ReviewsPage: React.FC = () => {
   return (
     <div className="w-full px-4 sm:px-6 lg:px-8 py-8 space-y-8">
       <div>
-        <h1 className="text-2xl sm:text-3xl font-display font-bold text-[#10264A]">
+        <h1 className="text-2xl sm:text-3xl font-display font-bold text-[#172B4D]">
           Customer Reviews
         </h1>
         <p className="text-sm text-slate-500">
@@ -43,8 +43,8 @@ export const ReviewsPage: React.FC = () => {
       </div>
 
       <div className="grid lg:grid-cols-12 gap-8">
-        <div className="lg:col-span-4 bg-white rounded-2xl border border-slate-200 p-6 h-fit space-y-4">
-          <h2 className="font-display font-bold text-lg text-[#10264A]">Share Your Review</h2>
+        <div className="lg:col-span-4 bg-white rounded-2xl border border-[#E4EBE6] p-6 h-fit space-y-4">
+          <h2 className="font-display font-bold text-lg text-[#172B4D]">Share Your Review</h2>
           <form onSubmit={handleSubmit} className="space-y-3">
             <div>
               <label className="block text-xs font-semibold text-slate-600 mb-1">
@@ -53,7 +53,7 @@ export const ReviewsPage: React.FC = () => {
               <select
                 value={selectedProductId}
                 onChange={(e) => setSelectedProductId(e.target.value)}
-                className="w-full border border-slate-200 rounded-xl px-3 py-2 text-xs"
+                className="w-full border border-[#E4EBE6] rounded-xl px-3 py-2 text-xs"
               >
                 {products.slice(0, 15).map((p) => (
                   <option key={p.id} value={p.id}>
@@ -87,7 +87,7 @@ export const ReviewsPage: React.FC = () => {
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
                 placeholder="e.g., Super fast pickup!"
-                className="w-full border border-slate-200 rounded-xl px-3 py-2 text-sm"
+                className="w-full border border-[#E4EBE6] rounded-xl px-3 py-2 text-sm"
               />
             </div>
             <div>
@@ -98,12 +98,12 @@ export const ReviewsPage: React.FC = () => {
                 value={comment}
                 onChange={(e) => setComment(e.target.value)}
                 placeholder="Write your experience..."
-                className="w-full border border-slate-200 rounded-xl px-3 py-2 text-sm"
+                className="w-full border border-[#E4EBE6] rounded-xl px-3 py-2 text-sm"
               />
             </div>
             <button
               type="submit"
-              className="w-full py-2.5 rounded-xl bg-[#0866E8] hover:bg-[#0652BC] text-white text-sm font-semibold cursor-pointer"
+              className="w-full py-2.5 rounded-xl bg-[#168A55] hover:bg-[#116B45] text-white text-sm font-semibold cursor-pointer"
             >
               Post Review
             </button>
@@ -114,7 +114,7 @@ export const ReviewsPage: React.FC = () => {
           {reviews.map((rev) => (
             <div
               key={rev.id}
-              className="bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between space-y-3"
+              className="bg-white rounded-2xl border border-[#E4EBE6] p-5 flex flex-col justify-between space-y-3"
             >
               <div className="space-y-2">
                 <div className="flex items-center justify-between gap-2">
@@ -123,7 +123,7 @@ export const ReviewsPage: React.FC = () => {
                   </span>
                   <span className="text-xs text-slate-400">{formatDate(rev.createdAt)}</span>
                 </div>
-                <h3 className="font-bold text-sm text-[#10264A]">{rev.title}</h3>
+                <h3 className="font-bold text-sm text-[#172B4D]">{rev.title}</h3>
                 <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">{rev.comment}</p>
               </div>
               <div className="pt-3 border-t border-slate-100 text-xs space-y-1">
@@ -137,7 +137,7 @@ export const ReviewsPage: React.FC = () => {
                 </div>
                 <div className="text-slate-500">
                   Product:{' '}
-                  <Link to={`/product/${rev.productId}`} className="text-[#0866E8] hover:underline">
+                  <Link to={`/product/${rev.productId}`} className="text-[#168A55] hover:underline">
                     {rev.productName}
                   </Link>
                 </div>

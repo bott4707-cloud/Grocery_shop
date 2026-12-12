@@ -68,24 +68,24 @@ export const AgreementsPage: React.FC = () => {
             setReceiptId(null);
             navigate('/agreements');
           }}
-          className="text-xs font-semibold text-[#0866E8] hover:underline cursor-pointer"
+          className="text-xs font-semibold text-[#168A55] hover:underline cursor-pointer"
         >
           ← Back to Agreement Centre
         </button>
 
         {/* Sample Legal Notice */}
         <div className="bg-amber-50 border border-amber-200 rounded-2xl p-4 flex items-start gap-3 text-xs text-amber-900">
-          <ShieldAlert className="w-5 h-5 text-[#FF6B00] shrink-0 mt-0.5" />
+          <ShieldAlert className="w-5 h-5 text-[#FF9F1C] shrink-0 mt-0.5" />
           <div>
             <strong>Frontend Demo Only (Sample Agreement Content):</strong> This agreement viewer demonstrates the consent workflow for future backend integration. Frontend-only records are <strong>not</strong> legally binding electronic signatures and are not lawyer-approved legal advice.
           </div>
         </div>
 
-        <div className="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 space-y-6 shadow-xs">
+        <div className="bg-white rounded-3xl border border-[#E4EBE6] p-6 sm:p-8 space-y-6 shadow-xs">
           <div className="flex flex-wrap items-start justify-between gap-4 pb-5 border-b border-slate-100">
             <div>
               <div className="flex items-center gap-2">
-                <h1 className="text-2xl font-display font-bold text-[#10264A]">
+                <h1 className="text-2xl font-display font-bold text-[#172B4D]">
                   {selectedAgreement.type}
                 </h1>
                 <StatusBadge status={selectedAgreement.status} />
@@ -110,7 +110,7 @@ export const AgreementsPage: React.FC = () => {
                 key={sec.heading}
                 className="p-4 rounded-2xl bg-slate-50 border border-slate-100 space-y-1"
               >
-                <h3 className="font-bold text-sm text-[#10264A]">{sec.heading}</h3>
+                <h3 className="font-bold text-sm text-[#172B4D]">{sec.heading}</h3>
                 <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">{sec.body}</p>
               </div>
             ))}
@@ -143,17 +143,17 @@ export const AgreementsPage: React.FC = () => {
             </div>
           ) : selectedAgreement.status === 'Active' ? (
             <div className="border-t border-slate-100 pt-5 space-y-4">
-              <h3 className="font-display font-bold text-base text-[#10264A]">
+              <h3 className="font-display font-bold text-base text-[#172B4D]">
                 Digital Consent & Acceptance (Demo)
               </h3>
 
               {/* Step 4 & 5: Unchecked Consent Checkbox + Full Consent Statement */}
-              <label className="flex items-start gap-3 p-4 rounded-2xl border border-slate-200 bg-slate-50 cursor-pointer">
+              <label className="flex items-start gap-3 p-4 rounded-2xl border border-[#E4EBE6] bg-slate-50 cursor-pointer">
                 <input
                   type="checkbox"
                   checked={consentChecked}
                   onChange={(e) => setConsentChecked(e.target.checked)}
-                  className="mt-1 w-4 h-4 accent-[#0866E8]"
+                  className="mt-1 w-4 h-4 accent-[#168A55]"
                 />
                 <span className="text-xs sm:text-sm text-slate-700 leading-relaxed">
                   {selectedAgreement.consentStatement}
@@ -170,7 +170,7 @@ export const AgreementsPage: React.FC = () => {
                   value={typedName}
                   onChange={(e) => setTypedName(e.target.value)}
                   placeholder={currentUser?.name || 'Enter your full name'}
-                  className="w-full border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#0866E8]"
+                  className="w-full border border-[#E4EBE6] rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#168A55]"
                 />
               </div>
 
@@ -179,13 +179,13 @@ export const AgreementsPage: React.FC = () => {
                   type="button"
                   disabled={!consentChecked || !typedName.trim()}
                   onClick={() => setReviewStep(true)}
-                  className="px-6 py-2.5 rounded-xl bg-[#0866E8] hover:bg-[#0652BC] disabled:bg-slate-200 disabled:text-slate-400 text-white text-sm font-semibold cursor-pointer"
+                  className="px-6 py-2.5 rounded-xl bg-[#168A55] hover:bg-[#116B45] disabled:bg-slate-200 disabled:text-slate-400 text-white text-sm font-semibold cursor-pointer"
                 >
                   Review & Confirm Consent
                 </button>
               ) : (
-                <div className="p-4 rounded-2xl bg-blue-50 border border-blue-200 space-y-3">
-                  <div className="text-xs font-bold text-[#10264A]">
+                <div className="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 space-y-3">
+                  <div className="text-xs font-bold text-[#172B4D]">
                     Final Review Before Recording Demo Consent
                   </div>
                   <p className="text-xs text-slate-600">
@@ -195,7 +195,7 @@ export const AgreementsPage: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => setReviewStep(false)}
-                      className="px-4 py-2 rounded-xl border border-slate-200 bg-white text-xs font-semibold cursor-pointer"
+                      className="px-4 py-2 rounded-xl border border-[#E4EBE6] bg-white text-xs font-semibold cursor-pointer"
                     >
                       Edit
                     </button>
@@ -224,7 +224,7 @@ export const AgreementsPage: React.FC = () => {
     <div className="w-full px-4 sm:px-6 lg:px-8 py-8 space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-display font-bold text-[#10264A]">
+          <h1 className="text-2xl sm:text-3xl font-display font-bold text-[#172B4D]">
             Agreement & Digital Consent Centre
           </h1>
           <p className="text-xs sm:text-sm text-slate-500">
@@ -232,7 +232,7 @@ export const AgreementsPage: React.FC = () => {
           </p>
         </div>
 
-        <div className="flex flex-wrap bg-white border border-slate-200 rounded-xl p-1 gap-1">
+        <div className="flex flex-wrap bg-white border border-[#E4EBE6] rounded-xl p-1 gap-1">
           {(
             [
               { key: 'all', label: 'All Agreements' },
@@ -245,7 +245,7 @@ export const AgreementsPage: React.FC = () => {
               key={t.key}
               onClick={() => setTab(t.key)}
               className={`px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer ${
-                tab === t.key ? 'bg-[#0866E8] text-white' : 'text-slate-600 hover:bg-slate-50'
+                tab === t.key ? 'bg-[#168A55] text-white' : 'text-slate-600 hover:bg-slate-50'
               }`}
             >
               {t.label}
@@ -260,11 +260,11 @@ export const AgreementsPage: React.FC = () => {
           return (
             <div
               key={agr.id}
-              className="bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between space-y-4 shadow-xs"
+              className="bg-white rounded-2xl border border-[#E4EBE6] p-5 flex flex-col justify-between space-y-4 shadow-xs"
             >
               <div className="space-y-2">
                 <div className="flex items-start justify-between gap-2">
-                  <div className="w-9 h-9 rounded-xl bg-blue-50 text-[#0866E8] flex items-center justify-center shrink-0">
+                  <div className="w-9 h-9 rounded-xl bg-emerald-50 text-[#168A55] flex items-center justify-center shrink-0">
                     {agr.status === 'Superseded' ? (
                       <History className="w-4 h-4 text-slate-500" />
                     ) : (
@@ -280,7 +280,7 @@ export const AgreementsPage: React.FC = () => {
                     <StatusBadge status={agr.status} />
                   </div>
                 </div>
-                <h2 className="font-display font-bold text-base text-[#10264A]">{agr.type}</h2>
+                <h2 className="font-display font-bold text-base text-[#172B4D]">{agr.type}</h2>
                 <p className="text-xs text-slate-500 line-clamp-2">{agr.summary}</p>
                 <div className="text-[11px] text-slate-400 flex items-center gap-2 pt-1">
                   <Clock className="w-3 h-3" />
@@ -292,7 +292,7 @@ export const AgreementsPage: React.FC = () => {
 
               <Link
                 to={`/agreements/${agr.id}`}
-                className="block w-full text-center py-2.5 rounded-xl bg-[#10264A] hover:bg-[#0866E8] text-white text-xs font-semibold transition-colors"
+                className="block w-full text-center py-2.5 rounded-xl bg-[#172B4D] hover:bg-[#168A55] text-white text-xs font-semibold transition-colors"
               >
                 {accepted ? 'View Accepted Agreement' : 'Open & Review Agreement'}
               </Link>
@@ -303,9 +303,9 @@ export const AgreementsPage: React.FC = () => {
 
       {/* Acceptance Audit History */}
       {acceptances.length > 0 && (
-        <div className="bg-white rounded-2xl border border-slate-200 p-5 space-y-3">
-          <h2 className="font-display font-bold text-base text-[#10264A] flex items-center gap-2">
-            <AlertCircle className="w-4 h-4 text-[#0866E8]" /> Demo Acceptance Log
+        <div className="bg-white rounded-2xl border border-[#E4EBE6] p-5 space-y-3">
+          <h2 className="font-display font-bold text-base text-[#172B4D] flex items-center gap-2">
+            <AlertCircle className="w-4 h-4 text-[#168A55]" /> Demo Acceptance Log
           </h2>
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
@@ -321,7 +321,7 @@ export const AgreementsPage: React.FC = () => {
               <tbody className="divide-y divide-slate-100">
                 {acceptances.map((a) => (
                   <tr key={a.id}>
-                    <td className="px-4 py-2.5 font-semibold text-[#10264A]">{a.agreementTitle}</td>
+                    <td className="px-4 py-2.5 font-semibold text-[#172B4D]">{a.agreementTitle}</td>
                     <td className="px-4 py-2.5">{a.version}</td>
                     <td className="px-4 py-2.5">{a.typedConfirmationName}</td>
                     <td className="px-4 py-2.5 capitalize">{a.userRole}</td>

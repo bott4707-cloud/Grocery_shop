@@ -11,15 +11,19 @@ import {
   FolderTree,
   HelpCircle,
   LayoutDashboard,
+  Megaphone,
   Package,
   PlusCircle,
+  RotateCcw,
   Settings,
+  ShieldCheck,
   ShoppingBag,
   Store,
   Truck,
   UserCog,
   Users,
   UtensilsCrossed,
+  Wallet,
 } from 'lucide-react';
 import { AppProvider, useApp } from './context/AppContext';
 import { ToastContainer } from './components/common/ToastContainer';
@@ -62,6 +66,14 @@ import {
   SellerProfilePage,
   SellerSettingsPage,
 } from './pages/seller/SellerExtrasPages';
+import { SellerFinancePage } from './pages/seller/SellerFinancePage';
+import { SellerReturnsPage } from './pages/seller/SellerReturnsPage';
+import { SellerPerformancePage } from './pages/seller/SellerPerformancePage';
+import { SellerMarketingPage } from './pages/seller/SellerMarketingPage';
+import {
+  SellerAgreementsPage,
+  SellerSupportPage,
+} from './pages/seller/SellerSupportAgreementsPage';
 
 // Restaurant Partner Pages
 import {
@@ -109,11 +121,17 @@ const SellerShell: React.FC = () => {
     { to: '/seller', label: 'Seller Overview', icon: <LayoutDashboard className="w-4 h-4" />, end: true },
     { to: '/seller/add-product', label: 'Add Product', icon: <PlusCircle className="w-4 h-4" /> },
     { to: '/seller/products', label: 'My Products', icon: <Package className="w-4 h-4" /> },
-    { to: '/seller/orders/new', label: 'New Orders', icon: <ShoppingBag className="w-4 h-4" />, badge: newCount },
-    { to: '/seller/orders/delivery', label: 'Delivery Orders', icon: <Truck className="w-4 h-4" /> },
-    { to: '/seller/orders/pickup', label: 'Pickup Orders', icon: <Store className="w-4 h-4" />, badge: pickupReadyCount },
-    { to: '/seller/inventory', label: 'Inventory', icon: <Boxes className="w-4 h-4" /> },
+    { to: '/seller/orders/new', label: 'Orders & Fulfilment', icon: <ShoppingBag className="w-4 h-4" />, badge: newCount },
+    { to: '/seller/orders/delivery', label: 'Delivery Handover', icon: <Truck className="w-4 h-4" /> },
+    { to: '/seller/orders/pickup', label: 'Pickup Counter', icon: <Store className="w-4 h-4" />, badge: pickupReadyCount },
+    { to: '/seller/inventory', label: 'Inventory & Batches', icon: <Boxes className="w-4 h-4" /> },
+    { to: '/seller/finance', label: 'Finance & Payouts', icon: <Wallet className="w-4 h-4" /> },
+    { to: '/seller/returns', label: 'Returns & Refunds', icon: <RotateCcw className="w-4 h-4" /> },
+    { to: '/seller/performance', label: 'Account Health', icon: <ShieldCheck className="w-4 h-4" /> },
+    { to: '/seller/marketing', label: 'Marketing & Ads', icon: <Megaphone className="w-4 h-4" /> },
     { to: '/seller/analytics', label: 'Sales Analytics', icon: <BarChart3 className="w-4 h-4" /> },
+    { to: '/seller/agreements', label: 'Agreements', icon: <FileText className="w-4 h-4" /> },
+    { to: '/seller/support', label: 'Alerts & Support', icon: <HelpCircle className="w-4 h-4" /> },
     { to: '/seller/profile', label: 'Shop Profile', icon: <UserCog className="w-4 h-4" /> },
     { to: '/seller/settings', label: 'Shop Settings', icon: <Settings className="w-4 h-4" /> },
   ];
@@ -216,6 +234,12 @@ export function App() {
             <Route path="orders/delivery" element={<SellerOrdersPage mode="delivery" />} />
             <Route path="orders/pickup" element={<SellerOrdersPage mode="pickup" />} />
             <Route path="inventory" element={<SellerInventoryPage />} />
+            <Route path="finance" element={<SellerFinancePage />} />
+            <Route path="returns" element={<SellerReturnsPage />} />
+            <Route path="performance" element={<SellerPerformancePage />} />
+            <Route path="marketing" element={<SellerMarketingPage />} />
+            <Route path="agreements" element={<SellerAgreementsPage />} />
+            <Route path="support" element={<SellerSupportPage />} />
             <Route path="analytics" element={<SellerAnalyticsPage />} />
             <Route path="profile" element={<SellerProfilePage />} />
             <Route path="settings" element={<SellerSettingsPage />} />

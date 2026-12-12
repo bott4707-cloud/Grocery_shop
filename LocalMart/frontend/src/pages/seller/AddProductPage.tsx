@@ -196,10 +196,10 @@ export const AddProductPage: React.FC = () => {
 
       <form
         onSubmit={handlePublish}
-        className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 space-y-6 shadow-xs"
+        className="bg-white rounded-2xl border border-[#E4EBE6] p-6 sm:p-8 space-y-6 shadow-xs"
       >
         <div>
-          <h2 className="text-xl font-display font-bold text-[#10264A]">
+          <h2 className="text-xl font-display font-bold text-[#172B4D]">
             Add New Product to {store.name}
           </h2>
           <p className="text-xs text-slate-500 mt-0.5">
@@ -225,7 +225,7 @@ export const AddProductPage: React.FC = () => {
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="e.g., Organic Nilgiri Green Tea (250g)"
-              className="w-full border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#0866E8]"
+              className="w-full border border-[#E4EBE6] rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#168A55]"
             />
           </div>
 
@@ -239,7 +239,7 @@ export const AddProductPage: React.FC = () => {
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               placeholder="Describe ingredients, specifications, warranty, or freshness..."
-              className="w-full border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#0866E8]"
+              className="w-full border border-[#E4EBE6] rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#168A55]"
             />
           </div>
 
@@ -254,7 +254,7 @@ export const AddProductPage: React.FC = () => {
                   categories.find((c) => c.name === nextCat)?.subcategories[0] || 'General';
                 setSubcategory(firstSub);
               }}
-              className="w-full border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#0866E8]"
+              className="w-full border border-[#E4EBE6] rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#168A55]"
             >
               {categories.map((c) => (
                 <option key={c.id} value={c.name}>
@@ -271,7 +271,7 @@ export const AddProductPage: React.FC = () => {
             <select
               value={subcategory}
               onChange={(e) => setSubcategory(e.target.value)}
-              className="w-full border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#0866E8]"
+              className="w-full border border-[#E4EBE6] rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#168A55]"
             >
               {subOptions.map((sub) => (
                 <option key={sub} value={sub}>
@@ -292,7 +292,7 @@ export const AddProductPage: React.FC = () => {
               value={sellingPrice}
               onChange={(e) => setSellingPrice(e.target.value)}
               placeholder="e.g., 499"
-              className="w-full border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#0866E8]"
+              className="w-full border border-[#E4EBE6] rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#168A55]"
             />
           </div>
 
@@ -307,7 +307,7 @@ export const AddProductPage: React.FC = () => {
               value={originalPrice}
               onChange={(e) => setOriginalPrice(e.target.value)}
               placeholder="e.g., 650"
-              className="w-full border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#0866E8]"
+              className="w-full border border-[#E4EBE6] rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#168A55]"
             />
           </div>
 
@@ -322,7 +322,7 @@ export const AddProductPage: React.FC = () => {
               value={stock}
               onChange={(e) => setStock(e.target.value)}
               placeholder="e.g., 25"
-              className="w-full border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#0866E8]"
+              className="w-full border border-[#E4EBE6] rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#168A55]"
             />
           </div>
 
@@ -334,7 +334,7 @@ export const AddProductPage: React.FC = () => {
               value={sku}
               onChange={(e) => setSku(e.target.value)}
               placeholder="e.g., AKM-TEA-031"
-              className="w-full border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm uppercase focus:outline-none focus:border-[#0866E8]"
+              className="w-full border border-[#E4EBE6] rounded-xl px-3.5 py-2.5 text-sm uppercase focus:outline-none focus:border-[#168A55]"
             />
           </div>
 
@@ -346,7 +346,7 @@ export const AddProductPage: React.FC = () => {
               value={brand}
               onChange={(e) => setBrand(e.target.value)}
               placeholder="e.g., Anand Naturals"
-              className="w-full border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#0866E8]"
+              className="w-full border border-[#E4EBE6] rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#168A55]"
             />
           </div>
         </div>
@@ -363,12 +363,12 @@ export const AddProductPage: React.FC = () => {
             {images.map((url, idx) => (
               <div
                 key={idx}
-                className="relative aspect-square rounded-2xl border border-slate-200 overflow-hidden group bg-slate-50"
+                className="relative aspect-square rounded-2xl border border-[#E4EBE6] overflow-hidden group bg-slate-50"
               >
                 <img src={url} alt={`Preview ${idx + 1}`} className="w-full h-full object-cover" />
                 <div className="absolute inset-0 bg-slate-900/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2">
                   <label
-                    className="p-2 rounded-xl bg-white text-slate-800 hover:bg-blue-50 cursor-pointer"
+                    className="p-2 rounded-xl bg-white text-slate-800 hover:bg-emerald-50 cursor-pointer"
                     title="Replace image"
                   >
                     <RefreshCw className="w-4 h-4" />
@@ -392,8 +392,8 @@ export const AddProductPage: React.FC = () => {
             ))}
 
             {images.length < 4 && (
-              <label className="aspect-square rounded-2xl border-2 border-dashed border-slate-300 hover:border-[#0866E8] hover:bg-blue-50/40 flex flex-col items-center justify-center gap-2 text-slate-500 cursor-pointer transition-colors p-3 text-center">
-                <ImagePlus className="w-6 h-6 text-[#0866E8]" />
+              <label className="aspect-square rounded-2xl border-2 border-dashed border-slate-300 hover:border-[#168A55] hover:bg-emerald-50/40 flex flex-col items-center justify-center gap-2 text-slate-500 cursor-pointer transition-colors p-3 text-center">
+                <ImagePlus className="w-6 h-6 text-[#168A55]" />
                 <span className="text-xs font-semibold">Add Image</span>
                 <input
                   type="file"
@@ -410,7 +410,7 @@ export const AddProductPage: React.FC = () => {
         <div className="pt-2 flex justify-end gap-3">
           <button
             type="submit"
-            className="px-7 py-3 rounded-xl bg-[#0866E8] hover:bg-[#0652BC] text-white font-semibold text-sm transition-colors cursor-pointer"
+            className="px-7 py-3 rounded-xl bg-[#168A55] hover:bg-[#116B45] text-white font-semibold text-sm transition-colors cursor-pointer"
           >
             Publish Product
           </button>

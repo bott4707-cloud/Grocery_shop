@@ -51,8 +51,8 @@ export const AdminOverviewPage: React.FC = () => {
     {
       label: 'Total Local Shops',
       value: stores.length,
-      icon: <Store className="w-5 h-5 text-[#0866E8]" />,
-      bg: 'bg-blue-50',
+      icon: <Store className="w-5 h-5 text-[#168A55]" />,
+      bg: 'bg-emerald-50',
     },
     {
       label: 'Active Products',
@@ -69,7 +69,7 @@ export const AdminOverviewPage: React.FC = () => {
     {
       label: 'Total Orders',
       value: orders.length,
-      icon: <ShoppingBag className="w-5 h-5 text-[#FF6B00]" />,
+      icon: <ShoppingBag className="w-5 h-5 text-[#FF9F1C]" />,
       bg: 'bg-orange-50',
     },
     {
@@ -90,7 +90,7 @@ export const AdminOverviewPage: React.FC = () => {
               to="/admin/applications"
               className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-amber-50 border border-amber-200 text-xs font-semibold text-amber-800 hover:bg-amber-100"
             >
-              <Store className="w-4 h-4 text-[#FF6B00]" />
+              <Store className="w-4 h-4 text-[#FF9F1C]" />
               {pendingApps} Seller Application(s) awaiting review →
             </Link>
           )}
@@ -111,14 +111,14 @@ export const AdminOverviewPage: React.FC = () => {
         {stats.map((st) => (
           <div
             key={st.label}
-            className="bg-white rounded-2xl border border-slate-200 p-4 flex items-center gap-3 shadow-xs"
+            className="bg-white rounded-2xl border border-[#E4EBE6] p-4 flex items-center gap-3 shadow-xs"
           >
             <div className={`w-10 h-10 rounded-xl ${st.bg} flex items-center justify-center shrink-0`}>
               {st.icon}
             </div>
             <div>
               <div className="text-xs text-slate-500">{st.label}</div>
-              <div className="text-xl font-display font-extrabold text-[#10264A]">
+              <div className="text-xl font-display font-extrabold text-[#172B4D]">
                 {st.value}
               </div>
             </div>
@@ -128,8 +128,8 @@ export const AdminOverviewPage: React.FC = () => {
 
       {/* Charts */}
       <div className="grid lg:grid-cols-12 gap-6">
-        <div className="lg:col-span-8 bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
-          <h3 className="font-display font-bold text-base text-[#10264A] mb-4">
+        <div className="lg:col-span-8 bg-white rounded-2xl border border-[#E4EBE6] p-5 shadow-xs">
+          <h3 className="font-display font-bold text-base text-[#172B4D] mb-4">
             Marketplace Gross Merchandise Value (₹)
           </h3>
           <div className="h-64 w-full">
@@ -137,8 +137,8 @@ export const AdminOverviewPage: React.FC = () => {
               <AreaChart data={GMV_DATA}>
                 <defs>
                   <linearGradient id="adminGmv" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="#0866E8" stopOpacity={0.25} />
-                    <stop offset="95%" stopColor="#0866E8" stopOpacity={0} />
+                    <stop offset="5%" stopColor="#168A55" stopOpacity={0.25} />
+                    <stop offset="95%" stopColor="#168A55" stopOpacity={0} />
                   </linearGradient>
                 </defs>
                 <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" />
@@ -148,7 +148,7 @@ export const AdminOverviewPage: React.FC = () => {
                 <Area
                   type="monotone"
                   dataKey="gmv"
-                  stroke="#0866E8"
+                  stroke="#168A55"
                   strokeWidth={2.5}
                   fillOpacity={1}
                   fill="url(#adminGmv)"
@@ -158,8 +158,8 @@ export const AdminOverviewPage: React.FC = () => {
           </div>
         </div>
 
-        <div className="lg:col-span-4 bg-white rounded-2xl border border-slate-200 p-5 shadow-xs flex flex-col">
-          <h3 className="font-display font-bold text-base text-[#10264A] mb-2">
+        <div className="lg:col-span-4 bg-white rounded-2xl border border-[#E4EBE6] p-5 shadow-xs flex flex-col">
+          <h3 className="font-display font-bold text-base text-[#172B4D] mb-2">
             Fulfilment Mix
           </h3>
           <div className="h-52 w-full flex-1">
@@ -175,31 +175,31 @@ export const AdminOverviewPage: React.FC = () => {
                   outerRadius={75}
                   paddingAngle={4}
                 >
-                  <Cell fill="#0866E8" />
-                  <Cell fill="#FF6B00" />
+                  <Cell fill="#168A55" />
+                  <Cell fill="#FF9F1C" />
                 </Pie>
                 <Tooltip />
               </PieChart>
             </ResponsiveContainer>
           </div>
           <div className="flex justify-center gap-5 text-xs font-semibold">
-            <span className="flex items-center gap-1.5 text-[#0866E8]">
-              <span className="w-2.5 h-2.5 rounded-full bg-[#0866E8]" /> Delivery ({deliveryOrders})
+            <span className="flex items-center gap-1.5 text-[#168A55]">
+              <span className="w-2.5 h-2.5 rounded-full bg-[#168A55]" /> Delivery ({deliveryOrders})
             </span>
-            <span className="flex items-center gap-1.5 text-[#FF6B00]">
-              <span className="w-2.5 h-2.5 rounded-full bg-[#FF6B00]" /> Pickup ({pickupOrders})
+            <span className="flex items-center gap-1.5 text-[#FF9F1C]">
+              <span className="w-2.5 h-2.5 rounded-full bg-[#FF9F1C]" /> Pickup ({pickupOrders})
             </span>
           </div>
         </div>
       </div>
 
       {/* Recent Orders */}
-      <div className="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs">
+      <div className="bg-white rounded-2xl border border-[#E4EBE6] overflow-hidden shadow-xs">
         <div className="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
-          <h3 className="font-display font-bold text-base text-[#10264A]">
+          <h3 className="font-display font-bold text-base text-[#172B4D]">
             Latest Marketplace Orders
           </h3>
-          <Link to="/admin/orders" className="text-xs font-semibold text-[#0866E8] hover:underline">
+          <Link to="/admin/orders" className="text-xs font-semibold text-[#168A55] hover:underline">
             View All →
           </Link>
         </div>
@@ -217,7 +217,7 @@ export const AdminOverviewPage: React.FC = () => {
             <tbody className="divide-y divide-slate-100">
               {orders.slice(0, 6).map((o) => (
                 <tr key={o.id}>
-                  <td className="px-5 py-3 font-semibold text-[#10264A]">{o.id}</td>
+                  <td className="px-5 py-3 font-semibold text-[#172B4D]">{o.id}</td>
                   <td className="px-5 py-3">{o.storeName}</td>
                   <td className="px-5 py-3">{o.customerName}</td>
                   <td className="px-5 py-3 font-bold">{formatINR(o.total)}</td>

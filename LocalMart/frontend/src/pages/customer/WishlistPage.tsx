@@ -15,7 +15,7 @@ export const WishlistPage: React.FC = () => {
           <Heart className="w-5 h-5 fill-current" />
         </div>
         <div>
-          <h1 className="text-2xl font-display font-bold text-[#10264A]">
+          <h1 className="text-2xl font-display font-bold text-[#172B4D]">
             My Wishlist ({savedProducts.length})
           </h1>
           <p className="text-xs sm:text-sm text-slate-500">
@@ -25,15 +25,15 @@ export const WishlistPage: React.FC = () => {
       </div>
 
       {savedProducts.length === 0 ? (
-        <div className="bg-white rounded-2xl border border-slate-200 p-12 text-center space-y-3">
+        <div className="bg-white rounded-2xl border border-[#E4EBE6] p-12 text-center space-y-3">
           <Heart className="w-10 h-10 text-slate-300 mx-auto" />
-          <div className="font-bold text-[#10264A]">Your wishlist is empty</div>
+          <div className="font-bold text-[#172B4D]">Your wishlist is empty</div>
           <p className="text-sm text-slate-500">
             Tap the heart icon on any product to save it here.
           </p>
           <Link
             to="/products"
-            className="inline-block px-5 py-2.5 rounded-xl bg-[#0866E8] text-white text-sm font-semibold"
+            className="inline-block px-5 py-2.5 rounded-xl bg-[#168A55] text-white text-sm font-semibold"
           >
             Explore Products
           </Link>

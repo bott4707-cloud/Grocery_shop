@@ -8,10 +8,10 @@ export const ToastContainer: React.FC = () => {
   if (toasts.length === 0) return null;
 
   const styles = {
-    success: 'bg-[#10264A] text-white border-emerald-400/40',
+    success: 'bg-[#172B4D] text-white border-emerald-400/40',
     error: 'bg-red-600 text-white border-red-400/40',
     warning: 'bg-amber-600 text-white border-amber-400/40',
-    info: 'bg-[#0866E8] text-white border-blue-300/40',
+    info: 'bg-[#168A55] text-white border-blue-300/40',
   };
 
   const icons = {

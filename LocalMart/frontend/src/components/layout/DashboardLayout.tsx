@@ -2,8 +2,10 @@ import React, { useState } from 'react';
 import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom';
 import {
   ArrowLeft,
+  Bell,
   LogOut,
   Menu,
+  Search,
   ShieldCheck,
   Store,
   UserCheck,
@@ -31,28 +33,31 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({
   title,
   navItems,
 }) => {
-  const { currentUser, stores, quickDemoLogin, logout } = useApp();
+  const { currentUser, stores, notifications, quickDemoLogin, logout } = useApp();
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [sellerSearch, setSellerSearch] = useState('');
+  const [workspaceType, setWorkspaceType] = useState<'grocery' | 'general' | 'restaurant' | 'wholesale'>('grocery');
   const navigate = useNavigate();
+  const unreadCount = notifications.filter((n) => !n.isRead).length;
 
   const isAuthorized = currentUser?.role === role;
 
   if (!isAuthorized) {
     return (
-      <div className="min-h-screen bg-[#F4F6F9] flex items-center justify-center p-4">
-        <div className="bg-white rounded-3xl shadow-xl border border-slate-200 max-w-md w-full p-8 text-center space-y-5">
-          <div className="w-14 h-14 rounded-2xl bg-[#10264A] text-white flex items-center justify-center mx-auto">
+      <div className="min-h-screen bg-[#F7F9F7] flex items-center justify-center p-4">
+        <div className="bg-white rounded-3xl shadow-xl border border-[#E4EBE6] max-w-md w-full p-8 text-center space-y-5">
+          <div className="w-14 h-14 rounded-2xl bg-[#172B4D] text-white flex items-center justify-center mx-auto">
             {role === 'seller' ? (
-              <Store className="w-7 h-7 text-[#FF6B00]" />
+              <Store className="w-7 h-7 text-[#FF9F1C]" />
             ) : (
-              <ShieldCheck className="w-7 h-7 text-[#FF6B00]" />
+              <ShieldCheck className="w-7 h-7 text-[#FF9F1C]" />
             )}
           </div>
           <div>
-            <span className="inline-block text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-blue-50 text-[#0866E8] mb-2">
+            <span className="inline-block text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-emerald-50 text-[#168A55] mb-2">
               Role-Protected Dashboard (Demo)
             </span>
-            <h1 className="text-2xl font-display font-bold text-[#10264A]">
+            <h1 className="text-2xl font-display font-bold text-[#172B4D]">
               {role === 'seller' ? 'Seller Sign-In Required' : 'Admin Sign-In Required'}
             </h1>
             <p className="text-sm text-slate-500 mt-1.5">
@@ -71,22 +76,22 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({
                 <button
                   key={s.id}
                   onClick={() => quickDemoLogin('seller', s.id)}
-                  className="w-full flex items-center justify-between p-3 rounded-xl border border-slate-200 hover:border-[#0866E8] hover:bg-blue-50/50 transition-all text-left cursor-pointer"
+                  className="w-full flex items-center justify-between p-3 rounded-xl border border-[#E4EBE6] hover:border-[#168A55] hover:bg-emerald-50/50 transition-all text-left cursor-pointer"
                 >
                   <div>
-                    <div className="text-sm font-bold text-[#10264A]">{s.name}</div>
+                    <div className="text-sm font-bold text-[#172B4D]">{s.name}</div>
                     <div className="text-xs text-slate-500">
                       {s.ownerName} • {s.city}
                     </div>
                   </div>
-                  <span className="text-xs font-semibold text-[#0866E8]">Enter →</span>
+                  <span className="text-xs font-semibold text-[#168A55]">Enter →</span>
                 </button>
               ))}
             </div>
           ) : (
             <button
               onClick={() => quickDemoLogin(role)}
-              className="w-full py-3 rounded-xl bg-[#0866E8] hover:bg-[#0652BC] text-white font-semibold text-sm flex items-center justify-center gap-2 transition-colors cursor-pointer"
+              className="w-full py-3 rounded-xl bg-[#168A55] hover:bg-[#116B45] text-white font-semibold text-sm flex items-center justify-center gap-2 transition-colors cursor-pointer"
             >
               <UserCheck className="w-4 h-4" />
               Sign In as Demo {role.charAt(0).toUpperCase() + role.slice(1)}
@@ -94,7 +99,7 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({
           )}
 
           <div className="pt-2 flex items-center justify-between text-xs text-slate-500 border-t border-slate-100">
-            <Link to="/login" className="text-[#0866E8] font-semibold hover:underline">
+            <Link to="/login" className="text-[#168A55] font-semibold hover:underline">
               Full Login Page
             </Link>
             <Link to="/" className="hover:text-slate-800">
@@ -110,16 +115,16 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({
     role === 'seller' ? stores.find((s) => s.id === currentUser.storeId) || stores[0] : null;
 
   const SidebarContent = (
-    <div className="flex flex-col h-full bg-[#10264A] text-white">
+    <div className="flex flex-col h-full bg-[#172B4D] text-white">
       {/* Brand */}
       <div className="p-5 border-b border-white/10 flex items-center justify-between">
         <Link to="/" className="flex items-center gap-2.5">
-          <div className="w-9 h-9 rounded-xl bg-[#0866E8] flex items-center justify-center font-display font-extrabold text-lg">
+          <div className="w-9 h-9 rounded-xl bg-[#168A55] flex items-center justify-center font-display font-extrabold text-lg">
             L
           </div>
           <div>
             <div className="font-display font-bold text-base leading-tight">
-              Local<span className="text-[#FF6B00]">Mart</span>
+              Local<span className="text-[#FF9F1C]">Mart</span>
             </div>
             <div className="text-[10px] text-slate-300 uppercase tracking-wider">
               {role === 'seller' ? 'Seller Hub' : 'Admin Console'}
@@ -143,17 +148,32 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({
           {activeStore ? activeStore.name : currentUser.name}
         </div>
         {role === 'seller' && (
-          <select
-            value={activeStore?.id}
-            onChange={(e) => quickDemoLogin('seller', e.target.value)}
-            className="mt-2 w-full text-xs bg-[#0B1B36] text-slate-200 rounded-lg px-2 py-1.5 border border-white/15 focus:outline-none cursor-pointer"
-          >
-            {stores.map((s) => (
-              <option key={s.id} value={s.id}>
-                Switch: {s.name}
-              </option>
-            ))}
-          </select>
+          <div className="mt-2 space-y-1.5">
+            <select
+              value={activeStore?.id}
+              onChange={(e) => quickDemoLogin('seller', e.target.value)}
+              className="w-full text-xs bg-[#10203B] text-slate-200 rounded-lg px-2 py-1.5 border border-white/15 focus:outline-none cursor-pointer"
+            >
+              {stores.map((s) => (
+                <option key={s.id} value={s.id}>
+                  Store: {s.name}
+                </option>
+              ))}
+            </select>
+            <select
+              value={workspaceType}
+              onChange={(e) =>
+                setWorkspaceType(e.target.value as 'grocery' | 'general' | 'restaurant' | 'wholesale')
+              }
+              aria-label="Seller workspace type"
+              className="w-full text-[11px] bg-[#10203B] text-emerald-300 rounded-lg px-2 py-1.5 border border-white/15 focus:outline-none cursor-pointer"
+            >
+              <option value="grocery">Type: Grocery Seller</option>
+              <option value="general">Type: General E-Commerce</option>
+              <option value="restaurant">Type: Restaurant Partner</option>
+              <option value="wholesale">Type: Wholesale Vendor</option>
+            </select>
+          </div>
         )}
       </div>
 
@@ -168,7 +188,7 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({
             className={({ isActive }) =>
               `flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all ${
                 isActive
-                  ? 'bg-[#0866E8] text-white shadow-sm'
+                  ? 'bg-[#168A55] text-white shadow-sm'
                   : 'text-slate-300 hover:bg-white/10 hover:text-white'
               }`
             }
@@ -178,7 +198,7 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({
               <span className="truncate">{item.label}</span>
             </span>
             {item.badge !== undefined && item.badge > 0 && (
-              <span className="bg-[#FF6B00] text-white text-[10px] font-bold px-2 py-0.5 rounded-full">
+              <span className="bg-[#FF9F1C] text-white text-[10px] font-bold px-2 py-0.5 rounded-full">
                 {item.badge}
               </span>
             )}
@@ -208,7 +228,7 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({
   );
 
   return (
-    <div className="min-h-screen flex bg-[#F4F6F9]">
+    <div className="min-h-screen flex bg-[#F7F9F7]">
       {/* Desktop Sidebar */}
       <aside className="hidden lg:block w-64 shrink-0 sticky top-0 h-screen">
         {SidebarContent}
@@ -227,17 +247,17 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({
 
       {/* Main Content */}
       <div className="flex-1 min-w-0 flex flex-col">
-        <header className="sticky top-0 z-30 bg-white border-b border-slate-200 px-4 lg:px-8 py-3.5 flex items-center justify-between gap-4">
+        <header className="sticky top-0 z-30 bg-white border-b border-[#E4EBE6] px-4 lg:px-8 py-3.5 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <button
               onClick={() => setSidebarOpen(true)}
-              className="lg:hidden p-2 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-50"
+              className="lg:hidden p-2 rounded-xl border border-[#E4EBE6] text-slate-700 hover:bg-slate-50"
               aria-label="Open sidebar"
             >
               <Menu className="w-5 h-5" />
             </button>
             <div>
-              <h1 className="text-lg font-display font-bold text-[#10264A] leading-tight">
+              <h1 className="text-lg font-display font-bold text-[#172B4D] leading-tight">
                 {title}
               </h1>
               <p className="text-xs text-slate-500">
@@ -246,15 +266,45 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({
             </div>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-3">
+            {role === 'seller' && (
+              <form
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  navigate(`/seller/products?q=${encodeURIComponent(sellerSearch.trim())}`);
+                }}
+                className="hidden md:flex items-center relative"
+              >
+                <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3" />
+                <input
+                  type="text"
+                  value={sellerSearch}
+                  onChange={(e) => setSellerSearch(e.target.value)}
+                  placeholder="Search SKU, product..."
+                  className="border border-[#E4EBE6] rounded-xl pl-8 pr-3 py-1.5 text-xs w-48 focus:outline-none focus:border-[#168A55]"
+                />
+              </form>
+            )}
+            <Link
+              to={role === 'seller' ? '/seller/support' : '/notifications'}
+              className="relative p-2 rounded-xl border border-[#E4EBE6] text-[#263A32] hover:bg-emerald-50"
+              title="Notifications"
+            >
+              <Bell className="w-4 h-4" />
+              {unreadCount > 0 && (
+                <span className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-[#FF9F1C] text-white text-[10px] font-bold flex items-center justify-center">
+                  {unreadCount}
+                </span>
+              )}
+            </Link>
             <button
               onClick={() => {
                 quickDemoLogin('customer');
                 navigate('/');
               }}
-              className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-50 cursor-pointer"
+              className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-[#E4EBE6] text-xs font-semibold text-slate-700 hover:bg-slate-50 cursor-pointer"
             >
-              Switch to Customer View
+              Customer View
             </button>
           </div>
         </header>

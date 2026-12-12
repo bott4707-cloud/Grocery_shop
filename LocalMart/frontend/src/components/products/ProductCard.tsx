@@ -16,7 +16,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
   const outOfStock = product.stock <= 0 || product.status !== 'Active';
 
   return (
-    <div className="group bg-white rounded-2xl border border-slate-200/80 shadow-xs hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200 flex flex-col overflow-hidden">
+    <div className="group bg-white rounded-2xl border border-[#E4EBE6]/80 shadow-xs hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200 flex flex-col overflow-hidden">
       {/* Image Container */}
       <div className="relative aspect-[4/3] bg-slate-100 overflow-hidden">
         <Link to={`/product/${product.id}`} className="block w-full h-full">
@@ -33,12 +33,12 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
         {/* Discount / New Badges */}
         <div className="absolute top-2.5 left-2.5 flex flex-col gap-1">
           {discount > 0 && (
-            <span className="bg-[#FF6B00] text-white text-[11px] font-bold px-2 py-0.5 rounded-full shadow-xs">
+            <span className="bg-[#FF9F1C] text-white text-[11px] font-bold px-2 py-0.5 rounded-full shadow-xs">
               {discount}% OFF
             </span>
           )}
           {product.isNewArrival && (
-            <span className="bg-[#10264A] text-white text-[10px] font-semibold px-2 py-0.5 rounded-full shadow-xs">
+            <span className="bg-[#172B4D] text-white text-[10px] font-semibold px-2 py-0.5 rounded-full shadow-xs">
               NEW
             </span>
           )}
@@ -70,7 +70,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
       <div className="p-3.5 flex-1 flex flex-col">
         <Link
           to={`/store/${product.storeId}`}
-          className="inline-flex items-center gap-1 text-[11px] font-medium text-[#0866E8] hover:underline mb-1 truncate"
+          className="inline-flex items-center gap-1 text-[11px] font-medium text-[#168A55] hover:underline mb-1 truncate"
         >
           <Store className="w-3 h-3 shrink-0" />
           <span className="truncate">{product.storeName}</span>
@@ -78,7 +78,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
 
         <Link
           to={`/product/${product.id}`}
-          className="text-sm font-semibold text-[#10264A] hover:text-[#0866E8] line-clamp-2 leading-snug mb-2"
+          className="text-sm font-semibold text-[#172B4D] hover:text-[#168A55] line-clamp-2 leading-snug mb-2"
         >
           {product.name}
         </Link>
@@ -95,7 +95,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
         {/* Price + Add button */}
         <div className="mt-auto pt-2 border-t border-slate-100 flex items-center justify-between gap-2">
           <div>
-            <div className="text-base font-bold text-[#10264A] leading-none">
+            <div className="text-base font-bold text-[#172B4D] leading-none">
               {formatINR(product.sellingPrice)}
             </div>
             {product.originalPrice > product.sellingPrice && (
@@ -108,7 +108,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
           <button
             onClick={() => addToCart(product, 1)}
             disabled={outOfStock}
-            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-[#0866E8] text-white hover:bg-[#0652BC] disabled:bg-slate-200 disabled:text-slate-400 transition-colors cursor-pointer disabled:cursor-not-allowed"
+            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-[#168A55] text-white hover:bg-[#116B45] disabled:bg-slate-200 disabled:text-slate-400 transition-colors cursor-pointer disabled:cursor-not-allowed"
           >
             <ShoppingCart className="w-3.5 h-3.5" />
             <span>Add</span>
