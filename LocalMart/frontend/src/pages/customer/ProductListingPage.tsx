@@ -20,6 +20,10 @@ export const ProductListingPage: React.FC = () => {
     searchParams.get('sub') || 'All'
   );
   const [maxPrice, setMaxPrice] = useState<number>(6000);
+  const [selectedBrand, setSelectedBrand] = useState<string>('All');
+  const [minRating, setMinRating] = useState<number>(0);
+  const [inStockOnly, setInStockOnly] = useState<boolean>(false);
+  const [visibleCount, setVisibleCount] = useState<number>(15);
   const [sortBy, setSortBy] = useState<string>(
     searchParams.get('sort') || 'featured'
   );
@@ -28,16 +32,19 @@ export const ProductListingPage: React.FC = () => {
   );
   const [showFilters, setShowFilters] = useState(false);
 
-  // Sync if route slug or query params change
-  React.useEffect(() => {
-    if (activeCategoryObj) {
-      setSelectedCategory(activeCategoryObj.name);
-      setSelectedSub(searchParams.get('sub') || 'All');
-    } else if (!slug) {
-      setSelectedCategory(searchParams.get('cat') || 'All');
-      setSelectedSub(searchParams.get('sub') || 'All');
-    }
-  }, [slug, activeCategoryObj, searchParams]);
+  const routeKey = `${slug || ''}|${searchParams.get('cat') || ''}|${searchParams.get('sub') || ''}`;
+  const [prevRouteKey, setPrevRouteKey] = useState(routeKey);
+  if (routeKey !== prevRouteKey) {
+    setPrevRouteKey(routeKey);
+    setSelectedCategory(activeCategoryObj?.name || searchParams.get('cat') || 'All');
+    setSelectedSub(searchParams.get('sub') || 'All');
+    setVisibleCount(15);
+  }
+
+  const availableBrands = useMemo(
+    () => Array.from(new Set(products.filter((p) => p.status !== 'Suspended').map((p) => p.brand))).sort(),
+    [products]
+  );
 
   const filtered = useMemo(() => {
     let list = products.filter((p) => p.status !== 'Suspended');
@@ -56,6 +63,15 @@ export const ProductListingPage: React.FC = () => {
     if (selectedSub !== 'All') {
       list = list.filter((p) => p.subcategory === selectedSub);
     }
+    if (selectedBrand !== 'All') {
+      list = list.filter((p) => p.brand === selectedBrand);
+    }
+    if (minRating > 0) {
+      list = list.filter((p) => p.rating >= minRating);
+    }
+    if (inStockOnly) {
+      list = list.filter((p) => p.stock > 0);
+    }
     if (onlyDeals) {
       list = list.filter((p) => p.isTopDeal || p.originalPrice > p.sellingPrice);
     }
@@ -71,7 +87,7 @@ export const ProductListingPage: React.FC = () => {
       list = [...list].sort((a, b) => b.createdAt.localeCompare(a.createdAt));
     }
     return list;
-  }, [products, stores, selectedCity, selectedCategory, selectedSub, onlyDeals, maxPrice, sortBy]);
+  }, [products, stores, selectedCity, selectedCategory, selectedSub, selectedBrand, minRating, inStockOnly, onlyDeals, maxPrice, sortBy]);
 
   const availableSubs = useMemo(() => {
     const cat = categories.find((c) => c.name === selectedCategory);
@@ -125,6 +141,9 @@ export const ProductListingPage: React.FC = () => {
               onClick={() => {
                 setSelectedCategory('All');
                 setSelectedSub('All');
+                setSelectedBrand('All');
+                setMinRating(0);
+                setInStockOnly(false);
                 setMaxPrice(6000);
                 setOnlyDeals(false);
               }}
@@ -219,6 +238,43 @@ export const ProductListingPage: React.FC = () => {
             Top Deals & Discounts Only
           </label>
 
+          <label className="flex items-center gap-2 text-xs font-medium text-slate-700 cursor-pointer">
+            <input
+              type="checkbox"
+              checked={inStockOnly}
+              onChange={(e) => setInStockOnly(e.target.checked)}
+              className="rounded accent-[#168A55]"
+            />
+            In-Stock Items Only
+          </label>
+
+          <div>
+            <label className="block text-xs font-semibold text-slate-600 mb-2">Brand</label>
+            <select
+              value={selectedBrand}
+              onChange={(e) => setSelectedBrand(e.target.value)}
+              className="w-full border border-[#E4EBE6] rounded-xl px-3 py-2 text-xs"
+            >
+              <option value="All">All Brands</option>
+              {availableBrands.map((b) => (
+                <option key={b} value={b}>{b}</option>
+              ))}
+            </select>
+          </div>
+
+          <div>
+            <label className="block text-xs font-semibold text-slate-600 mb-2">Minimum Rating</label>
+            <select
+              value={minRating}
+              onChange={(e) => setMinRating(Number(e.target.value))}
+              className="w-full border border-[#E4EBE6] rounded-xl px-3 py-2 text-xs"
+            >
+              <option value={0}>Any Rating</option>
+              <option value={4}>4.0★ & above</option>
+              <option value={4.5}>4.5★ & above</option>
+            </select>
+          </div>
+
           {showFilters && (
             <button
               onClick={() => setShowFilters(false)}
@@ -239,10 +295,22 @@ export const ProductListingPage: React.FC = () => {
               </p>
             </div>
           ) : (
-            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
-              {filtered.map((product) => (
-                <ProductCard key={product.id} product={product} />
-              ))}
+            <div className="space-y-6">
+              <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
+                {filtered.slice(0, visibleCount).map((product) => (
+                  <ProductCard key={product.id} product={product} />
+                ))}
+              </div>
+              {visibleCount < filtered.length && (
+                <div className="flex justify-center">
+                  <button
+                    onClick={() => setVisibleCount((c) => c + 15)}
+                    className="px-6 py-2.5 rounded-xl bg-white border border-[#E4EBE6] hover:border-[#168A55] text-sm font-semibold text-[#172B4D] hover:text-[#168A55] shadow-xs cursor-pointer"
+                  >
+                    Load More ({filtered.length - visibleCount} remaining)
+                  </button>
+                </div>
+              )}
             </div>
           )}
         </div>

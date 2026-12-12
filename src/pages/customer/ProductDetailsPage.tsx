@@ -37,12 +37,14 @@ export const ProductDetailsPage: React.FC = () => {
   const [quantity, setQuantity] = useState(1);
   const [selectedColor, setSelectedColor] = useState('Default');
   const [selectedSize, setSelectedSize] = useState('Standard');
+  const [pinInput, setPinInput] = useState('560001');
+  const [pinStatus, setPinStatus] = useState<string>('Illustrative delivery available in Bengaluru • Store pickup ready in 30 mins');
 
   React.useEffect(() => {
     if (product?.id) {
       trackProductView(product.id);
     }
-  }, [product?.id]);
+  }, [product?.id, trackProductView]);
 
   // Review form state
   const [rating, setRating] = useState(5);
@@ -222,6 +224,56 @@ export const ProductDetailsPage: React.FC = () => {
               <div className="text-slate-600">{product.returnPolicy || '7-Day Replacement / Return (Demo)'}</div>
               <div className="text-slate-500">{product.warranty || 'Seller Assured Local Quality'}</div>
             </div>
+          </div>
+
+          {/* Specifications Table */}
+          <div className="rounded-xl border border-[#E4EBE6] bg-white p-3.5 space-y-2 text-xs">
+            <div className="font-bold text-[#172B4D]">Product Specifications</div>
+            <div className="grid grid-cols-2 gap-y-1.5 gap-x-4">
+              <span className="text-slate-500">Brand</span>
+              <span className="font-semibold text-[#172B4D]">{product.brand}</span>
+              <span className="text-slate-500">Category</span>
+              <span className="font-semibold text-[#172B4D]">{product.category} / {product.subcategory}</span>
+              <span className="text-slate-500">SKU</span>
+              <span className="font-semibold text-[#172B4D]">{product.sku}</span>
+              <span className="text-slate-500">Availability</span>
+              <span className="font-semibold text-[#168A55]">
+                {outOfStock ? 'Out of Stock' : `${product.stock} units in stock`}
+              </span>
+            </div>
+          </div>
+
+          {/* Delivery PIN Code Checker */}
+          <div className="rounded-xl border border-[#E4EBE6] bg-white p-3.5 space-y-2 text-xs">
+            <div className="font-bold text-[#172B4D] flex items-center gap-1.5">
+              <MapPin className="w-3.5 h-3.5 text-[#168A55]" /> Check Delivery & Pickup Availability (Demo)
+            </div>
+            <div className="flex gap-2">
+              <input
+                type="text"
+                maxLength={6}
+                value={pinInput}
+                onChange={(e) => setPinInput(e.target.value.replace(/\D/g, ''))}
+                placeholder="Enter 6-digit PIN"
+                className="flex-1 border border-[#E4EBE6] rounded-lg px-3 py-1.5 text-xs focus:outline-none focus:border-[#168A55]"
+              />
+              <button
+                type="button"
+                onClick={() => {
+                  if (pinInput.length !== 6) {
+                    setPinStatus('Please enter a valid 6-digit PIN code.');
+                  } else {
+                    setPinStatus(
+                      `Illustrative local delivery available to ${pinInput} (${store?.city || 'Local Hub'}) • Store pickup in ${store?.pickupTime || '30 mins'}`
+                    );
+                  }
+                }}
+                className="px-3.5 py-1.5 rounded-lg bg-[#172B4D] text-white font-semibold hover:bg-[#168A55] cursor-pointer"
+              >
+                Check
+              </button>
+            </div>
+            <div className="text-[11px] text-[#66756D]">{pinStatus}</div>
           </div>
 
           {/* Fulfilment Options Preview */}

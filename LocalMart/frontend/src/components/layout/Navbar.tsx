@@ -90,10 +90,18 @@ export const Navbar: React.FC = () => {
               <Link to="/support" className="hover:text-white transition-colors">
                 Help & Support
               </Link>
-              <span className="text-slate-500">•</span>
-              <Link to="/login" className="text-emerald-300 hover:text-white font-medium transition-colors">
-                Partner / Account Login
-              </Link>
+              {!currentUser && (
+                <>
+                  <span className="text-slate-500">•</span>
+                  <Link to="/login" className="text-emerald-300 hover:text-white font-medium transition-colors">
+                    Sign In
+                  </Link>
+                  <span className="text-slate-500">•</span>
+                  <Link to="/register" className="text-amber-300 hover:text-white font-medium transition-colors">
+                    Register
+                  </Link>
+                </>
+              )}
             </div>
           </div>
         </div>
@@ -257,34 +265,68 @@ export const Navbar: React.FC = () => {
                           {currentUser.role} session
                         </span>
                       </div>
-                      <Link
-                        to="/dashboard"
-                        onClick={() => setAccountOpen(false)}
-                        className="flex items-center gap-2.5 px-4 py-2 text-sm font-semibold text-[#168A55] hover:bg-emerald-50"
-                      >
-                        <Grid className="w-4 h-4" /> System Dashboard
-                      </Link>
-                      <Link
-                        to="/account"
-                        onClick={() => setAccountOpen(false)}
-                        className="flex items-center gap-2.5 px-4 py-2 text-sm hover:bg-slate-50"
-                      >
-                        <User className="w-4 h-4 text-slate-500" /> My Account
-                      </Link>
-                      <Link
-                        to="/orders"
-                        onClick={() => setAccountOpen(false)}
-                        className="flex items-center gap-2.5 px-4 py-2 text-sm hover:bg-slate-50"
-                      >
-                        <Package className="w-4 h-4 text-slate-500" /> My Orders
-                      </Link>
-                      <Link
-                        to="/wishlist"
-                        onClick={() => setAccountOpen(false)}
-                        className="flex items-center gap-2.5 px-4 py-2 text-sm hover:bg-slate-50"
-                      >
-                        <Heart className="w-4 h-4 text-slate-500" /> Wishlist ({wishlist.length})
-                      </Link>
+                      {currentUser.role === 'customer' ? (
+                        <>
+                          <Link
+                            to="/account"
+                            onClick={() => setAccountOpen(false)}
+                            className="flex items-center gap-2.5 px-4 py-2 text-sm font-semibold text-[#168A55] hover:bg-emerald-50"
+                          >
+                            <User className="w-4 h-4" /> My Account
+                          </Link>
+                          <Link
+                            to="/account/profile"
+                            onClick={() => setAccountOpen(false)}
+                            className="flex items-center gap-2.5 px-4 py-2 text-sm hover:bg-slate-50"
+                          >
+                            <User className="w-4 h-4 text-slate-500" /> My Profile
+                          </Link>
+                          <Link
+                            to="/account/addresses"
+                            onClick={() => setAccountOpen(false)}
+                            className="flex items-center gap-2.5 px-4 py-2 text-sm hover:bg-slate-50"
+                          >
+                            <MapPin className="w-4 h-4 text-slate-500" /> Saved Addresses
+                          </Link>
+                          <Link
+                            to="/orders"
+                            onClick={() => setAccountOpen(false)}
+                            className="flex items-center gap-2.5 px-4 py-2 text-sm hover:bg-slate-50"
+                          >
+                            <Package className="w-4 h-4 text-slate-500" /> My Orders
+                          </Link>
+                          <Link
+                            to="/wishlist"
+                            onClick={() => setAccountOpen(false)}
+                            className="flex items-center gap-2.5 px-4 py-2 text-sm hover:bg-slate-50"
+                          >
+                            <Heart className="w-4 h-4 text-slate-500" /> Wishlist ({wishlist.length})
+                          </Link>
+                          <Link
+                            to="/account?tab=settings"
+                            onClick={() => setAccountOpen(false)}
+                            className="flex items-center gap-2.5 px-4 py-2 text-sm hover:bg-slate-50"
+                          >
+                            <Grid className="w-4 h-4 text-slate-500" /> Account Settings
+                          </Link>
+                        </>
+                      ) : (
+                        <Link
+                          to={
+                            currentUser.role === 'seller'
+                              ? '/seller/dashboard'
+                              : currentUser.role === 'restaurant'
+                              ? '/restaurant/dashboard'
+                              : currentUser.role === 'delivery'
+                              ? '/delivery/dashboard'
+                              : '/admin/dashboard'
+                          }
+                          onClick={() => setAccountOpen(false)}
+                          className="flex items-center gap-2.5 px-4 py-2 text-sm font-semibold text-[#168A55] hover:bg-emerald-50"
+                        >
+                          <Grid className="w-4 h-4" /> Go to {currentUser.role.charAt(0).toUpperCase() + currentUser.role.slice(1)} Dashboard
+                        </Link>
+                      )}
                       <div className="my-1 border-t border-slate-100" />
                       <Link
                         to="/support"

@@ -18,7 +18,7 @@ import { ProductCard } from '../../components/products/ProductCard';
 import { makeSvgFallback } from '../../utils/format';
 
 export const HomePage: React.FC = () => {
-  const { products, stores, categories, restaurants, recentlyViewed, selectedCity } = useApp();
+  const { products, stores, categories, restaurants, recentlyViewed, selectedCity, currentUser, orders, wishlist } = useApp();
 
   const activeProducts = products.filter((p) => p.status !== 'Suspended');
   const cityFilteredStores =
@@ -34,7 +34,34 @@ export const HomePage: React.FC = () => {
   const featuredProducts = activeProducts.filter((p) => p.isFeatured).slice(0, 8);
   const topDeals = activeProducts.filter((p) => p.isTopDeal).slice(0, 5);
   const newArrivals = activeProducts.filter((p) => p.isNewArrival).slice(0, 5);
+  const bestSellers = [...activeProducts].sort((a, b) => b.reviewCount - a.reviewCount).slice(0, 5);
+  const trendingProducts = [...activeProducts].sort((a, b) => b.rating - a.rating).slice(0, 5);
   const recentProducts = activeProducts.filter((p) => recentlyViewed.includes(p.id)).slice(0, 5);
+
+  const visibleStoreIds = new Set(visibleStores.map((s) => s.id));
+  const nearbyProducts = activeProducts.filter((p) => visibleStoreIds.has(p.storeId)).slice(0, 5);
+
+  const buyAgainIds = currentUser
+    ? Array.from(
+        new Set(
+          orders
+            .filter((o) => o.customerId === currentUser.id)
+            .flatMap((o) => o.items.map((i) => i.productId))
+        )
+      )
+    : [];
+  const buyAgainProducts = activeProducts.filter((p) => buyAgainIds.includes(p.id)).slice(0, 5);
+
+  const preferredCategories = new Set(
+    activeProducts
+      .filter((p) => wishlist.includes(p.id) || recentlyViewed.includes(p.id))
+      .map((p) => p.category)
+  );
+  const recommendedProducts = (
+    preferredCategories.size > 0
+      ? activeProducts.filter((p) => preferredCategories.has(p.category))
+      : trendingProducts
+  ).slice(0, 5);
 
   return (
     <div className="space-y-12 pb-8">
@@ -305,6 +332,79 @@ export const HomePage: React.FC = () => {
           ))}
         </div>
       </section>
+
+      {/* Best Sellers & Trending */}
+      <section className="w-full px-4 sm:px-6 lg:px-8">
+        <div className="flex items-center justify-between mb-5">
+          <div>
+            <h2 className="text-xl sm:text-2xl font-display font-bold text-[#172B4D]">
+              Best Sellers & Trending
+            </h2>
+            <p className="text-xs sm:text-sm text-slate-500">
+              Most-reviewed neighborhood favourites across LocalMart
+            </p>
+          </div>
+          <Link
+            to="/products?sort=rating"
+            className="text-sm font-semibold text-[#168A55] hover:underline flex items-center gap-1"
+          >
+            Top Rated <ArrowRight className="w-4 h-4" />
+          </Link>
+        </div>
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
+          {bestSellers.map((product) => (
+            <ProductCard key={product.id} product={product} />
+          ))}
+        </div>
+      </section>
+
+      {/* Buy Again (for logged-in customers with past orders) */}
+      {buyAgainProducts.length > 0 && (
+        <section className="w-full px-4 sm:px-6 lg:px-8">
+          <div className="flex items-center justify-between mb-5">
+            <div>
+              <h2 className="text-xl sm:text-2xl font-display font-bold text-[#172B4D]">
+                Buy Again
+              </h2>
+              <p className="text-xs sm:text-sm text-slate-500">
+                Quickly reorder items from your previous LocalMart orders
+              </p>
+            </div>
+            <Link to="/orders" className="text-sm font-semibold text-[#168A55] hover:underline">
+              View Orders →
+            </Link>
+          </div>
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
+            {buyAgainProducts.map((product) => (
+              <ProductCard key={product.id} product={product} />
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* Recommended & Local Nearby */}
+      {recommendedProducts.length > 0 && (
+        <section className="w-full px-4 sm:px-6 lg:px-8">
+          <div className="flex items-center justify-between mb-5">
+            <div>
+              <h2 className="text-xl sm:text-2xl font-display font-bold text-[#172B4D]">
+                {selectedCity === 'All Cities' ? 'Recommended For You' : `Local & Nearby in ${selectedCity}`}
+              </h2>
+              <p className="text-xs sm:text-sm text-slate-500">
+                Curated picks from verified neighbourhood sellers
+              </p>
+            </div>
+            <Link to="/products" className="text-sm font-semibold text-[#168A55] hover:underline">
+              Explore More →
+            </Link>
+          </div>
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
+            {(selectedCity !== 'All Cities' && nearbyProducts.length > 0 ? nearbyProducts : recommendedProducts).map((product) => (
+              <ProductCard key={product.id} product={product} />
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* Zomato-Style Food & Restaurant Recommendations */}
       <section className="w-full px-4 sm:px-6 lg:px-8">

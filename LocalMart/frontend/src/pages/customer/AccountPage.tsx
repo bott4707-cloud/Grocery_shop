@@ -53,13 +53,26 @@ export const AccountPage: React.FC = () => {
   const location = useLocation();
   const navigate = useNavigate();
 
+  const queryTab = new URLSearchParams(location.search).get('tab') as AccountTab | null;
   const initialTab: AccountTab =
-    location.pathname === '/account/addresses'
+    queryTab && ['overview', 'profile', 'addresses', 'reviews', 'returns', 'settings'].includes(queryTab)
+      ? queryTab
+      : location.pathname === '/account/addresses'
       ? 'addresses'
       : location.pathname === '/account/profile'
       ? 'profile'
       : 'overview';
   const [activeTab, setActiveTab] = useState<AccountTab>(initialTab);
+
+  React.useEffect(() => {
+    if (queryTab && ['overview', 'profile', 'addresses', 'reviews', 'returns', 'settings'].includes(queryTab)) {
+      setActiveTab(queryTab);
+    } else if (location.pathname === '/account/addresses') {
+      setActiveTab('addresses');
+    } else if (location.pathname === '/account/profile') {
+      setActiveTab('profile');
+    }
+  }, [location.pathname, queryTab]);
 
   // Profile Edit State
   const [isEditingProfile, setIsEditingProfile] = useState(false);
