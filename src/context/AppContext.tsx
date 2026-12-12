@@ -4,6 +4,8 @@ import type {
   CartItem,
   Category,
   Customer,
+  DeliveryPartner,
+  DeliverySpeed,
   FulfilmentType,
   MarketplaceSettings,
   Order,
@@ -98,11 +100,14 @@ interface AppContextValue {
   // Orders & Checkout
   placeMultiStoreOrder: (params: {
     fulfilmentByStore: Record<string, FulfilmentType>;
+    deliverySpeedByStore?: Record<string, DeliverySpeed>;
+    deliveryInstructions?: string;
     shippingAddress: string;
     paymentMethod: string;
   }) => Order[];
   updateOrderStatus: (orderId: string, nextStatus: OrderStatus, note?: string) => void;
   verifyPickupOrder: (orderId: string, enteredCode: string) => boolean;
+  verifyDeliveryOtp: (orderId: string, enteredOtp: string) => boolean;
 
   // Products
   addProduct: (product: Omit<Product, 'id' | 'createdAt' | 'rating' | 'reviewCount' | 'status'>) => Product;
@@ -364,10 +369,14 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
   const placeMultiStoreOrder = ({
     fulfilmentByStore,
+    deliverySpeedByStore = {},
+    deliveryInstructions = 'Hand it to me',
     shippingAddress,
     paymentMethod,
   }: {
     fulfilmentByStore: Record<string, FulfilmentType>;
+    deliverySpeedByStore?: Record<string, DeliverySpeed>;
+    deliveryInstructions?: string;
     shippingAddress: string;
     paymentMethod: string;
   }): Order[] => {
@@ -379,20 +388,55 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       grouped.set(sid, list);
     });
 
+    const DEMO_RIDERS: DeliveryPartner[] = [
+      { name: 'Ramesh Gowda', phone: '+91 98455 77102', vehicle: 'Ather 450X EV • KA-03-EV-4821', rating: 4.9, etaMinutes: 16, distanceKm: 1.8 },
+      { name: 'Arjun Nair', phone: '+91 98204 66192', vehicle: 'Ola S1 Pro • MH-02-EV-9021', rating: 4.8, etaMinutes: 22, distanceKm: 2.5 },
+      { name: 'Deepak Sharma', phone: '+91 98118 33409', vehicle: 'TVS iQube EV • DL-3C-EV-5120', rating: 4.9, etaMinutes: 19, distanceKm: 2.1 },
+    ];
+
     const now = new Date().toISOString();
     const createdOrders: Order[] = [];
 
     grouped.forEach((items, storeId) => {
       const store = stores.find((s) => s.id === storeId);
       const fulfilmentType: FulfilmentType = fulfilmentByStore[storeId] || 'delivery';
+      const deliverySpeed: DeliverySpeed = deliverySpeedByStore[storeId] || 'express';
       const subtotal = items.reduce((sum, i) => sum + i.product.sellingPrice * i.quantity, 0);
-      const deliveryFee =
+      const baseDeliveryFee =
         fulfilmentType === 'pickup'
           ? 0
           : store && subtotal >= store.freeDeliveryAbove
-          ? 0
-          : store?.deliveryFee ?? settings.defaultDeliveryFee;
+            ? 0
+            : store?.deliveryFee ?? settings.defaultDeliveryFee;
+      const expressSurcharge =
+        fulfilmentType === 'delivery' && deliverySpeed === 'express' ? 25 : 0;
+      const deliveryFee = baseDeliveryFee + expressSurcharge;
+      const expressSurcharge =
+        fulfilmentType === 'delivery' && deliverySpeed === 'express' ? 25 : 0;
+      const deliveryFee = baseDeliveryFee + expressSurcharge;
       const pickupCode = fulfilmentType === 'pickup' ? generatePickupCode() : undefined;
+      const deliveryOtp =
+        fulfilmentType === 'delivery'
+          ? String(Math.floor(1000 + Math.random() * 9000))
+          : undefined;
+      const rider =
+        fulfilmentType === 'delivery'
+          ? DEMO_RIDERS[Math.floor(Math.random() * DEMO_RIDERS.length)]
+          : undefined;
+
+      const deliverySlot =
+        deliverySpeed === 'express'
+          ? '15–20 mins Express (Blinkit-style)'
+          : deliverySpeed === 'same_day'
+            ? 'Same-Day Slot (4:00 PM – 6:00 PM)'
+            : 'Standard Next-Day Delivery';
+
+      const deliverySlot =
+        deliverySpeed === 'express'
+          ? '15–20 mins Express (Blinkit-style)'
+          : deliverySpeed === 'same_day'
+          ? 'Same-Day Slot (4:00 PM – 6:00 PM)'
+          : 'Standard Next-Day Delivery';
 
       const order: Order = {
         id: `ORD-2026-${Math.floor(1000 + Math.random() * 9000)}`,
@@ -413,6 +457,11 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         deliveryFee,
         total: subtotal + deliveryFee,
         fulfilmentType,
+        deliverySpeed: fulfilmentType === 'delivery' ? deliverySpeed : undefined,
+        deliverySlot: fulfilmentType === 'delivery' ? deliverySlot : undefined,
+        deliveryInstructions: fulfilmentType === 'delivery' ? deliveryInstructions : undefined,
+        deliveryOtp,
+        deliveryPartner: rider,
         status: 'Pending',
         pickupCode,
         pickupVerified: false,
@@ -422,7 +471,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         estimatedTime:
           fulfilmentType === 'pickup'
             ? `Estimated ready in ${store?.pickupTime || '30 mins'}`
-            : 'Same-day / Next-day local delivery',
+            : deliverySlot,
         timeline: [
           {
             status: 'Pending',
@@ -430,7 +479,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
             note:
               fulfilmentType === 'pickup'
                 ? 'Store pickup order placed. Awaiting shop confirmation.'
-                : 'Home delivery order placed. Awaiting shop confirmation.',
+                : `${deliverySlot} order placed. Rider ${rider?.name} on standby.`,
           },
         ],
       };
@@ -491,6 +540,21 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       orderId,
       'Collected',
       `Pickup code ${target.pickupCode} verified at store counter. Order collected.`
+    );
+    return true;
+  };
+
+  const verifyDeliveryOtp = (orderId: string, enteredOtp: string): boolean => {
+    const target = orders.find((o) => o.id === orderId);
+    if (!target) return false;
+    if (target.deliveryOtp && target.deliveryOtp.trim() !== enteredOtp.trim()) {
+      showToast('Invalid delivery OTP. Please confirm the 4-digit OTP with the customer.', 'error');
+      return false;
+    }
+    updateOrderStatus(
+      orderId,
+      'Delivered',
+      `Customer doorstep OTP ${target.deliveryOtp || ''} verified by rider. Package delivered.`
     );
     return true;
   };
@@ -705,6 +769,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         placeMultiStoreOrder,
         updateOrderStatus,
         verifyPickupOrder,
+        verifyDeliveryOtp,
         addProduct,
         updateProduct,
         deleteProduct,

@@ -90,6 +90,17 @@ export interface Customer {
 
 export type FulfilmentType = 'delivery' | 'pickup';
 
+export type DeliverySpeed = 'express' | 'same_day' | 'standard';
+
+export interface DeliveryPartner {
+  name: string;
+  phone: string;
+  vehicle: string;
+  rating: number;
+  etaMinutes: number;
+  distanceKm: number;
+}
+
 export type DeliveryOrderStatus =
   | 'Pending'
   | 'Confirmed'
@@ -134,6 +145,11 @@ export interface Order {
   deliveryFee: number;
   total: number;
   fulfilmentType: FulfilmentType;
+  deliverySpeed?: DeliverySpeed;
+  deliverySlot?: string;
+  deliveryInstructions?: string;
+  deliveryOtp?: string;
+  deliveryPartner?: DeliveryPartner;
   status: OrderStatus;
   pickupCode?: string;
   pickupVerified?: boolean;

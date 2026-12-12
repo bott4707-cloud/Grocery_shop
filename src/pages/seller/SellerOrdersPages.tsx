@@ -10,8 +10,7 @@ const NEXT_DELIVERY_ACTION: Partial<Record<OrderStatus, { next: OrderStatus; lab
   Pending: { next: 'Confirmed', label: 'Confirm Order' },
   Confirmed: { next: 'Processing', label: 'Start Processing' },
   Processing: { next: 'Packed', label: 'Mark Packed' },
-  Packed: { next: 'Dispatched', label: 'Dispatch Order' },
-  Dispatched: { next: 'Delivered', label: 'Mark Delivered' },
+  Packed: { next: 'Dispatched', label: 'Dispatch with Rider' },
 };
 
 const NEXT_PICKUP_ACTION: Partial<Record<OrderStatus, { next: OrderStatus; label: string }>> = {
@@ -25,11 +24,14 @@ interface SellerOrdersViewProps {
 }
 
 export const SellerOrdersPage: React.FC<SellerOrdersViewProps> = ({ mode }) => {
-  const { currentUser, orders, stores, updateOrderStatus, verifyPickupOrder } = useApp();
+  const { currentUser, orders, stores, updateOrderStatus, verifyPickupOrder, verifyDeliveryOtp } =
+    useApp();
   const storeId = currentUser?.storeId || stores[0]?.id;
 
   const [verifyTarget, setVerifyTarget] = useState<Order | null>(null);
   const [enteredCode, setEnteredCode] = useState('');
+  const [otpTarget, setOtpTarget] = useState<Order | null>(null);
+  const [enteredOtp, setEnteredOtp] = useState('');
 
   const myOrders = orders.filter((o) => {
     if (o.storeId !== storeId) return false;
@@ -45,6 +47,16 @@ export const SellerOrdersPage: React.FC<SellerOrdersViewProps> = ({ mode }) => {
     if (ok) {
       setVerifyTarget(null);
       setEnteredCode('');
+    }
+  };
+
+  const handleOtpSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!otpTarget) return;
+    const ok = verifyDeliveryOtp(otpTarget.id, enteredOtp);
+    if (ok) {
+      setOtpTarget(null);
+      setEnteredOtp('');
     }
   };
 
@@ -169,6 +181,19 @@ export const SellerOrdersPage: React.FC<SellerOrdersViewProps> = ({ mode }) => {
                     </button>
                   )}
 
+                  {order.fulfilmentType === 'delivery' &&
+                    order.status === 'Dispatched' && (
+                      <button
+                        onClick={() => {
+                          setOtpTarget(order);
+                          setEnteredOtp(order.deliveryOtp || '');
+                        }}
+                        className="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition-colors cursor-pointer"
+                      >
+                        Verify Delivery OTP & Mark Delivered
+                      </button>
+                    )}
+
                   {order.fulfilmentType === 'pickup' &&
                     order.status === 'Ready for Pickup' && (
                       <button
@@ -229,6 +254,55 @@ export const SellerOrdersPage: React.FC<SellerOrdersViewProps> = ({ mode }) => {
                 className="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold cursor-pointer"
               >
                 Verify & Mark Collected
+              </button>
+            </div>
+          </form>
+        )}
+      </Modal>
+
+      {/* Delivery OTP Verification Modal */}
+      <Modal
+        open={!!otpTarget}
+        onClose={() => setOtpTarget(null)}
+        title="Verify Doorstep Delivery OTP"
+      >
+        {otpTarget && (
+          <form onSubmit={handleOtpSubmit} className="space-y-4">
+            <p className="text-xs text-slate-600">
+              Confirm the 4-digit OTP shared by <strong>{otpTarget.customerName}</strong> at the doorstep to mark <strong>{otpTarget.id}</strong> as Delivered.
+            </p>
+            {otpTarget.deliveryOtp && (
+              <div className="bg-blue-50 p-3 rounded-xl text-xs text-slate-600">
+                Demo hint: Expected OTP is{' '}
+                <strong className="font-mono text-[#0866E8]">{otpTarget.deliveryOtp}</strong>
+              </div>
+            )}
+            <div>
+              <label className="block text-xs font-semibold text-slate-600 mb-1">
+                Enter 4-Digit Delivery OTP
+              </label>
+              <input
+                type="text"
+                required
+                value={enteredOtp}
+                onChange={(e) => setEnteredOtp(e.target.value)}
+                placeholder="4-digit PIN"
+                className="w-full border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm font-mono focus:outline-none focus:border-[#0866E8]"
+              />
+            </div>
+            <div className="flex justify-end gap-2">
+              <button
+                type="button"
+                onClick={() => setOtpTarget(null)}
+                className="px-4 py-2 rounded-xl border border-slate-200 text-xs font-semibold"
+              >
+                Cancel
+              </button>
+              <button
+                type="submit"
+                className="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold cursor-pointer"
+              >
+                Confirm Delivered
               </button>
             </div>
           </form>

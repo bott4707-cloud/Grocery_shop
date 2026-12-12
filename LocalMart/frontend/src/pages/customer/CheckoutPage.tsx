@@ -10,7 +10,7 @@ import {
   Zap,
 } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
-import type { FulfilmentType, Order } from '../../types';
+import type { DeliverySpeed, FulfilmentType, Order } from '../../types';
 import { formatINR } from '../../utils/format';
 
 export const CheckoutPage: React.FC = () => {
@@ -34,6 +34,14 @@ export const CheckoutPage: React.FC = () => {
     });
     return init;
   });
+  const [deliverySpeedByStore, setDeliverySpeedByStore] = useState<Record<string, DeliverySpeed>>(() => {
+    const init: Record<string, DeliverySpeed> = {};
+    grouped.forEach((_, storeId) => {
+      init[storeId] = 'express';
+    });
+    return init;
+  });
+  const [deliveryInstructions, setDeliveryInstructions] = useState('Hand it to me');
 
   const [shippingAddress, setShippingAddress] = useState(
     currentUser?.address || 'Flat 402, Palm Grove Apartments, Indiranagar, Bengaluru 560038'
@@ -54,15 +62,17 @@ export const CheckoutPage: React.FC = () => {
       subtotal += storeSub;
       const mode = fulfilmentByStore[storeId] || 'delivery';
       if (mode === 'delivery') {
-        const fee =
+        const speed = deliverySpeedByStore[storeId] || 'express';
+        const baseFee =
           store && storeSub >= store.freeDeliveryAbove
             ? 0
             : store?.deliveryFee ?? settings.defaultDeliveryFee;
-        deliveryFee += fee;
+        const expressExtra = speed === 'express' ? 25 : 0;
+        deliveryFee += baseFee + expressExtra;
       }
     });
     return { subtotal, deliveryFee, total: subtotal + deliveryFee };
-  }, [grouped, stores, fulfilmentByStore, settings.defaultDeliveryFee]);
+  }, [grouped, stores, fulfilmentByStore, deliverySpeedByStore, settings.defaultDeliveryFee]);
 
   if (placedOrders) {
     return (
@@ -149,6 +159,8 @@ export const CheckoutPage: React.FC = () => {
     e.preventDefault();
     const created = placeMultiStoreOrder({
       fulfilmentByStore,
+      deliverySpeedByStore,
+      deliveryInstructions,
       shippingAddress,
       paymentMethod,
     });
@@ -267,23 +279,99 @@ export const CheckoutPage: React.FC = () => {
                     </p>
                   </button>
                 </div>
+
+                {/* Delivery Speed Tier (Blinkit / Flipkart / Amazon style) */}
+                {selectedMode === 'delivery' && (
+                  <div className="pt-2 space-y-2">
+                    <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                      Select Delivery Speed
+                    </div>
+                    <div className="grid sm:grid-cols-3 gap-2.5">
+                      {[
+                        {
+                          key: 'express' as DeliverySpeed,
+                          title: '⚡ 15–20 Mins Express',
+                          sub: 'Blinkit-style live rider (+₹25)',
+                        },
+                        {
+                          key: 'same_day' as DeliverySpeed,
+                          title: '🚚 Same-Day Slot',
+                          sub: 'Today, 4 PM – 6 PM',
+                        },
+                        {
+                          key: 'standard' as DeliverySpeed,
+                          title: '📦 Standard Delivery',
+                          sub: 'Tomorrow by 8 PM',
+                        },
+                      ].map((tier) => {
+                        const activeSpeed = (deliverySpeedByStore[storeId] || 'express') === tier.key;
+                        return (
+                          <button
+                            key={tier.key}
+                            type="button"
+                            onClick={() =>
+                              setDeliverySpeedByStore((prev) => ({ ...prev, [storeId]: tier.key }))
+                            }
+                            className={`p-2.5 rounded-xl border text-left transition-all cursor-pointer ${
+                              activeSpeed
+                                ? 'border-[#0866E8] bg-blue-50 text-[#10264A]'
+                                : 'border-slate-200 hover:border-slate-300 text-slate-700'
+                            }`}
+                          >
+                            <div className="text-xs font-bold">{tier.title}</div>
+                            <div className="text-[11px] text-slate-500 mt-0.5">{tier.sub}</div>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                )}
               </div>
             );
           })}
 
-          {/* Delivery Address */}
+          {/* Delivery Address & Instructions */}
           {hasAnyDelivery && (
-            <div className="bg-white rounded-2xl border border-slate-200 p-5 space-y-3">
-              <div className="flex items-center gap-2 font-bold text-sm text-[#10264A]">
-                <MapPin className="w-4 h-4 text-[#0866E8]" /> Delivery Address
+            <div className="bg-white rounded-2xl border border-slate-200 p-5 space-y-4">
+              <div className="space-y-2">
+                <div className="flex items-center gap-2 font-bold text-sm text-[#10264A]">
+                  <MapPin className="w-4 h-4 text-[#0866E8]" /> Delivery Address
+                </div>
+                <textarea
+                  rows={2}
+                  required
+                  value={shippingAddress}
+                  onChange={(e) => setShippingAddress(e.target.value)}
+                  className="w-full border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#0866E8]"
+                />
               </div>
-              <textarea
-                rows={2}
-                required
-                value={shippingAddress}
-                onChange={(e) => setShippingAddress(e.target.value)}
-                className="w-full border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#0866E8]"
-              />
+
+              <div className="space-y-2">
+                <div className="text-xs font-bold text-[#10264A]">
+                  Delivery Instructions (Optional)
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  {[
+                    'Hand it to me',
+                    'Leave at door & ring bell once',
+                    'Call on arrival',
+                    'Leave with security guard',
+                  ].map((inst) => (
+                    <button
+                      type="button"
+                      key={inst}
+                      onClick={() => setDeliveryInstructions(inst)}
+                      className={`px-3 py-1.5 rounded-xl border text-xs font-medium cursor-pointer ${
+                        deliveryInstructions === inst
+                          ? 'border-[#0866E8] bg-blue-50 text-[#0866E8] font-semibold'
+                          : 'border-slate-200 text-slate-600 hover:bg-slate-50'
+                      }`}
+                    >
+                      {inst}
+                    </button>
+                  ))}
+                </div>
+              </div>
             </div>
           )}
 
