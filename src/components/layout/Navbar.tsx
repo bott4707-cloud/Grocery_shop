@@ -292,6 +292,13 @@ export const Navbar: React.FC = () => {
                         </span>
                       </div>
                       <Link
+                        to="/dashboard"
+                        onClick={() => setAccountOpen(false)}
+                        className="flex items-center gap-2.5 px-4 py-2 text-sm font-semibold text-[#168A55] hover:bg-emerald-50"
+                      >
+                        <Grid className="w-4 h-4" /> System Dashboard
+                      </Link>
+                      <Link
                         to="/account"
                         onClick={() => setAccountOpen(false)}
                         className="flex items-center gap-2.5 px-4 py-2 text-sm hover:bg-slate-50"

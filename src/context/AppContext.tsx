@@ -348,6 +348,14 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       quickDemoLogin('admin');
       return { ok: true };
     }
+    if (role === 'restaurant') {
+      quickDemoLogin('restaurant');
+      return { ok: true };
+    }
+    if (role === 'delivery') {
+      quickDemoLogin('delivery');
+      return { ok: true };
+    }
     if (role === 'seller') {
       const matchedStore = stores.find((s) => s.email.toLowerCase() === email.toLowerCase()) || stores[0];
       quickDemoLogin('seller', matchedStore.id);

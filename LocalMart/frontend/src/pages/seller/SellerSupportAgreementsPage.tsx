@@ -93,9 +93,8 @@ export const SellerSupportPage: React.FC = () => {
             <div
               key={n.id}
               onClick={() => markNotificationRead(n.id)}
-              className={`p-3.5 rounded-xl border text-xs cursor-pointer ${
-                n.isRead ? 'bg-[#F7F9F7] border-[#E4EBE6]' : 'bg-emerald-50 border-[#168A55]/40'
-              }`}
+              className={`p-3.5 rounded-xl border text-xs cursor-pointer ${n.isRead ? 'bg-[#F7F9F7] border-[#E4EBE6]' : 'bg-emerald-50 border-[#168A55]/40'
+                }`}
             >
               <div className="font-bold text-[#172B4D]">{n.title}</div>
               <div className="text-[#66756D] mt-0.5">{n.message}</div>

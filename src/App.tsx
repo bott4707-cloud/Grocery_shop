@@ -53,6 +53,7 @@ import { AgreementsPage } from './pages/customer/AgreementsPage';
 import { SupportPage } from './pages/customer/SupportPage';
 import { WishlistPage } from './pages/customer/WishlistPage';
 import { ReviewsPage } from './pages/customer/ReviewsPage';
+import { SystemDashboardPage } from './pages/common/SystemDashboardPage';
 
 // Seller Pages
 import { SellerRegisterPage } from './pages/seller/SellerRegisterPage';
@@ -212,6 +213,8 @@ export function App() {
             <Route path="/register" element={<RegisterPage />} />
             <Route path="/account" element={<AccountPage />} />
             <Route path="/profile" element={<AccountPage />} />
+            <Route path="/dashboard" element={<SystemDashboardPage />} />
+            <Route path="/portal" element={<SystemDashboardPage />} />
             <Route path="/orders" element={<OrdersPage />} />
             <Route path="/orders/:id/track" element={<OrderTrackingPage />} />
             <Route path="/track/:id" element={<OrderTrackingPage />} />
