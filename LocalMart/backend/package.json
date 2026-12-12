@@ -1,0 +1,11 @@
+{
+  "name": "localmart-backend",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Backend API scaffold for LocalMart marketplace (reserved for future server-side development).",
+  "scripts": {
+    "dev": "echo \"Backend scaffold ready — implement server entry point when ready\"",
+    "test": "echo \"No backend tests configured yet\""
+  }
+}
