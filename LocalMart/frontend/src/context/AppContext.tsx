@@ -425,8 +425,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         deliverySpeed === 'express'
           ? '15–20 mins Express (Blinkit-style)'
           : deliverySpeed === 'same_day'
-            ? 'Same-Day Slot (4:00 PM – 6:00 PM)'
-            : 'Standard Next-Day Delivery';
+          ? 'Same-Day Slot (4:00 PM – 6:00 PM)'
+          : 'Standard Next-Day Delivery';
 
       const order: Order = {
         id: `ORD-2026-${Math.floor(1000 + Math.random() * 9000)}`,

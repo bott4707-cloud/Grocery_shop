@@ -411,9 +411,6 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       const expressSurcharge =
         fulfilmentType === 'delivery' && deliverySpeed === 'express' ? 25 : 0;
       const deliveryFee = baseDeliveryFee + expressSurcharge;
-      const expressSurcharge =
-        fulfilmentType === 'delivery' && deliverySpeed === 'express' ? 25 : 0;
-      const deliveryFee = baseDeliveryFee + expressSurcharge;
       const pickupCode = fulfilmentType === 'pickup' ? generatePickupCode() : undefined;
       const deliveryOtp =
         fulfilmentType === 'delivery'
@@ -423,13 +420,6 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         fulfilmentType === 'delivery'
           ? DEMO_RIDERS[Math.floor(Math.random() * DEMO_RIDERS.length)]
           : undefined;
-
-      const deliverySlot =
-        deliverySpeed === 'express'
-          ? '15–20 mins Express (Blinkit-style)'
-          : deliverySpeed === 'same_day'
-            ? 'Same-Day Slot (4:00 PM – 6:00 PM)'
-            : 'Standard Next-Day Delivery';
 
       const deliverySlot =
         deliverySpeed === 'express'
