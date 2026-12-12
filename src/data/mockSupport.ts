@@ -3,6 +3,7 @@ import type { Coupon, NotificationItem, SupportTicket } from '../types';
 export const INITIAL_NOTIFICATIONS: NotificationItem[] = [
   {
     id: 'notif-1',
+    userId: 'cust-1',
     orderId: 'ORD-2026-1001',
     title: 'Out for Delivery',
     message: 'Rider Ramesh Gowda is on the way with your Anand Kirana order (ORD-2026-1001).',
@@ -12,6 +13,7 @@ export const INITIAL_NOTIFICATIONS: NotificationItem[] = [
   },
   {
     id: 'notif-2',
+    userId: 'cust-1',
     orderId: 'ORD-2026-1002',
     title: 'Ready for Store Pickup',
     message: 'Your TechHub Digital Plaza order is ready at Counter #2. Pickup Code: LM-7K4P.',
@@ -21,21 +23,23 @@ export const INITIAL_NOTIFICATIONS: NotificationItem[] = [
   },
   {
     id: 'notif-3',
-    orderId: 'ORD-2026-1006',
-    title: 'Parcel Reached Destination Hub',
-    message: 'Shipment TRK-LM-88412 for ORD-2026-1006 has been packed and scanned at Bengaluru Hub.',
-    channelHint: 'Email Ready',
+    userId: 'cust-2',
+    orderId: 'ORD-2026-1003',
+    title: 'Pickup Order Pending Confirmation',
+    message: 'Your order ORD-2026-1003 at Anand Kirana & Organic Mart is awaiting confirmation.',
+    channelHint: 'In-App',
     timestamp: '2026-12-12T14:20:00',
-    isRead: true,
+    isRead: false,
   },
   {
     id: 'notif-4',
-    orderId: 'ORD-2026-1004',
-    title: 'Delivery Completed',
-    message: 'Order ORD-2026-1004 from Vastraa Handloom Studio was delivered successfully.',
+    userId: 'seller-store-1',
+    orderId: 'ORD-2026-1012',
+    title: 'New Incoming Order',
+    message: 'Priya Iyer placed a new delivery order (ORD-2026-1012) for ₹680.',
     channelHint: 'In-App',
-    timestamp: '2026-12-05T13:15:00',
-    isRead: true,
+    timestamp: '2026-12-12T14:00:00',
+    isRead: false,
   },
 ];
 

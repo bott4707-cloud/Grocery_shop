@@ -189,6 +189,12 @@ const AdminShell: React.FC = () => {
   return <DashboardLayout role="admin" title="Marketplace Admin" navItems={navItems} />;
 };
 
+const RequireAuth: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const { currentUser } = useApp();
+  if (!currentUser) return <Navigate to="/login" replace />;
+  return <>{children}</>;
+};
+
 export function App() {
   return (
     <AppProvider>
@@ -208,21 +214,23 @@ export function App() {
             <Route path="/restaurants" element={<FoodPage />} />
             <Route path="/restaurant/:id" element={<RestaurantDetailPage />} />
             <Route path="/cart" element={<CartPage />} />
-            <Route path="/checkout" element={<CheckoutPage />} />
+            <Route path="/checkout" element={<RequireAuth><CheckoutPage /></RequireAuth>} />
             <Route path="/login" element={<LoginPage />} />
             <Route path="/register" element={<RegisterPage />} />
-            <Route path="/account" element={<AccountPage />} />
-            <Route path="/profile" element={<AccountPage />} />
+            <Route path="/account" element={<RequireAuth><AccountPage /></RequireAuth>} />
+            <Route path="/account/profile" element={<RequireAuth><AccountPage /></RequireAuth>} />
+            <Route path="/account/addresses" element={<RequireAuth><AccountPage /></RequireAuth>} />
+            <Route path="/profile" element={<RequireAuth><AccountPage /></RequireAuth>} />
             <Route path="/dashboard" element={<SystemDashboardPage />} />
             <Route path="/portal" element={<SystemDashboardPage />} />
-            <Route path="/orders" element={<OrdersPage />} />
-            <Route path="/orders/:id/track" element={<OrderTrackingPage />} />
-            <Route path="/track/:id" element={<OrderTrackingPage />} />
-            <Route path="/notifications" element={<NotificationsPage />} />
+            <Route path="/orders" element={<RequireAuth><OrdersPage /></RequireAuth>} />
+            <Route path="/orders/:id/track" element={<RequireAuth><OrderTrackingPage /></RequireAuth>} />
+            <Route path="/track/:id" element={<RequireAuth><OrderTrackingPage /></RequireAuth>} />
+            <Route path="/notifications" element={<RequireAuth><NotificationsPage /></RequireAuth>} />
             <Route path="/agreements" element={<AgreementsPage />} />
             <Route path="/agreements/:id" element={<AgreementsPage />} />
             <Route path="/support" element={<SupportPage />} />
-            <Route path="/wishlist" element={<WishlistPage />} />
+            <Route path="/wishlist" element={<RequireAuth><WishlistPage /></RequireAuth>} />
             <Route path="/reviews" element={<ReviewsPage />} />
             <Route path="/seller/register" element={<SellerRegisterPage />} />
           </Route>

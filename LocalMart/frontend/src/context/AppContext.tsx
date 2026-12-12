@@ -20,11 +20,13 @@ import type {
   ProductReport,
   Restaurant,
   Review,
+  SavedAddress,
   SellerApplication,
   Store,
   SupportTicket,
   UserRole,
 } from '../types';
+import { SEEDED_DEMO_ACCOUNTS, type DemoAccountRecord } from '../data/mockUsers';
 import { INITIAL_CATEGORIES } from '../data/categories';
 import { INITIAL_STORES } from '../data/stores';
 import { INITIAL_PRODUCTS } from '../data/products';
@@ -56,6 +58,55 @@ const DEFAULT_SETTINGS: MarketplaceSettings = {
 };
 
 const STORAGE_PREFIX = 'lm_v1_';
+const SESSION_KEY = 'localmart_session';
+const ACCOUNTS_KEY = 'localmart_accounts';
+
+interface UserScopedBucket {
+  cart: CartItem[];
+  foodCart: FoodCartItem[];
+  wishlist: string[];
+  savedAddresses: SavedAddress[];
+  recentlyViewed: string[];
+  recentSearches: string[];
+}
+
+function loadUserBucket(userId: string | null, seed?: DemoAccountRecord): UserScopedBucket {
+  if (!userId) {
+    return {
+      cart: [],
+      foodCart: [],
+      wishlist: [],
+      savedAddresses: [],
+      recentlyViewed: [],
+      recentSearches: [],
+    };
+  }
+  try {
+    const raw = localStorage.getItem(`localmart_user_${userId}`);
+    if (raw) return JSON.parse(raw) as UserScopedBucket;
+  } catch {
+    // ignore
+  }
+  return {
+    cart: [],
+    foodCart: [],
+    wishlist: seed?.defaultWishlist || [],
+    savedAddresses:
+      seed?.savedAddresses ||
+      (seed?.address ? [{ id: `addr-${userId}`, label: 'Home', address: seed.address, isDefault: true }] : []),
+    recentlyViewed: [],
+    recentSearches: [],
+  };
+}
+
+function saveUserBucket(userId: string | null, bucket: UserScopedBucket): void {
+  if (!userId) return;
+  try {
+    localStorage.setItem(`localmart_user_${userId}`, JSON.stringify(bucket));
+  } catch {
+    // ignore
+  }
+}
 
 function loadState<T>(key: string, fallback: T): T {
   try {
@@ -95,11 +146,16 @@ interface AppContextValue {
   dismissToast: (id: string) => void;
 
   // Auth
-  login: (email: string, password: string, role?: UserRole) => { ok: boolean; error?: string };
-  quickDemoLogin: (role: UserRole, storeId?: string) => void;
-  registerCustomer: (data: { name: string; email: string; phone: string; city: string; address: string }) => void;
+  accounts: DemoAccountRecord[];
+  login: (email: string, password: string, role?: UserRole) => { ok: boolean; error?: string; user?: AuthUser };
+  quickDemoLogin: (role: UserRole, storeId?: string, accountId?: string) => void;
+  registerCustomer: (data: { name: string; email: string; phone: string; city: string; address: string; role?: UserRole; password?: string; shopName?: string }) => void;
   logout: () => void;
   updateCurrentUser: (updates: Partial<AuthUser>) => void;
+  savedAddresses: SavedAddress[];
+  addSavedAddress: (label: string, address: string) => void;
+  removeSavedAddress: (id: string) => void;
+  setDefaultAddress: (id: string) => void;
 
   // Cart & Wishlist
   addToCart: (product: Product, quantity?: number) => void;
@@ -193,8 +249,24 @@ interface AppContextValue {
 const AppContext = createContext<AppContextValue | undefined>(undefined);
 
 export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [currentUser, setCurrentUser] = useState<AuthUser | null>(() =>
-    loadState<AuthUser | null>('auth_user', {
+  const [accounts, setAccounts] = useState<DemoAccountRecord[]>(() => {
+    try {
+      const raw = localStorage.getItem(ACCOUNTS_KEY);
+      if (raw) return JSON.parse(raw) as DemoAccountRecord[];
+    } catch {
+      // ignore
+    }
+    return SEEDED_DEMO_ACCOUNTS;
+  });
+
+  const [currentUser, setCurrentUser] = useState<AuthUser | null>(() => {
+    try {
+      const raw = localStorage.getItem(SESSION_KEY);
+      if (raw) return JSON.parse(raw) as AuthUser | null;
+    } catch {
+      // ignore
+    }
+    return {
       id: 'cust-1',
       name: 'Aarav Mehta',
       email: 'aarav.mehta@example.in',
@@ -202,8 +274,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       role: 'customer',
       city: 'Bengaluru',
       address: 'Flat 402, Palm Grove Apartments, Indiranagar, Bengaluru 560038',
-    })
-  );
+    };
+  });
   const [selectedCity, setSelectedCity] = useState<string>(() => loadState('city', 'All Cities'));
   const [products, setProducts] = useState<Product[]>(() => loadState('products', INITIAL_PRODUCTS));
   const [stores, setStores] = useState<Store[]>(() => loadState('stores', INITIAL_STORES));
@@ -215,12 +287,19 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const [applications, setApplications] = useState<SellerApplication[]>(() =>
     loadState('applications', INITIAL_APPLICATIONS)
   );
-  const [cart, setCart] = useState<CartItem[]>(() => loadState('cart', []));
-  const [wishlist, setWishlist] = useState<string[]>(() => loadState('wishlist', ['prod-1', 'prod-5', 'prod-10']));
+
+  const initialSeed = accounts.find((a) => a.id === currentUser?.id);
+  const initialBucket = loadUserBucket(currentUser?.id || null, initialSeed);
+  const [cart, setCart] = useState<CartItem[]>(initialBucket.cart);
+  const [wishlist, setWishlist] = useState<string[]>(initialBucket.wishlist);
+  const [savedAddresses, setSavedAddresses] = useState<SavedAddress[]>(initialBucket.savedAddresses);
+  const [foodCart, setFoodCart] = useState<FoodCartItem[]>(initialBucket.foodCart);
+  const [recentlyViewed, setRecentlyViewed] = useState<string[]>(initialBucket.recentlyViewed);
+  const [recentSearches, setRecentSearches] = useState<string[]>(initialBucket.recentSearches);
+
   const [settings, setSettings] = useState<MarketplaceSettings>(() => loadState('settings', DEFAULT_SETTINGS));
   const [restaurants] = useState<Restaurant[]>(() => loadState('restaurants', INITIAL_RESTAURANTS));
   const [menuItems, setMenuItems] = useState<FoodMenuItem[]>(() => loadState('menu_items', INITIAL_MENU_ITEMS));
-  const [foodCart, setFoodCart] = useState<FoodCartItem[]>(() => loadState('food_cart', []));
   const [notifications, setNotifications] = useState<NotificationItem[]>(() =>
     loadState('notifications', INITIAL_NOTIFICATIONS)
   );
@@ -231,16 +310,42 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const [tickets, setTickets] = useState<SupportTicket[]>(() => loadState('tickets', INITIAL_TICKETS));
   const [coupons, setCoupons] = useState<Coupon[]>(() => loadState('coupons', INITIAL_COUPONS));
   const [appliedCoupon, setAppliedCoupon] = useState<Coupon | null>(null);
-  const [recentlyViewed, setRecentlyViewed] = useState<string[]>(() =>
-    loadState('recently_viewed', ['prod-1', 'prod-5', 'prod-10', 'prod-27'])
-  );
-  const [recentSearches, setRecentSearches] = useState<string[]>(() =>
-    loadState('recent_searches', ['Organic Oil', 'Headphones', 'Biryani'])
-  );
   const [deliveryAvailable, setDeliveryAvailable] = useState<boolean>(true);
   const [toasts, setToasts] = useState<ToastMessage[]>([]);
 
-  useEffect(() => saveState('auth_user', currentUser), [currentUser]);
+  useEffect(() => {
+    try {
+      localStorage.setItem(ACCOUNTS_KEY, JSON.stringify(accounts));
+    } catch {
+      // ignore
+    }
+  }, [accounts]);
+
+  useEffect(() => {
+    try {
+      if (currentUser) {
+        localStorage.setItem(SESSION_KEY, JSON.stringify(currentUser));
+      } else {
+        localStorage.removeItem(SESSION_KEY);
+      }
+    } catch {
+      // ignore
+    }
+  }, [currentUser]);
+
+  // Persist user-scoped bucket whenever cart/wishlist/addresses/recent items change
+  useEffect(() => {
+    if (currentUser?.id) {
+      saveUserBucket(currentUser.id, {
+        cart,
+        foodCart,
+        wishlist,
+        savedAddresses,
+        recentlyViewed,
+        recentSearches,
+      });
+    }
+  }, [currentUser?.id, cart, foodCart, wishlist, savedAddresses, recentlyViewed, recentSearches]);
   useEffect(() => saveState('city', selectedCity), [selectedCity]);
   useEffect(() => saveState('products', products), [products]);
   useEffect(() => saveState('stores', stores), [stores]);
@@ -277,118 +382,66 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     setToasts((prev) => prev.filter((t) => t.id !== id));
   };
 
-  const quickDemoLogin = (role: UserRole, storeId = 'store-1') => {
-    if (role === 'customer') {
-      const cust = customers[0];
-      setCurrentUser({
-        id: cust.id,
-        name: cust.name,
-        email: cust.email,
-        phone: cust.phone,
-        role: 'customer',
-        city: cust.city,
-        address: cust.address,
-      });
-      showToast(`Signed in as Customer (${cust.name})`, 'success');
-    } else if (role === 'seller') {
-      const store = stores.find((s) => s.id === storeId) || stores[0];
-      setCurrentUser({
-        id: `seller-${store.id}`,
-        name: store.ownerName,
-        email: store.email,
-        phone: store.phone,
-        role: 'seller',
-        city: store.city,
-        address: store.address,
-        storeId: store.id,
-      });
-      showToast(`Signed in as Seller (${store.name})`, 'success');
-    } else if (role === 'restaurant') {
-      const rest = restaurants[0];
-      setCurrentUser({
-        id: `rest-owner-${rest.id}`,
-        name: `${rest.name} Partner`,
-        email: 'partner@spicekitchen.in',
-        phone: rest.phone,
-        role: 'restaurant',
-        city: rest.city,
-        address: rest.address,
-        restaurantId: rest.id,
-      });
-      showToast(`Signed in as Restaurant Partner (${rest.name})`, 'success');
-    } else if (role === 'delivery') {
-      setCurrentUser({
-        id: 'del-partner-1',
-        name: 'Ramesh Gowda (Delivery Partner)',
-        email: 'ramesh.rider@localmart.in',
-        phone: '+91 98455 77102',
-        role: 'delivery',
-        city: 'Bengaluru',
-        deliveryPartnerId: 'dp-1',
-      });
-      showToast('Signed in as Delivery Partner (Ramesh Gowda)', 'success');
-    } else {
-      setCurrentUser({
-        id: 'admin-1',
-        name: 'Meera Krishnan (Admin)',
-        email: 'admin@localmart.in',
-        phone: '+91 80 4567 8900',
-        role: 'admin',
-        city: 'Bengaluru',
-      });
-      showToast('Signed in as Marketplace Admin', 'success');
+  const switchToUserSession = (acc: DemoAccountRecord) => {
+    const nextUser: AuthUser = {
+      id: acc.id,
+      name: acc.name,
+      email: acc.email,
+      phone: acc.phone,
+      role: acc.role,
+      city: acc.city,
+      address: acc.address,
+      storeId: acc.storeId,
+      restaurantId: acc.restaurantId,
+      deliveryPartnerId: acc.deliveryPartnerId,
+    };
+    const bucket = loadUserBucket(acc.id, acc);
+    setCart(bucket.cart);
+    setFoodCart(bucket.foodCart);
+    setWishlist(bucket.wishlist);
+    setSavedAddresses(bucket.savedAddresses);
+    setRecentlyViewed(bucket.recentlyViewed);
+    setRecentSearches(bucket.recentSearches);
+    setAppliedCoupon(null);
+    setCurrentUser(nextUser);
+    return nextUser;
+  };
+
+  const quickDemoLogin = (role: UserRole, storeId?: string, accountId?: string) => {
+    const matched =
+      (accountId && accounts.find((a) => a.id === accountId)) ||
+      (storeId && accounts.find((a) => a.role === 'seller' && a.storeId === storeId)) ||
+      accounts.find((a) => a.role === role);
+    if (matched) {
+      const user = switchToUserSession(matched);
+      showToast(`Signed in as ${user.name} (${user.role})`, 'success');
     }
   };
 
-  const login = (email: string, password: string, role: UserRole = 'customer') => {
-    if (!email.trim() || !password.trim()) {
-      return { ok: false, error: 'Please enter both email and password.' };
+  const login = (email: string, password: string, role?: UserRole) => {
+    const cleanEmail = email.trim().toLowerCase();
+    if (!cleanEmail || !password.trim()) {
+      return { ok: false, error: 'Please enter both email and demo password.' };
     }
-    if (role === 'admin') {
-      quickDemoLogin('admin');
-      return { ok: true };
+    const matched = accounts.find((a) => a.email.toLowerCase() === cleanEmail);
+    if (!matched) {
+      return { ok: false, error: 'No demo account found with this email. Try a seeded account or register.' };
     }
-    if (role === 'restaurant') {
-      quickDemoLogin('restaurant');
-      return { ok: true };
+    if (role && matched.role !== role) {
+      return {
+        ok: false,
+        error: `This email belongs to a ${matched.role} account, not ${role}.`,
+      };
     }
-    if (role === 'delivery') {
-      quickDemoLogin('delivery');
-      return { ok: true };
+    if (password !== matched.demoPassword) {
+      return { ok: false, error: 'Invalid demo password. (Hint: demo1234)' };
     }
-    if (role === 'seller') {
-      const matchedStore = stores.find((s) => s.email.toLowerCase() === email.toLowerCase()) || stores[0];
-      quickDemoLogin('seller', matchedStore.id);
-      return { ok: true };
+    if (matched.status === 'Blocked') {
+      return { ok: false, error: 'This demo account is currently suspended.' };
     }
-    const matchedCust = customers.find((c) => c.email.toLowerCase() === email.toLowerCase());
-    if (matchedCust) {
-      setCurrentUser({
-        id: matchedCust.id,
-        name: matchedCust.name,
-        email: matchedCust.email,
-        phone: matchedCust.phone,
-        role: 'customer',
-        city: matchedCust.city,
-        address: matchedCust.address,
-      });
-      showToast(`Welcome back, ${matchedCust.name}!`);
-      return { ok: true };
-    }
-    // Allow any demo email login as customer
-    const nameFromEmail = email.split('@')[0].replace(/[._]/g, ' ');
-    const formattedName = nameFromEmail.charAt(0).toUpperCase() + nameFromEmail.slice(1);
-    setCurrentUser({
-      id: 'cust-1',
-      name: formattedName || 'Demo Customer',
-      email,
-      phone: '+91 98201 00000',
-      role: 'customer',
-      city: 'Bengaluru',
-      address: 'Indiranagar, Bengaluru 560038',
-    });
-    showToast(`Signed in as ${formattedName} (Demo)`);
-    return { ok: true };
+    const user = switchToUserSession(matched);
+    showToast(`Welcome back, ${user.name}!`);
+    return { ok: true, user };
   };
 
   const registerCustomer = (data: {
@@ -397,41 +450,124 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     phone: string;
     city: string;
     address: string;
+    role?: UserRole;
+    password?: string;
+    shopName?: string;
   }) => {
-    const newCustomer: Customer = {
-      id: `cust-${Date.now()}`,
+    const chosenRole: UserRole = data.role || 'customer';
+    const newId = `${chosenRole}-${Date.now()}`;
+    let storeId: string | undefined;
+
+    if (chosenRole === 'seller') {
+      storeId = `store-${Date.now()}`;
+      const newStore: Store = {
+        id: storeId,
+        name: data.shopName?.trim() || `${data.name}'s Local Shop`,
+        ownerName: data.name,
+        email: data.email,
+        phone: data.phone,
+        address: data.address,
+        city: data.city,
+        pincode: '560001',
+        category: 'Groceries & Fresh',
+        logo: 'https://images.unsplash.com/photo-1534723452862-4c874018d66d?auto=format&fit=crop&w=300&q=80',
+        banner: 'https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1200&q=80',
+        rating: 5.0,
+        reviewCount: 0,
+        isVerified: true,
+        status: 'Active',
+        deliveryAvailable: true,
+        pickupAvailable: true,
+        deliveryFee: 35,
+        freeDeliveryAbove: 499,
+        pickupTime: '25 mins',
+        joinedDate: new Date().toISOString().slice(0, 10),
+        description: `Independent local shop owned by ${data.name}.`,
+        openHours: '9:00 AM – 9:00 PM',
+      };
+      setStores((prev) => [newStore, ...prev]);
+    }
+
+    const newAcc: DemoAccountRecord = {
+      id: newId,
       name: data.name,
       email: data.email,
       phone: data.phone,
+      demoPassword: data.password || 'demo1234',
+      role: chosenRole,
       city: data.city,
       address: data.address,
-      ordersCount: 0,
-      totalSpent: 0,
-      joinedDate: new Date().toISOString().slice(0, 10),
       status: 'Active',
-      avatar: data.name
-        .split(' ')
-        .map((n) => n[0])
-        .join('')
-        .toUpperCase()
-        .slice(0, 2),
+      storeId,
+      restaurantId: chosenRole === 'restaurant' ? 'rest-1' : undefined,
+      deliveryPartnerId: chosenRole === 'delivery' ? newId : undefined,
+      savedAddresses: [{ id: `addr-${Date.now()}`, label: 'Home', address: data.address, isDefault: true }],
+      defaultWishlist: [],
     };
-    setCustomers((prev) => [newCustomer, ...prev]);
-    setCurrentUser({
-      id: newCustomer.id,
-      name: newCustomer.name,
-      email: newCustomer.email,
-      phone: newCustomer.phone,
-      role: 'customer',
-      city: newCustomer.city,
-      address: newCustomer.address,
-    });
-    showToast('Account created! Welcome to LocalMart.');
+
+    setAccounts((prev) => [newAcc, ...prev]);
+
+    if (chosenRole === 'customer') {
+      const newCustomer: Customer = {
+        id: newId,
+        name: data.name,
+        email: data.email,
+        phone: data.phone,
+        city: data.city,
+        address: data.address,
+        ordersCount: 0,
+        totalSpent: 0,
+        joinedDate: new Date().toISOString().slice(0, 10),
+        status: 'Active',
+        avatar: data.name
+          .split(' ')
+          .map((n) => n[0])
+          .join('')
+          .toUpperCase()
+          .slice(0, 2),
+      };
+      setCustomers((prev) => [newCustomer, ...prev]);
+    }
+
+    switchToUserSession(newAcc);
+    showToast(`Demo ${chosenRole} account created for ${data.name}!`);
   };
 
   const logout = () => {
     setCurrentUser(null);
-    showToast('Signed out of LocalMart', 'info');
+    setCart([]);
+    setFoodCart([]);
+    setWishlist([]);
+    setSavedAddresses([]);
+    setRecentlyViewed([]);
+    setRecentSearches([]);
+    setAppliedCoupon(null);
+    showToast('Signed out cleanly. Your session has been cleared.', 'info');
+  };
+
+  const addSavedAddress = (label: string, address: string) => {
+    const item: SavedAddress = {
+      id: `addr-${Date.now()}`,
+      label: label.trim() || 'Other',
+      address: address.trim(),
+      isDefault: savedAddresses.length === 0,
+    };
+    setSavedAddresses((prev) => [...prev, item]);
+    showToast('Address saved to your account');
+  };
+
+  const removeSavedAddress = (id: string) => {
+    setSavedAddresses((prev) => prev.filter((a) => a.id !== id));
+    showToast('Address removed', 'info');
+  };
+
+  const setDefaultAddress = (id: string) => {
+    setSavedAddresses((prev) => prev.map((a) => ({ ...a, isDefault: a.id === id })));
+    const found = savedAddresses.find((a) => a.id === id);
+    if (found && currentUser) {
+      setCurrentUser({ ...currentUser, address: found.address });
+    }
+    showToast('Default delivery address updated');
   };
 
   const updateCurrentUser = (updates: Partial<AuthUser>) => {
@@ -854,6 +990,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const pushNotification = (title: string, message: string, orderId?: string) => {
     const item: NotificationItem = {
       id: `notif-${Date.now()}-${Math.random().toString(36).slice(2, 5)}`,
+      userId: currentUser?.id,
       orderId,
       title,
       message,
@@ -1199,6 +1336,11 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     <AppContext.Provider
       value={{
         currentUser,
+        accounts,
+        savedAddresses,
+        addSavedAddress,
+        removeSavedAddress,
+        setDefaultAddress,
         selectedCity,
         setSelectedCity,
         products,

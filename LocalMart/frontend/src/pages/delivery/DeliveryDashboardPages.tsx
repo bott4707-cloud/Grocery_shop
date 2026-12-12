@@ -7,8 +7,11 @@ import type { Order } from '../../types';
 import { formatINR } from '../../utils/format';
 
 export const DeliveryOverviewPage: React.FC = () => {
-  const { orders, deliveryAvailable, setDeliveryAvailable } = useApp();
-  const deliveryOrders = orders.filter((o) => o.fulfilmentType === 'delivery');
+  const { orders, currentUser, deliveryAvailable, setDeliveryAvailable } = useApp();
+  const riderName = currentUser?.name?.split(' (')[0] || 'Ramesh Gowda';
+  const deliveryOrders = orders.filter(
+    (o) => o.fulfilmentType === 'delivery' && (!o.deliveryPartner || o.deliveryPartner.name === riderName)
+  );
   const active = deliveryOrders.filter((o) => !['Delivered', 'Cancelled'].includes(o.status));
   const completed = deliveryOrders.filter((o) => o.status === 'Delivered');
   const demoEarnings = completed.length * 65;
@@ -22,7 +25,7 @@ export const DeliveryOverviewPage: React.FC = () => {
           </div>
           <div>
             <h2 className="font-display font-bold text-lg text-[#172B4D]">
-              Ramesh Gowda — Delivery Partner
+              {riderName} — Delivery Partner
             </h2>
             <p className="text-xs text-slate-500">Ather 450X EV • KA-03-EV-4821 • Bengaluru Zone</p>
           </div>
@@ -66,7 +69,8 @@ export const DeliveryOverviewPage: React.FC = () => {
 };
 
 export const DeliveryTasksPage: React.FC<{ historyOnly?: boolean }> = ({ historyOnly = false }) => {
-  const { orders, updateOrderStatus, verifyDeliveryOtp, markDeliveryFailed } = useApp();
+  const { orders, currentUser, updateOrderStatus, verifyDeliveryOtp, markDeliveryFailed } = useApp();
+  const riderName = currentUser?.name?.split(' (')[0] || 'Ramesh Gowda';
   const [otpOrder, setOtpOrder] = useState<Order | null>(null);
   const [enteredOtp, setEnteredOtp] = useState('');
   const [failOrder, setFailOrder] = useState<Order | null>(null);
@@ -74,6 +78,7 @@ export const DeliveryTasksPage: React.FC<{ historyOnly?: boolean }> = ({ history
 
   const tasks = orders.filter((o) => {
     if (o.fulfilmentType !== 'delivery') return false;
+    if (o.deliveryPartner && o.deliveryPartner.name !== riderName) return false;
     if (historyOnly) return o.status === 'Delivered' || o.status === 'Cancelled' || !!o.failedReason;
     return o.status !== 'Delivered' && o.status !== 'Cancelled';
   });

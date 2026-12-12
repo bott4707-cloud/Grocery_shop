@@ -282,12 +282,20 @@ export interface FoodCartItem {
 
 export interface NotificationItem {
   id: string;
+  userId?: string;
   orderId?: string;
   title: string;
   message: string;
   channelHint: 'In-App' | 'Email Ready' | 'SMS/WhatsApp Ready';
   timestamp: string;
   isRead: boolean;
+}
+
+export interface SavedAddress {
+  id: string;
+  label: string;
+  address: string;
+  isDefault?: boolean;
 }
 
 export type AgreementType =

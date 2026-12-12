@@ -1,23 +1,31 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import { Eye, EyeOff } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
+import type { UserRole } from '../../types';
 
 export const RegisterPage: React.FC = () => {
   const { registerCustomer } = useApp();
   const navigate = useNavigate();
 
+  const [role, setRole] = useState<Exclude<UserRole, 'admin'>>('customer');
   const [name, setName] = useState('');
+  const [shopName, setShopName] = useState('');
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
   const [city, setCity] = useState('Bengaluru');
   const [address, setAddress] = useState('');
   const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!name.trim() || !email.trim() || !phone.trim() || !address.trim()) return;
-    registerCustomer({ name, email, phone, city, address });
-    navigate('/');
+    registerCustomer({ name, email, phone, city, address, role, password, shopName });
+    if (role === 'seller') navigate('/seller/dashboard');
+    else if (role === 'restaurant') navigate('/restaurant/dashboard');
+    else if (role === 'delivery') navigate('/delivery/dashboard');
+    else navigate('/account');
   };
 
   return (
@@ -28,14 +36,43 @@ export const RegisterPage: React.FC = () => {
             Frontend Demo Registration
           </span>
           <h1 className="text-2xl font-display font-bold text-[#172B4D]">
-            Create Customer Account
+            Create Individual Account
           </h1>
-          <p className="text-xs text-slate-500">
-            Shop from verified local stores with delivery or instant store pickup.
+          <p className="text-xs text-[#66756D]">
+            Register as a Customer, Seller, Restaurant Partner, or Delivery Partner.
           </p>
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-4">
+          <div>
+            <label className="block text-xs font-semibold text-slate-600 mb-1.5">
+              Account Type *
+            </label>
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+              {(
+                [
+                  { key: 'customer', label: 'Customer' },
+                  { key: 'seller', label: 'Seller' },
+                  { key: 'restaurant', label: 'Restaurant' },
+                  { key: 'delivery', label: 'Delivery' },
+                ] as const
+              ).map((r) => (
+                <button
+                  type="button"
+                  key={r.key}
+                  onClick={() => setRole(r.key)}
+                  className={`py-2 px-2 rounded-xl border text-xs font-semibold cursor-pointer ${
+                    role === r.key
+                      ? 'bg-[#168A55] text-white border-[#168A55]'
+                      : 'bg-[#F7F9F7] text-[#263A32] border-[#E4EBE6]'
+                  }`}
+                >
+                  {r.label}
+                </button>
+              ))}
+            </div>
+          </div>
+
           <div>
             <label className="block text-xs font-semibold text-slate-600 mb-1">Full Name *</label>
             <input
@@ -43,10 +80,24 @@ export const RegisterPage: React.FC = () => {
               required
               value={name}
               onChange={(e) => setName(e.target.value)}
-              placeholder="e.g., Aarav Mehta"
+              placeholder="e.g., Rohan Verma"
               className="w-full border border-[#E4EBE6] rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#168A55]"
             />
           </div>
+
+          {role === 'seller' && (
+            <div>
+              <label className="block text-xs font-semibold text-slate-600 mb-1">Shop Name *</label>
+              <input
+                type="text"
+                required
+                value={shopName}
+                onChange={(e) => setShopName(e.target.value)}
+                placeholder="e.g., Verma Fresh Mart"
+                className="w-full border border-[#E4EBE6] rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#168A55]"
+              />
+            </div>
+          )}
 
           <div className="grid sm:grid-cols-2 gap-4">
             <div>
@@ -91,21 +142,30 @@ export const RegisterPage: React.FC = () => {
               </select>
             </div>
             <div>
-              <label className="block text-xs font-semibold text-slate-600 mb-1">Password *</label>
-              <input
-                type="password"
-                required
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                placeholder="Create a password"
-                className="w-full border border-[#E4EBE6] rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#168A55]"
-              />
+              <label className="block text-xs font-semibold text-slate-600 mb-1">Demo Password *</label>
+              <div className="relative">
+                <input
+                  type={showPassword ? 'text' : 'password'}
+                  required
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  placeholder="Create a demo password"
+                  className="w-full border border-[#E4EBE6] rounded-xl pl-3.5 pr-10 py-2.5 text-sm focus:outline-none focus:border-[#168A55]"
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword(!showPassword)}
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-[#66756D] cursor-pointer"
+                >
+                  {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                </button>
+              </div>
             </div>
           </div>
 
           <div>
             <label className="block text-xs font-semibold text-slate-600 mb-1">
-              Delivery Address *
+              Address *
             </label>
             <textarea
               rows={2}
@@ -121,11 +181,11 @@ export const RegisterPage: React.FC = () => {
             type="submit"
             className="w-full py-3 rounded-xl bg-[#168A55] hover:bg-[#116B45] text-white font-semibold text-sm transition-colors cursor-pointer"
           >
-            Create Account
+            Create Demo Account
           </button>
         </form>
 
-        <div className="text-center text-xs text-slate-500">
+        <div className="text-center text-xs text-[#66756D]">
           Already have an account?{' '}
           <Link to="/login" className="text-[#168A55] font-semibold hover:underline">
             Sign In

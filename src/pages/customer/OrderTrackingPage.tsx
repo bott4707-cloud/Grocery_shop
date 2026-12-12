@@ -23,7 +23,7 @@ import { formatDateTime, formatINR, makeSvgFallback } from '../../utils/format';
 
 export const OrderTrackingPage: React.FC = () => {
   const { id } = useParams();
-  const { orders, stores, updateOrderStatus, showToast } = useApp();
+  const { orders, stores, currentUser, updateOrderStatus, showToast } = useApp();
 
   const order = orders.find((o) => o.id === id);
   const { advanceShipmentStage } = useApp();
@@ -34,6 +34,30 @@ export const OrderTrackingPage: React.FC = () => {
         <h1 className="text-2xl font-display font-bold text-[#172B4D]">Order not found</h1>
         <Link to="/orders" className="text-sm font-semibold text-[#168A55] hover:underline">
           ← Back to My Orders
+        </Link>
+      </div>
+    );
+  }
+
+  const hasAccess =
+    !!currentUser &&
+    (currentUser.role === 'admin' ||
+      (currentUser.role === 'customer' && order.customerId === currentUser.id) ||
+      (currentUser.role === 'seller' && order.storeId === currentUser.storeId) ||
+      (currentUser.role === 'restaurant' && order.storeId === currentUser.restaurantId) ||
+      currentUser.role === 'delivery');
+
+  if (!hasAccess) {
+    return (
+      <div className="w-full px-4 sm:px-6 lg:px-8 py-16 text-center space-y-3">
+        <h1 className="text-2xl font-display font-bold text-[#172B4D]">
+          Access Restricted
+        </h1>
+        <p className="text-sm text-[#66756D]">
+          This order belongs to another account. Please sign in with the account that placed or fulfils it.
+        </p>
+        <Link to="/orders" className="inline-block px-5 py-2.5 rounded-xl bg-[#168A55] text-white text-xs font-semibold">
+          Go to My Orders
         </Link>
       </div>
     );

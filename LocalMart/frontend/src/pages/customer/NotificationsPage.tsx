@@ -5,11 +5,16 @@ import { useApp } from '../../context/AppContext';
 import { formatDateTime } from '../../utils/format';
 
 export const NotificationsPage: React.FC = () => {
-  const { notifications, markNotificationRead, markAllNotificationsRead, clearNotifications } = useApp();
+  const { notifications, currentUser, markNotificationRead, markAllNotificationsRead, clearNotifications } = useApp();
   const [filter, setFilter] = useState<'all' | 'unread'>('all');
 
-  const unreadCount = notifications.filter((n) => !n.isRead).length;
-  const displayed = notifications.filter((n) => (filter === 'unread' ? !n.isRead : true));
+  const scoped = notifications.filter((n) => {
+    if (!currentUser) return false;
+    if (currentUser.role === 'admin') return true;
+    return !n.userId || n.userId === currentUser.id;
+  });
+  const unreadCount = scoped.filter((n) => !n.isRead).length;
+  const displayed = scoped.filter((n) => (filter === 'unread' ? !n.isRead : true));
 
   return (
     <div className="w-full px-4 sm:px-6 lg:px-8 py-8 space-y-6">

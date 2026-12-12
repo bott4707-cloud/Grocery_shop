@@ -2,14 +2,11 @@ import React, { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import {
   Bell,
-  Bike,
   MapPin,
   Search,
   ShoppingCart,
   Heart,
   User,
-  Store,
-  ShieldCheck,
   ChevronDown,
   LogOut,
   Package,
@@ -35,7 +32,6 @@ export const Navbar: React.FC = () => {
     restaurants,
     notifications,
     addRecentSearch,
-    quickDemoLogin,
     logout,
   } = useApp();
   const [query, setQuery] = useState('');
@@ -48,7 +44,9 @@ export const Navbar: React.FC = () => {
     location.pathname === '/categories' || location.pathname.startsWith('/category/');
 
   const cartCount = cart.reduce((sum, item) => sum + item.quantity, 0);
-  const unreadNotifications = notifications.filter((n) => !n.isRead).length;
+  const unreadNotifications = currentUser
+    ? notifications.filter((n) => !n.isRead && (!n.userId || n.userId === currentUser.id)).length
+    : 0;
 
   const suggestions = query.trim().length >= 2
     ? [
@@ -89,45 +87,13 @@ export const Navbar: React.FC = () => {
                 Sell on LocalMart
               </Link>
               <span className="text-slate-500">•</span>
-              <button
-                onClick={() => {
-                  quickDemoLogin('seller', 'store-1');
-                  navigate('/seller');
-                }}
-                className="text-sky-300 hover:text-white font-medium transition-colors cursor-pointer"
-              >
-                Seller Demo
-              </button>
+              <Link to="/support" className="hover:text-white transition-colors">
+                Help & Support
+              </Link>
               <span className="text-slate-500">•</span>
-              <button
-                onClick={() => {
-                  quickDemoLogin('restaurant');
-                  navigate('/restaurant/dashboard');
-                }}
-                className="text-emerald-300 hover:text-white font-medium transition-colors cursor-pointer"
-              >
-                Restaurant Demo
-              </button>
-              <span className="text-slate-500">•</span>
-              <button
-                onClick={() => {
-                  quickDemoLogin('delivery');
-                  navigate('/delivery/dashboard');
-                }}
-                className="text-amber-300 hover:text-white font-medium transition-colors cursor-pointer"
-              >
-                Delivery Demo
-              </button>
-              <span className="text-slate-500">•</span>
-              <button
-                onClick={() => {
-                  quickDemoLogin('admin');
-                  navigate('/admin');
-                }}
-                className="text-orange-300 hover:text-white font-medium transition-colors cursor-pointer"
-              >
-                Admin Demo
-              </button>
+              <Link to="/login" className="text-emerald-300 hover:text-white font-medium transition-colors">
+                Partner / Account Login
+              </Link>
             </div>
           </div>
         </div>
@@ -320,49 +286,13 @@ export const Navbar: React.FC = () => {
                         <Heart className="w-4 h-4 text-slate-500" /> Wishlist ({wishlist.length})
                       </Link>
                       <div className="my-1 border-t border-slate-100" />
-                      <div className="px-4 py-1 text-[10px] font-bold uppercase text-slate-400">
-                        Switch Dashboard Role
-                      </div>
-                      <button
-                        onClick={() => {
-                          quickDemoLogin('seller', 'store-1');
-                          setAccountOpen(false);
-                          navigate('/seller');
-                        }}
-                        className="w-full flex items-center gap-2.5 px-4 py-2 text-sm text-left hover:bg-emerald-50 text-[#168A55] font-medium cursor-pointer"
+                      <Link
+                        to="/support"
+                        onClick={() => setAccountOpen(false)}
+                        className="flex items-center gap-2.5 px-4 py-2 text-sm hover:bg-slate-50"
                       >
-                        <Store className="w-4 h-4" /> Seller Dashboard
-                      </button>
-                      <button
-                        onClick={() => {
-                          quickDemoLogin('restaurant');
-                          setAccountOpen(false);
-                          navigate('/restaurant/dashboard');
-                        }}
-                        className="w-full flex items-center gap-2.5 px-4 py-2 text-sm text-left hover:bg-emerald-50 text-emerald-700 font-medium cursor-pointer"
-                      >
-                        <UtensilsCrossed className="w-4 h-4" /> Restaurant Partner
-                      </button>
-                      <button
-                        onClick={() => {
-                          quickDemoLogin('delivery');
-                          setAccountOpen(false);
-                          navigate('/delivery/dashboard');
-                        }}
-                        className="w-full flex items-center gap-2.5 px-4 py-2 text-sm text-left hover:bg-amber-50 text-amber-700 font-medium cursor-pointer"
-                      >
-                        <Bike className="w-4 h-4" /> Delivery Partner
-                      </button>
-                      <button
-                        onClick={() => {
-                          quickDemoLogin('admin');
-                          setAccountOpen(false);
-                          navigate('/admin');
-                        }}
-                        className="w-full flex items-center gap-2.5 px-4 py-2 text-sm text-left hover:bg-orange-50 text-[#FF9F1C] font-medium cursor-pointer"
-                      >
-                        <ShieldCheck className="w-4 h-4" /> Admin Dashboard
-                      </button>
+                        <Package className="w-4 h-4 text-slate-500" /> Help & Support
+                      </Link>
                       <div className="my-1 border-t border-slate-100" />
                       <button
                         onClick={() => {
@@ -518,16 +448,13 @@ export const Navbar: React.FC = () => {
               <Link to="/seller/register" onClick={() => setMobileMenuOpen(false)} className="p-2 rounded-lg bg-emerald-50 text-[#168A55]">
                 Sell on LocalMart
               </Link>
-              <button
-                onClick={() => {
-                  quickDemoLogin('admin');
-                  setMobileMenuOpen(false);
-                  navigate('/admin');
-                }}
-                className="p-2 rounded-lg bg-orange-50 text-[#FF9F1C] text-left"
+              <Link
+                to="/login"
+                onClick={() => setMobileMenuOpen(false)}
+                className="p-2 rounded-lg bg-emerald-50 text-[#168A55] font-semibold"
               >
-                Admin Demo
-              </button>
+                Sign In / Switch Account
+              </Link>
             </div>
           </div>
         )}

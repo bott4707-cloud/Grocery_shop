@@ -33,7 +33,7 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({
   title,
   navItems,
 }) => {
-  const { currentUser, stores, notifications, quickDemoLogin, logout } = useApp();
+  const { currentUser, stores, notifications, logout } = useApp();
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [sellerSearch, setSellerSearch] = useState('');
   const [workspaceType, setWorkspaceType] = useState<'grocery' | 'general' | 'restaurant' | 'wholesale'>('grocery');
@@ -54,53 +54,30 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({
             )}
           </div>
           <div>
-            <span className="inline-block text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-emerald-50 text-[#168A55] mb-2">
-              Role-Protected Dashboard (Demo)
+            <span className="inline-block text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-rose-50 text-[#DC2626] mb-2">
+              Role-Protected Area
             </span>
             <h1 className="text-2xl font-display font-bold text-[#172B4D]">
-              {role === 'seller' ? 'Seller Sign-In Required' : 'Admin Sign-In Required'}
+              {role.charAt(0).toUpperCase() + role.slice(1)} Sign-In Required
             </h1>
             <p className="text-sm text-slate-500 mt-1.5">
               {currentUser
-                ? `You are currently signed in as ${currentUser.name} (${currentUser.role}). Switch to a ${role} account to access ${title}.`
-                : `Sign in as a ${role} to manage your LocalMart ${role === 'seller' ? 'shop & orders' : 'marketplace'}.`}
+                ? `You are signed in as ${currentUser.name} (${currentUser.role}). Only authenticated ${role} accounts can access ${title}.`
+                : `Please sign in with a ${role} account to access ${title}.`}
             </p>
           </div>
 
-          {role === 'seller' ? (
-            <div className="space-y-2.5 text-left">
-              <div className="text-xs font-semibold text-slate-500 uppercase tracking-wider">
-                Quick Demo Seller Accounts
-              </div>
-              {stores.slice(0, 3).map((s) => (
-                <button
-                  key={s.id}
-                  onClick={() => quickDemoLogin('seller', s.id)}
-                  className="w-full flex items-center justify-between p-3 rounded-xl border border-[#E4EBE6] hover:border-[#168A55] hover:bg-emerald-50/50 transition-all text-left cursor-pointer"
-                >
-                  <div>
-                    <div className="text-sm font-bold text-[#172B4D]">{s.name}</div>
-                    <div className="text-xs text-slate-500">
-                      {s.ownerName} • {s.city}
-                    </div>
-                  </div>
-                  <span className="text-xs font-semibold text-[#168A55]">Enter →</span>
-                </button>
-              ))}
-            </div>
-          ) : (
-            <button
-              onClick={() => quickDemoLogin(role)}
-              className="w-full py-3 rounded-xl bg-[#168A55] hover:bg-[#116B45] text-white font-semibold text-sm flex items-center justify-center gap-2 transition-colors cursor-pointer"
-            >
-              <UserCheck className="w-4 h-4" />
-              Sign In as Demo {role.charAt(0).toUpperCase() + role.slice(1)}
-            </button>
-          )}
+          <Link
+            to="/login"
+            className="w-full py-3 rounded-xl bg-[#168A55] hover:bg-[#116B45] text-white font-semibold text-sm flex items-center justify-center gap-2 transition-colors"
+          >
+            <UserCheck className="w-4 h-4" />
+            Go to Sign In Page
+          </Link>
 
           <div className="pt-2 flex items-center justify-between text-xs text-slate-500 border-t border-slate-100">
-            <Link to="/login" className="text-[#168A55] font-semibold hover:underline">
-              Full Login Page
+            <Link to="/account" className="text-[#168A55] font-semibold hover:underline">
+              My Account
             </Link>
             <Link to="/" className="hover:text-slate-800">
               ← Back to Storefront
@@ -149,17 +126,9 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({
         </div>
         {role === 'seller' && (
           <div className="mt-2 space-y-1.5">
-            <select
-              value={activeStore?.id}
-              onChange={(e) => quickDemoLogin('seller', e.target.value)}
-              className="w-full text-xs bg-[#10203B] text-slate-200 rounded-lg px-2 py-1.5 border border-white/15 focus:outline-none cursor-pointer"
-            >
-              {stores.map((s) => (
-                <option key={s.id} value={s.id}>
-                  Store: {s.name}
-                </option>
-              ))}
-            </select>
+            <div className="text-[11px] text-slate-300">
+              Owner: {currentUser.name}
+            </div>
             <select
               value={workspaceType}
               onChange={(e) =>
@@ -297,15 +266,12 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({
                 </span>
               )}
             </Link>
-            <button
-              onClick={() => {
-                quickDemoLogin('customer');
-                navigate('/');
-              }}
-              className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-[#E4EBE6] text-xs font-semibold text-slate-700 hover:bg-slate-50 cursor-pointer"
+            <Link
+              to="/"
+              className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-[#E4EBE6] text-xs font-semibold text-slate-700 hover:bg-slate-50"
             >
-              Customer View
-            </button>
+              Public Storefront
+            </Link>
           </div>
         </header>
 
