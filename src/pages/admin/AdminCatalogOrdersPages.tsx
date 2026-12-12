@@ -317,3 +317,126 @@ export const AdminSettingsPage: React.FC = () => {
     </form>
   );
 };
+
+export const AdminAgreementsPage: React.FC = () => {
+  const { agreements, acceptances } = useApp();
+  return (
+    <div className="space-y-6">
+      <div className="bg-white rounded-2xl border border-slate-200 p-5">
+        <h2 className="font-display font-bold text-lg text-[#10264A]">
+          Agreement & Consent Records ({acceptances.length} recorded)
+        </h2>
+        <p className="text-xs text-slate-500">
+          Demo-only consent log across {agreements.length} sample platform agreements.
+        </p>
+      </div>
+      <div className="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs">
+        <table className="w-full text-left text-xs sm:text-sm">
+          <thead className="bg-slate-50 text-slate-500 text-xs uppercase">
+            <tr>
+              <th className="px-5 py-3">Agreement</th>
+              <th className="px-5 py-3">Version</th>
+              <th className="px-5 py-3">Status</th>
+              <th className="px-5 py-3">Effective</th>
+            </tr>
+          </thead>
+          <tbody className="divide-y divide-slate-100">
+            {agreements.map((a) => (
+              <tr key={a.id}>
+                <td className="px-5 py-3 font-semibold text-[#10264A]">{a.type}</td>
+                <td className="px-5 py-3">{a.version}</td>
+                <td className="px-5 py-3"><StatusBadge status={a.status} /></td>
+                <td className="px-5 py-3 text-slate-500">{a.effectiveDate}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  );
+};
+
+export const AdminSupportPage: React.FC = () => {
+  const { tickets, updateTicketStatus, coupons, addCoupon } = useApp();
+  const [code, setCode] = useState('');
+  const [desc, setDesc] = useState('');
+  const [flat, setFlat] = useState('50');
+
+  const handleAddCoupon = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!code.trim()) return;
+    addCoupon({
+      code: code.trim().toUpperCase(),
+      description: desc.trim() || `Flat ₹${flat} off (Demo)`,
+      flatDiscount: Number(flat) || 50,
+      minOrder: 299,
+      isActive: true,
+    });
+    setCode('');
+    setDesc('');
+  };
+
+  return (
+    <div className="space-y-6">
+      <div className="bg-white rounded-2xl border border-slate-200 p-5 space-y-4">
+        <h2 className="font-display font-bold text-lg text-[#10264A]">
+          Support Tickets ({tickets.length})
+        </h2>
+        <div className="space-y-3">
+          {tickets.map((t) => (
+            <div key={t.id} className="p-4 rounded-xl border border-slate-200 flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <div className="font-bold text-sm text-[#10264A]">{t.id}: {t.subject}</div>
+                <div className="text-xs text-slate-500">{t.userName} • {t.category}</div>
+              </div>
+              <div className="flex items-center gap-2">
+                <StatusBadge status={t.status} />
+                {t.status !== 'Resolved' && (
+                  <button
+                    onClick={() => updateTicketStatus(t.id, 'Resolved')}
+                    className="px-3 py-1.5 rounded-lg bg-emerald-600 text-white text-xs font-semibold cursor-pointer"
+                  >
+                    Mark Resolved
+                  </button>
+                )}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div className="bg-white rounded-2xl border border-slate-200 p-5 space-y-4">
+        <h2 className="font-display font-bold text-lg text-[#10264A]">
+          Coupons & Promotions ({coupons.length})
+        </h2>
+        <form onSubmit={handleAddCoupon} className="flex flex-wrap gap-2">
+          <input
+            type="text"
+            required
+            value={code}
+            onChange={(e) => setCode(e.target.value)}
+            placeholder="Code (e.g. SAVE100)"
+            className="border border-slate-200 rounded-xl px-3 py-2 text-xs uppercase"
+          />
+          <input
+            type="text"
+            value={desc}
+            onChange={(e) => setDesc(e.target.value)}
+            placeholder="Description"
+            className="border border-slate-200 rounded-xl px-3 py-2 text-xs flex-1 min-w-[160px]"
+          />
+          <input
+            type="number"
+            value={flat}
+            onChange={(e) => setFlat(e.target.value)}
+            placeholder="Discount ₹"
+            className="border border-slate-200 rounded-xl px-3 py-2 text-xs w-28"
+          />
+          <button type="submit" className="px-4 py-2 rounded-xl bg-[#0866E8] text-white text-xs font-semibold cursor-pointer">
+            Add Coupon
+          </button>
+        </form>
+      </div>
+    </div>
+  );
+};

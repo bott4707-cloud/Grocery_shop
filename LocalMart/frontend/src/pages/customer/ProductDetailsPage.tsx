@@ -29,11 +29,20 @@ export const ProductDetailsPage: React.FC = () => {
     addToCart,
     toggleWishlist,
     addReview,
+    trackProductView,
   } = useApp();
 
   const product = products.find((p) => p.id === id);
   const [selectedImage, setSelectedImage] = useState(0);
   const [quantity, setQuantity] = useState(1);
+  const [selectedColor, setSelectedColor] = useState('Default');
+  const [selectedSize, setSelectedSize] = useState('Standard');
+
+  React.useEffect(() => {
+    if (product?.id) {
+      trackProductView(product.id);
+    }
+  }, [product?.id]);
 
   // Review form state
   const [rating, setRating] = useState(5);
@@ -176,6 +185,44 @@ export const ProductDetailsPage: React.FC = () => {
           </div>
 
           <p className="text-sm text-slate-600 leading-relaxed">{product.description}</p>
+
+          {/* Variants & Return/Warranty Info (Flipkart / Amazon style) */}
+          <div className="grid sm:grid-cols-2 gap-3 text-xs">
+            <div className="p-3 rounded-xl bg-slate-50 border border-slate-100 space-y-1.5">
+              <div className="font-bold text-[#10264A]">Select Variant</div>
+              <div className="flex flex-wrap gap-1.5">
+                {(product.colors || ['Classic', 'Midnight']).map((c) => (
+                  <button
+                    type="button"
+                    key={c}
+                    onClick={() => setSelectedColor(c)}
+                    className={`px-2.5 py-1 rounded-lg border cursor-pointer ${
+                      selectedColor === c ? 'border-[#0866E8] bg-blue-50 text-[#0866E8] font-semibold' : 'border-slate-200 bg-white'
+                    }`}
+                  >
+                    {c}
+                  </button>
+                ))}
+                {(product.sizes || ['Standard', 'Pack of 2']).map((sz) => (
+                  <button
+                    type="button"
+                    key={sz}
+                    onClick={() => setSelectedSize(sz)}
+                    className={`px-2.5 py-1 rounded-lg border cursor-pointer ${
+                      selectedSize === sz ? 'border-[#0866E8] bg-blue-50 text-[#0866E8] font-semibold' : 'border-slate-200 bg-white'
+                    }`}
+                  >
+                    {sz}
+                  </button>
+                ))}
+              </div>
+            </div>
+            <div className="p-3 rounded-xl bg-slate-50 border border-slate-100 space-y-1">
+              <div className="font-bold text-[#10264A]">Policy & Warranty</div>
+              <div className="text-slate-600">{product.returnPolicy || '7-Day Replacement / Return (Demo)'}</div>
+              <div className="text-slate-500">{product.warranty || 'Seller Assured Local Quality'}</div>
+            </div>
+          </div>
 
           {/* Fulfilment Options Preview */}
           <div className="grid sm:grid-cols-2 gap-3">

@@ -1,20 +1,28 @@
 import React, { createContext, useContext, useEffect, useState } from 'react';
 import type {
+  AgreementAcceptance,
+  AgreementDocument,
   AuthUser,
   CartItem,
   Category,
+  Coupon,
   Customer,
   DeliveryPartner,
   DeliverySpeed,
+  FoodCartItem,
+  FoodMenuItem,
   FulfilmentType,
   MarketplaceSettings,
+  NotificationItem,
   Order,
   OrderStatus,
   Product,
   ProductReport,
+  Restaurant,
   Review,
   SellerApplication,
   Store,
+  SupportTicket,
   UserRole,
 } from '../types';
 import { INITIAL_CATEGORIES } from '../data/categories';
@@ -23,6 +31,9 @@ import { INITIAL_PRODUCTS } from '../data/products';
 import { INITIAL_CUSTOMERS } from '../data/customers';
 import { INITIAL_ORDERS } from '../data/orders';
 import { INITIAL_APPLICATIONS, INITIAL_REPORTS, INITIAL_REVIEWS } from '../data/reviews';
+import { INITIAL_MENU_ITEMS, INITIAL_RESTAURANTS } from '../data/mockRestaurants';
+import { INITIAL_ACCEPTANCES, INITIAL_AGREEMENTS } from '../data/mockAgreements';
+import { INITIAL_COUPONS, INITIAL_NOTIFICATIONS, INITIAL_TICKETS } from '../data/mockSupport';
 import { generatePickupCode } from '../utils/format';
 
 export interface ToastMessage {
@@ -130,6 +141,53 @@ interface AppContextValue {
   addReview: (review: Omit<Review, 'id' | 'createdAt' | 'helpfulCount'>) => void;
   updateSettings: (updates: Partial<MarketplaceSettings>) => void;
   resetDemoData: () => void;
+
+  // Multi-Service Extensions (Food, Notifications, Agreements, Support, Coupons, Tracking)
+  restaurants: Restaurant[];
+  menuItems: FoodMenuItem[];
+  foodCart: FoodCartItem[];
+  addToFoodCart: (item: FoodMenuItem, restaurantName: string, customization?: string, instructions?: string) => void;
+  updateFoodCartQty: (itemId: string, quantity: number) => void;
+  removeFromFoodCart: (itemId: string) => void;
+  clearFoodCart: () => void;
+  placeFoodOrder: (params: { shippingAddress: string; paymentMethod: string; deliveryInstructions?: string }) => Order | null;
+  addMenuItem: (item: Omit<FoodMenuItem, 'id'>) => void;
+  updateMenuItem: (id: string, updates: Partial<FoodMenuItem>) => void;
+  deleteMenuItem: (id: string) => void;
+  toggleMenuAvailability: (id: string) => void;
+
+  notifications: NotificationItem[];
+  markNotificationRead: (id: string) => void;
+  markAllNotificationsRead: () => void;
+  clearNotifications: () => void;
+  pushNotification: (title: string, message: string, orderId?: string) => void;
+
+  agreements: AgreementDocument[];
+  acceptances: AgreementAcceptance[];
+  acceptAgreement: (agreementId: string, typedName: string) => AgreementAcceptance | null;
+
+  tickets: SupportTicket[];
+  createTicket: (data: { category: SupportTicket['category']; orderId?: string; subject: string; message: string }) => SupportTicket;
+  replyTicket: (ticketId: string, text: string, sender?: 'user' | 'support') => void;
+  updateTicketStatus: (ticketId: string, status: SupportTicket['status']) => void;
+
+  coupons: Coupon[];
+  appliedCoupon: Coupon | null;
+  applyCoupon: (code: string) => { ok: boolean; message: string };
+  clearCoupon: () => void;
+  addCoupon: (coupon: Coupon) => void;
+
+  recentlyViewed: string[];
+  trackProductView: (productId: string) => void;
+  recentSearches: string[];
+  addRecentSearch: (q: string) => void;
+
+  deliveryAvailable: boolean;
+  setDeliveryAvailable: (val: boolean) => void;
+  advanceShipmentStage: (orderId: string) => void;
+  markDeliveryFailed: (orderId: string, reason: string, rescheduledSlot?: string) => void;
+  cancelOrder: (orderId: string) => void;
+  requestOrderReturn: (orderId: string, reason: string) => void;
 }
 
 const AppContext = createContext<AppContextValue | undefined>(undefined);
@@ -160,6 +218,26 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const [cart, setCart] = useState<CartItem[]>(() => loadState('cart', []));
   const [wishlist, setWishlist] = useState<string[]>(() => loadState('wishlist', ['prod-1', 'prod-5', 'prod-10']));
   const [settings, setSettings] = useState<MarketplaceSettings>(() => loadState('settings', DEFAULT_SETTINGS));
+  const [restaurants] = useState<Restaurant[]>(() => loadState('restaurants', INITIAL_RESTAURANTS));
+  const [menuItems, setMenuItems] = useState<FoodMenuItem[]>(() => loadState('menu_items', INITIAL_MENU_ITEMS));
+  const [foodCart, setFoodCart] = useState<FoodCartItem[]>(() => loadState('food_cart', []));
+  const [notifications, setNotifications] = useState<NotificationItem[]>(() =>
+    loadState('notifications', INITIAL_NOTIFICATIONS)
+  );
+  const [agreements] = useState<AgreementDocument[]>(() => loadState('agreements', INITIAL_AGREEMENTS));
+  const [acceptances, setAcceptances] = useState<AgreementAcceptance[]>(() =>
+    loadState('acceptances', INITIAL_ACCEPTANCES)
+  );
+  const [tickets, setTickets] = useState<SupportTicket[]>(() => loadState('tickets', INITIAL_TICKETS));
+  const [coupons, setCoupons] = useState<Coupon[]>(() => loadState('coupons', INITIAL_COUPONS));
+  const [appliedCoupon, setAppliedCoupon] = useState<Coupon | null>(null);
+  const [recentlyViewed, setRecentlyViewed] = useState<string[]>(() =>
+    loadState('recently_viewed', ['prod-1', 'prod-5', 'prod-10', 'prod-27'])
+  );
+  const [recentSearches, setRecentSearches] = useState<string[]>(() =>
+    loadState('recent_searches', ['Organic Oil', 'Headphones', 'Biryani'])
+  );
+  const [deliveryAvailable, setDeliveryAvailable] = useState<boolean>(true);
   const [toasts, setToasts] = useState<ToastMessage[]>([]);
 
   useEffect(() => saveState('auth_user', currentUser), [currentUser]);
@@ -175,6 +253,14 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   useEffect(() => saveState('cart', cart), [cart]);
   useEffect(() => saveState('wishlist', wishlist), [wishlist]);
   useEffect(() => saveState('settings', settings), [settings]);
+  useEffect(() => saveState('menu_items', menuItems), [menuItems]);
+  useEffect(() => saveState('food_cart', foodCart), [foodCart]);
+  useEffect(() => saveState('notifications', notifications), [notifications]);
+  useEffect(() => saveState('acceptances', acceptances), [acceptances]);
+  useEffect(() => saveState('tickets', tickets), [tickets]);
+  useEffect(() => saveState('coupons', coupons), [coupons]);
+  useEffect(() => saveState('recently_viewed', recentlyViewed), [recentlyViewed]);
+  useEffect(() => saveState('recent_searches', recentSearches), [recentSearches]);
 
   const showToast = (message: string, type: ToastMessage['type'] = 'success') => {
     const id = `${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
@@ -217,6 +303,30 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         storeId: store.id,
       });
       showToast(`Signed in as Seller (${store.name})`, 'success');
+    } else if (role === 'restaurant') {
+      const rest = restaurants[0];
+      setCurrentUser({
+        id: `rest-owner-${rest.id}`,
+        name: `${rest.name} Partner`,
+        email: 'partner@spicekitchen.in',
+        phone: rest.phone,
+        role: 'restaurant',
+        city: rest.city,
+        address: rest.address,
+        restaurantId: rest.id,
+      });
+      showToast(`Signed in as Restaurant Partner (${rest.name})`, 'success');
+    } else if (role === 'delivery') {
+      setCurrentUser({
+        id: 'del-partner-1',
+        name: 'Ramesh Gowda (Delivery Partner)',
+        email: 'ramesh.rider@localmart.in',
+        phone: '+91 98455 77102',
+        role: 'delivery',
+        city: 'Bengaluru',
+        deliveryPartnerId: 'dp-1',
+      });
+      showToast('Signed in as Delivery Partner (Ramesh Gowda)', 'success');
     } else {
       setCurrentUser({
         id: 'admin-1',
@@ -720,9 +830,361 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     setReports(INITIAL_REPORTS);
     setApplications(INITIAL_APPLICATIONS);
     setCart([]);
+    setFoodCart([]);
+    setMenuItems(INITIAL_MENU_ITEMS);
+    setNotifications(INITIAL_NOTIFICATIONS);
+    setAcceptances(INITIAL_ACCEPTANCES);
+    setTickets(INITIAL_TICKETS);
+    setCoupons(INITIAL_COUPONS);
+    setAppliedCoupon(null);
     setWishlist(['prod-1', 'prod-5', 'prod-10']);
     setSettings(DEFAULT_SETTINGS);
     showToast('All demonstration data reset to defaults', 'info');
+  };
+
+  // Multi-Service Extensions
+  const pushNotification = (title: string, message: string, orderId?: string) => {
+    const item: NotificationItem = {
+      id: `notif-${Date.now()}-${Math.random().toString(36).slice(2, 5)}`,
+      orderId,
+      title,
+      message,
+      channelHint: 'In-App',
+      timestamp: new Date().toISOString(),
+      isRead: false,
+    };
+    setNotifications((prev) => [item, ...prev]);
+  };
+
+  const markNotificationRead = (id: string) => {
+    setNotifications((prev) => prev.map((n) => (n.id === id ? { ...n, isRead: true } : n)));
+  };
+
+  const markAllNotificationsRead = () => {
+    setNotifications((prev) => prev.map((n) => ({ ...n, isRead: true })));
+    showToast('All notifications marked as read', 'info');
+  };
+
+  const clearNotifications = () => {
+    setNotifications([]);
+    showToast('Notifications cleared', 'info');
+  };
+
+  const addToFoodCart = (
+    item: FoodMenuItem,
+    restaurantName: string,
+    selectedCustomization?: string,
+    specialInstructions?: string
+  ) => {
+    setFoodCart((prev) => {
+      const existing = prev.find(
+        (f) => f.item.id === item.id && f.selectedCustomization === selectedCustomization
+      );
+      if (existing) {
+        return prev.map((f) =>
+          f.item.id === item.id && f.selectedCustomization === selectedCustomization
+            ? { ...f, quantity: f.quantity + 1 }
+            : f
+        );
+      }
+      return [...prev, { item, restaurantName, quantity: 1, selectedCustomization, specialInstructions }];
+    });
+    showToast(`Added "${item.name}" to food cart`);
+  };
+
+  const updateFoodCartQty = (itemId: string, quantity: number) => {
+    if (quantity <= 0) {
+      setFoodCart((prev) => prev.filter((f) => f.item.id !== itemId));
+      return;
+    }
+    setFoodCart((prev) => prev.map((f) => (f.item.id === itemId ? { ...f, quantity } : f)));
+  };
+
+  const removeFromFoodCart = (itemId: string) => {
+    setFoodCart((prev) => prev.filter((f) => f.item.id !== itemId));
+  };
+
+  const clearFoodCart = () => setFoodCart([]);
+
+  const placeFoodOrder = ({
+    shippingAddress,
+    paymentMethod,
+    deliveryInstructions = 'Hand it to me',
+  }: {
+    shippingAddress: string;
+    paymentMethod: string;
+    deliveryInstructions?: string;
+  }): Order | null => {
+    if (foodCart.length === 0) return null;
+    const subtotal = foodCart.reduce((s, f) => s + f.item.price * f.quantity, 0);
+    const deliveryFee = subtotal >= 299 ? 0 : 29;
+    const taxAmount = Math.round(subtotal * 0.05);
+    const now = new Date().toISOString();
+    const restId = foodCart[0].item.restaurantId;
+    const restName = foodCart[0].restaurantName;
+    const order: Order = {
+      id: `FOOD-2026-${Math.floor(1000 + Math.random() * 9000)}`,
+      orderType: 'food',
+      shipmentTrackingId: `TRK-FD-${Math.floor(10000 + Math.random() * 90000)}`,
+      shipmentStageIndex: 0,
+      customerId: currentUser?.id || 'cust-1',
+      customerName: currentUser?.name || 'Guest Customer',
+      customerPhone: currentUser?.phone || '+91 98201 00000',
+      storeId: restId,
+      storeName: restName,
+      items: foodCart.map((f) => ({
+        productId: f.item.id,
+        productName: f.selectedCustomization
+          ? `${f.item.name} (${f.selectedCustomization})`
+          : f.item.name,
+        productImage: f.item.image,
+        price: f.item.price,
+        quantity: f.quantity,
+        sku: f.item.id.toUpperCase(),
+      })),
+      subtotal,
+      deliveryFee,
+      taxAmount,
+      total: subtotal + deliveryFee + taxAmount,
+      fulfilmentType: 'delivery',
+      deliverySpeed: 'express',
+      deliverySlot: '25–30 mins Food Express',
+      deliveryInstructions,
+      deliveryOtp: String(Math.floor(1000 + Math.random() * 9000)),
+      deliveryPartner: {
+        name: 'Kiran Shetty',
+        phone: '+91 98450 88211',
+        vehicle: 'EV Delivery Bike • KA-01-EV-2290',
+        rating: 4.9,
+        etaMinutes: 25,
+        distanceKm: 2.2,
+      },
+      status: 'Pending',
+      shippingAddress,
+      paymentMethod: `${paymentMethod} (Demo)`,
+      createdAt: now,
+      estimatedTime: '25–30 mins',
+      timeline: [
+        { status: 'Pending', timestamp: now, note: `Food order sent to ${restName}` },
+      ],
+    };
+    setOrders((prev) => [order, ...prev]);
+    setFoodCart([]);
+    pushNotification('Food Order Placed', `Your order ${order.id} from ${restName} is placed.`, order.id);
+    showToast(`Food order ${order.id} placed!`);
+    return order;
+  };
+
+  const addMenuItem = (item: Omit<FoodMenuItem, 'id'>) => {
+    const next: FoodMenuItem = { ...item, id: `food-${Date.now()}` };
+    setMenuItems((prev) => [next, ...prev]);
+    showToast(`Added "${item.name}" to menu`);
+  };
+
+  const updateMenuItem = (id: string, updates: Partial<FoodMenuItem>) => {
+    setMenuItems((prev) => prev.map((m) => (m.id === id ? { ...m, ...updates } : m)));
+    showToast('Menu item updated');
+  };
+
+  const deleteMenuItem = (id: string) => {
+    setMenuItems((prev) => prev.filter((m) => m.id !== id));
+    showToast('Menu item removed', 'info');
+  };
+
+  const toggleMenuAvailability = (id: string) => {
+    setMenuItems((prev) =>
+      prev.map((m) => (m.id === id ? { ...m, isAvailable: !m.isAvailable } : m))
+    );
+  };
+
+  const acceptAgreement = (agreementId: string, typedName: string): AgreementAcceptance | null => {
+    const agr = agreements.find((a) => a.id === agreementId);
+    if (!agr || !typedName.trim()) return null;
+    const record: AgreementAcceptance = {
+      id: `acc-${Date.now()}`,
+      agreementId: agr.id,
+      agreementTitle: agr.type,
+      version: agr.version,
+      userId: currentUser?.id || 'guest',
+      userName: currentUser?.name || typedName.trim(),
+      userRole: currentUser?.role || 'customer',
+      acceptedAt: new Date().toISOString(),
+      typedConfirmationName: typedName.trim(),
+      consentMethod: 'Demo Checkbox + Typed Name (Non-binding Prototype)',
+    };
+    setAcceptances((prev) => [record, ...prev]);
+    showToast(`Demo consent recorded for ${agr.type} (${agr.version})`);
+    return record;
+  };
+
+  const createTicket = (data: {
+    category: SupportTicket['category'];
+    orderId?: string;
+    subject: string;
+    message: string;
+  }): SupportTicket => {
+    const now = new Date().toISOString();
+    const tkt: SupportTicket = {
+      id: `TKT-${Math.floor(100 + Math.random() * 900)}`,
+      userId: currentUser?.id || 'cust-1',
+      userName: currentUser?.name || 'Demo Customer',
+      category: data.category,
+      orderId: data.orderId,
+      subject: data.subject,
+      status: 'Open',
+      createdAt: now,
+      messages: [
+        { sender: 'user', text: data.message, timestamp: now },
+        {
+          sender: 'support',
+          text: 'Thanks for reaching out! A demo support agent has logged your ticket.',
+          timestamp: now,
+        },
+      ],
+    };
+    setTickets((prev) => [tkt, ...prev]);
+    showToast(`Support ticket ${tkt.id} created`);
+    return tkt;
+  };
+
+  const replyTicket = (ticketId: string, text: string, sender: 'user' | 'support' = 'user') => {
+    const now = new Date().toISOString();
+    setTickets((prev) =>
+      prev.map((t) =>
+        t.id === ticketId
+          ? { ...t, messages: [...t.messages, { sender, text, timestamp: now }] }
+          : t
+      )
+    );
+  };
+
+  const updateTicketStatus = (ticketId: string, status: SupportTicket['status']) => {
+    setTickets((prev) => prev.map((t) => (t.id === ticketId ? { ...t, status } : t)));
+    showToast(`Ticket ${ticketId} marked ${status}`);
+  };
+
+  const applyCoupon = (code: string): { ok: boolean; message: string } => {
+    const found = coupons.find(
+      (c) => c.isActive && c.code.toUpperCase() === code.trim().toUpperCase()
+    );
+    if (!found) {
+      return { ok: false, message: 'Invalid or expired coupon code. Try LOCAL50 or FRESH20.' };
+    }
+    setAppliedCoupon(found);
+    showToast(`Coupon ${found.code} applied!`);
+    return { ok: true, message: found.description };
+  };
+
+  const clearCoupon = () => setAppliedCoupon(null);
+
+  const addCoupon = (coupon: Coupon) => {
+    setCoupons((prev) => [coupon, ...prev]);
+    showToast(`Coupon ${coupon.code} created`);
+  };
+
+  const trackProductView = (productId: string) => {
+    setRecentlyViewed((prev) => [productId, ...prev.filter((id) => id !== productId)].slice(0, 8));
+  };
+
+  const addRecentSearch = (q: string) => {
+    const trimmed = q.trim();
+    if (!trimmed) return;
+    setRecentSearches((prev) => [trimmed, ...prev.filter((s) => s !== trimmed)].slice(0, 6));
+  };
+
+  const advanceShipmentStage = (orderId: string) => {
+    setOrders((prev) =>
+      prev.map((o) => {
+        if (o.id !== orderId) return o;
+        const current = o.shipmentStageIndex ?? 0;
+        const nextIdx = Math.min(11, current + 1);
+        const nextStatus: OrderStatus =
+          nextIdx >= 11 ? 'Delivered' : nextIdx >= 10 ? 'Dispatched' : nextIdx >= 3 ? 'Packed' : nextIdx >= 2 ? 'Processing' : 'Confirmed';
+        return {
+          ...o,
+          shipmentStageIndex: nextIdx,
+          status: nextStatus,
+          timeline: [
+            ...o.timeline,
+            {
+              status: nextStatus,
+              timestamp: new Date().toISOString(),
+              note: `Simulated Valmo Hub Milestone #${nextIdx + 1} completed`,
+            },
+          ],
+        };
+      })
+    );
+    showToast(`Shipment stage updated for ${orderId}`);
+  };
+
+  const markDeliveryFailed = (orderId: string, reason: string, rescheduledSlot?: string) => {
+    setOrders((prev) =>
+      prev.map((o) =>
+        o.id === orderId
+          ? {
+              ...o,
+              failedReason: reason,
+              rescheduledSlot: rescheduledSlot || 'Tomorrow, 10:00 AM – 1:00 PM',
+              timeline: [
+                ...o.timeline,
+                {
+                  status: 'Delivery Attempt Failed',
+                  timestamp: new Date().toISOString(),
+                  note: `Reason: ${reason}. Rescheduled: ${rescheduledSlot || 'Tomorrow, 10 AM – 1 PM'}`,
+                },
+              ],
+            }
+          : o
+      )
+    );
+    pushNotification('Delivery Rescheduled', `Order ${orderId} attempt failed (${reason}).`, orderId);
+    showToast(`Marked delivery attempt failed for ${orderId}`, 'warning');
+  };
+
+  const cancelOrder = (orderId: string) => {
+    setOrders((prev) =>
+      prev.map((o) =>
+        o.id === orderId
+          ? {
+              ...o,
+              status: 'Cancelled',
+              timeline: [
+                ...o.timeline,
+                {
+                  status: 'Cancelled',
+                  timestamp: new Date().toISOString(),
+                  note: 'Order cancelled by customer (Demo refund initiated)',
+                },
+              ],
+            }
+          : o
+      )
+    );
+    pushNotification('Order Cancelled', `Order ${orderId} was cancelled. Demo refund initiated.`, orderId);
+    showToast(`Order ${orderId} cancelled`, 'info');
+  };
+
+  const requestOrderReturn = (orderId: string, reason: string) => {
+    setOrders((prev) =>
+      prev.map((o) =>
+        o.id === orderId
+          ? {
+              ...o,
+              timeline: [
+                ...o.timeline,
+                {
+                  status: 'Return Requested',
+                  timestamp: new Date().toISOString(),
+                  note: `Return requested: ${reason} (Demo)`,
+                },
+              ],
+            }
+          : o
+      )
+    );
+    pushNotification('Return Request Logged', `Return request for ${orderId} is under review.`, orderId);
+    showToast(`Return request submitted for ${orderId}`);
   };
 
   return (
@@ -775,6 +1237,45 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         addReview,
         updateSettings,
         resetDemoData,
+        restaurants,
+        menuItems,
+        foodCart,
+        addToFoodCart,
+        updateFoodCartQty,
+        removeFromFoodCart,
+        clearFoodCart,
+        placeFoodOrder,
+        addMenuItem,
+        updateMenuItem,
+        deleteMenuItem,
+        toggleMenuAvailability,
+        notifications,
+        markNotificationRead,
+        markAllNotificationsRead,
+        clearNotifications,
+        pushNotification,
+        agreements,
+        acceptances,
+        acceptAgreement,
+        tickets,
+        createTicket,
+        replyTicket,
+        updateTicketStatus,
+        coupons,
+        appliedCoupon,
+        applyCoupon,
+        clearCoupon,
+        addCoupon,
+        recentlyViewed,
+        trackProductView,
+        recentSearches,
+        addRecentSearch,
+        deliveryAvailable,
+        setDeliveryAvailable,
+        advanceShipmentStage,
+        markDeliveryFailed,
+        cancelOrder,
+        requestOrderReturn,
       }}
     >
       {children}

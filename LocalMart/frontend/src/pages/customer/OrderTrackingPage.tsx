@@ -18,22 +18,15 @@ import {
 import { useApp } from '../../context/AppContext';
 import { DELIVERY_STEPS, OrderTimeline } from '../../components/common/OrderTimeline';
 import { StatusBadge } from '../../components/common/StatusBadge';
+import { VALMO_12_STEPS, mockTrackingService } from '../../services/mockServices';
 import { formatDateTime, formatINR, makeSvgFallback } from '../../utils/format';
-
-const PROGRESS_BY_STATUS: Record<string, number> = {
-  Pending: 8,
-  Confirmed: 22,
-  Processing: 40,
-  Packed: 58,
-  Dispatched: 82,
-  Delivered: 100,
-};
 
 export const OrderTrackingPage: React.FC = () => {
   const { id } = useParams();
   const { orders, stores, updateOrderStatus, showToast } = useApp();
 
   const order = orders.find((o) => o.id === id);
+  const { advanceShipmentStage } = useApp();
 
   if (!order) {
     return (
@@ -47,8 +40,9 @@ export const OrderTrackingPage: React.FC = () => {
   }
 
   const store = stores.find((s) => s.id === order.storeId);
-  const progressPct = PROGRESS_BY_STATUS[order.status] ?? 15;
-  const isDelivered = order.status === 'Delivered';
+  const shipmentIdx = mockTrackingService.getStageIndex(order);
+  const progressPct = Math.round(((shipmentIdx + 1) / VALMO_12_STEPS.length) * 100);
+  const isDelivered = order.status === 'Delivered' || shipmentIdx >= 11;
 
   const currentStepIdx = DELIVERY_STEPS.indexOf(order.status);
   const nextDeliveryStatus =
@@ -112,11 +106,14 @@ export const OrderTrackingPage: React.FC = () => {
                   </div>
                 </div>
               </div>
-              <span className="px-3 py-1 rounded-full bg-white/15 text-xs font-bold">
-                {isDelivered
-                  ? 'Completed'
-                  : `${order.deliveryPartner?.distanceKm || 1.8} km away`}
-              </span>
+              <div className="flex items-center gap-2">
+                <span className="px-2.5 py-1 rounded-full bg-amber-400/20 text-amber-200 text-[10px] font-bold">
+                  Simulated Map (Not Real GPS)
+                </span>
+                <span className="px-3 py-1 rounded-full bg-white/15 text-xs font-bold">
+                  {order.shipmentTrackingId || `TRK-${order.id.slice(-4)}`}
+                </span>
+              </div>
             </div>
 
             {/* Interactive SVG Neighborhood Map */}
@@ -308,6 +305,67 @@ export const OrderTrackingPage: React.FC = () => {
           currentStatus={order.status}
           timeline={order.timeline}
         />
+
+        {/* Valmo-Inspired 12-Step Shipment Timeline */}
+        {order.fulfilmentType === 'delivery' && (
+          <div className="bg-slate-50 rounded-2xl border border-slate-200 p-5 space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h3 className="font-display font-bold text-sm text-[#10264A]">
+                  Valmo-Inspired 12-Step Shipment Milestones
+                </h3>
+                <p className="text-[11px] text-slate-500">
+                  Tracking ID: <strong>{order.shipmentTrackingId || `TRK-${order.id}`}</strong> • Simulated hub-to-doorstep tracking
+                </p>
+              </div>
+              {!isDelivered && (
+                <button
+                  onClick={() => advanceShipmentStage(order.id)}
+                  className="px-3.5 py-1.5 rounded-xl bg-[#10264A] hover:bg-[#0866E8] text-white text-xs font-semibold cursor-pointer"
+                >
+                  Advance Shipment Hub (+1)
+                </button>
+              )}
+            </div>
+
+            {order.failedReason && (
+              <div className="p-3 rounded-xl bg-rose-50 border border-rose-200 text-xs text-rose-800">
+                <strong>Delivery Attempt Failed:</strong> {order.failedReason} •{' '}
+                <strong>Rescheduled:</strong> {order.rescheduledSlot}
+              </div>
+            )}
+
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
+              {VALMO_12_STEPS.map((label, idx) => {
+                const done = idx <= shipmentIdx;
+                return (
+                  <div
+                    key={label}
+                    className={`p-2.5 rounded-xl border text-[11px] leading-tight ${
+                      done
+                        ? 'bg-white border-[#0866E8] text-[#10264A] font-semibold shadow-2xs'
+                        : 'bg-slate-100/70 border-slate-200 text-slate-400'
+                    }`}
+                  >
+                    <div className="text-[10px] font-bold text-[#0866E8] mb-0.5">
+                      Step {idx + 1}
+                    </div>
+                    {label}
+                  </div>
+                );
+              })}
+            </div>
+
+            {isDelivered && (
+              <div className="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-900 flex items-center justify-between">
+                <span>
+                  <strong>Proof of Delivery (Demo):</strong> Handed over with OTP verification to {order.customerName}.
+                </span>
+                <span className="font-bold">VERIFIED</span>
+              </div>
+            )}
+          </div>
+        )}
 
         {/* Store & Delivery Info + Items */}
         <div className="grid md:grid-cols-2 gap-6 pt-4 border-t border-slate-100">

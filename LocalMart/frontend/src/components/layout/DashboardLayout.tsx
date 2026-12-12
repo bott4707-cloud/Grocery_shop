@@ -21,7 +21,7 @@ export interface SidebarNavItem {
 }
 
 interface DashboardLayoutProps {
-  role: Extract<UserRole, 'seller' | 'admin'>;
+  role: Extract<UserRole, 'seller' | 'restaurant' | 'delivery' | 'admin'>;
   title: string;
   navItems: SidebarNavItem[];
 }
@@ -85,11 +85,11 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({
             </div>
           ) : (
             <button
-              onClick={() => quickDemoLogin('admin')}
+              onClick={() => quickDemoLogin(role)}
               className="w-full py-3 rounded-xl bg-[#0866E8] hover:bg-[#0652BC] text-white font-semibold text-sm flex items-center justify-center gap-2 transition-colors cursor-pointer"
             >
               <UserCheck className="w-4 h-4" />
-              Sign In as Demo Admin
+              Sign In as Demo {role.charAt(0).toUpperCase() + role.slice(1)}
             </button>
           )}
 

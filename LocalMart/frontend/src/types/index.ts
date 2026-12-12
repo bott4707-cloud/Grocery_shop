@@ -1,4 +1,4 @@
-export type UserRole = 'customer' | 'seller' | 'admin';
+export type UserRole = 'customer' | 'seller' | 'restaurant' | 'delivery' | 'admin';
 
 export interface AuthUser {
   id: string;
@@ -10,6 +10,8 @@ export interface AuthUser {
   city?: string;
   address?: string;
   storeId?: string; // If role === 'seller'
+  restaurantId?: string; // If role === 'restaurant'
+  deliveryPartnerId?: string; // If role === 'delivery'
 }
 
 export interface Category {
@@ -70,8 +72,16 @@ export interface Product {
   isFeatured?: boolean;
   isTopDeal?: boolean;
   isNewArrival?: boolean;
+  isBestSeller?: boolean;
   createdAt: string;
   tags?: string[];
+  specifications?: Record<string, string>;
+  highlights?: string[];
+  colors?: string[];
+  sizes?: string[];
+  returnPolicy?: string;
+  warranty?: string;
+  deliveryEstimate?: string;
 }
 
 export interface Customer {
@@ -135,6 +145,9 @@ export interface OrderTimelineEvent {
 
 export interface Order {
   id: string;
+  orderType?: 'product' | 'grocery' | 'food';
+  shipmentTrackingId?: string;
+  shipmentStageIndex?: number; // 0..11 for 12-step Valmo timeline
   customerId: string;
   customerName: string;
   customerPhone: string;
@@ -143,6 +156,8 @@ export interface Order {
   items: OrderItem[];
   subtotal: number;
   deliveryFee: number;
+  discountAmount?: number;
+  taxAmount?: number;
   total: number;
   fulfilmentType: FulfilmentType;
   deliverySpeed?: DeliverySpeed;
@@ -150,6 +165,9 @@ export interface Order {
   deliveryInstructions?: string;
   deliveryOtp?: string;
   deliveryPartner?: DeliveryPartner;
+  failedReason?: string;
+  rescheduledSlot?: string;
+  proofOfDeliveryNote?: string;
   status: OrderStatus;
   pickupCode?: string;
   pickupVerified?: boolean;
@@ -218,4 +236,114 @@ export interface MarketplaceSettings {
   enablePickup: boolean;
   enableSellerRegistration: boolean;
   maintenanceMode: boolean;
+}
+
+export interface FoodMenuItem {
+  id: string;
+  restaurantId: string;
+  name: string;
+  description: string;
+  category: string;
+  price: number;
+  originalPrice?: number;
+  image: string;
+  isVeg: boolean;
+  isBestseller?: boolean;
+  isAvailable: boolean;
+  customizations?: string[];
+}
+
+export interface Restaurant {
+  id: string;
+  name: string;
+  cuisines: string[];
+  city: string;
+  area: string;
+  address: string;
+  rating: number;
+  reviewCount: number;
+  deliveryTime: string;
+  priceForTwo: number;
+  offerText?: string;
+  image: string;
+  isPureVeg?: boolean;
+  isOpen: boolean;
+  openHours: string;
+  phone: string;
+}
+
+export interface FoodCartItem {
+  item: FoodMenuItem;
+  restaurantName: string;
+  quantity: number;
+  selectedCustomization?: string;
+  specialInstructions?: string;
+}
+
+export interface NotificationItem {
+  id: string;
+  orderId?: string;
+  title: string;
+  message: string;
+  channelHint: 'In-App' | 'Email Ready' | 'SMS/WhatsApp Ready';
+  timestamp: string;
+  isRead: boolean;
+}
+
+export type AgreementType =
+  | 'Customer Terms and Conditions'
+  | 'Privacy Policy'
+  | 'Seller / Vendor Agreement'
+  | 'Restaurant Partner Agreement'
+  | 'Delivery Partner Agreement'
+  | 'Refund Policy'
+  | 'Return Policy'
+  | 'Cancellation Policy'
+  | 'Platform Usage Agreement';
+
+export interface AgreementDocument {
+  id: string;
+  type: AgreementType;
+  version: string;
+  effectiveDate: string;
+  lastUpdated: string;
+  status: 'Active' | 'Superseded' | 'Expired';
+  applicableRoles: UserRole[];
+  summary: string;
+  sections: { heading: string; body: string }[];
+  consentStatement: string;
+}
+
+export interface AgreementAcceptance {
+  id: string;
+  agreementId: string;
+  agreementTitle: string;
+  version: string;
+  userId: string;
+  userName: string;
+  userRole: UserRole;
+  acceptedAt: string;
+  typedConfirmationName: string;
+  consentMethod: string;
+}
+
+export interface SupportTicket {
+  id: string;
+  userId: string;
+  userName: string;
+  category: 'Order' | 'Delivery' | 'Payment' | 'Return' | 'Refund' | 'Product';
+  orderId?: string;
+  subject: string;
+  status: 'Open' | 'In Progress' | 'Resolved';
+  createdAt: string;
+  messages: { sender: 'user' | 'support'; text: string; timestamp: string }[];
+}
+
+export interface Coupon {
+  code: string;
+  description: string;
+  discountPercent?: number;
+  flatDiscount?: number;
+  minOrder: number;
+  isActive: boolean;
 }

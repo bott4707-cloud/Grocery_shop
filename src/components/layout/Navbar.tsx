@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import {
+  Bell,
+  Bike,
   MapPin,
   Search,
   ShoppingCart,
@@ -15,6 +17,7 @@ import {
   X,
   Home,
   Grid,
+  UtensilsCrossed,
 } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 
@@ -28,10 +31,15 @@ export const Navbar: React.FC = () => {
     cart,
     wishlist,
     categories,
+    products,
+    restaurants,
+    notifications,
+    addRecentSearch,
     quickDemoLogin,
     logout,
   } = useApp();
   const [query, setQuery] = useState('');
+  const [showSuggestions, setShowSuggestions] = useState(false);
   const [accountOpen, setAccountOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const navigate = useNavigate();
@@ -40,9 +48,25 @@ export const Navbar: React.FC = () => {
     location.pathname === '/categories' || location.pathname.startsWith('/category/');
 
   const cartCount = cart.reduce((sum, item) => sum + item.quantity, 0);
+  const unreadNotifications = notifications.filter((n) => !n.isRead).length;
+
+  const suggestions = query.trim().length >= 2
+    ? [
+        ...products
+          .filter((p) => p.name.toLowerCase().includes(query.toLowerCase()))
+          .slice(0, 4)
+          .map((p) => ({ label: p.name, type: 'Product', to: `/product/${p.id}` })),
+        ...restaurants
+          .filter((r) => r.name.toLowerCase().includes(query.toLowerCase()))
+          .slice(0, 2)
+          .map((r) => ({ label: r.name, type: 'Restaurant', to: `/restaurant/${r.id}` })),
+      ]
+    : [];
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
+    if (query.trim()) addRecentSearch(query.trim());
+    setShowSuggestions(false);
     navigate(`/search?q=${encodeURIComponent(query.trim())}`);
     setMobileMenuOpen(false);
   };
@@ -60,7 +84,7 @@ export const Navbar: React.FC = () => {
                 Frontend Prototype (Demo State & LocalStorage)
               </span>
             </div>
-            <div className="flex items-center gap-3">
+            <div className="flex flex-wrap items-center gap-3">
               <Link to="/seller/register" className="hover:text-white transition-colors">
                 Sell on LocalMart
               </Link>
@@ -73,6 +97,26 @@ export const Navbar: React.FC = () => {
                 className="text-sky-300 hover:text-white font-medium transition-colors cursor-pointer"
               >
                 Seller Demo
+              </button>
+              <span className="text-slate-500">•</span>
+              <button
+                onClick={() => {
+                  quickDemoLogin('restaurant');
+                  navigate('/restaurant/dashboard');
+                }}
+                className="text-emerald-300 hover:text-white font-medium transition-colors cursor-pointer"
+              >
+                Restaurant Demo
+              </button>
+              <span className="text-slate-500">•</span>
+              <button
+                onClick={() => {
+                  quickDemoLogin('delivery');
+                  navigate('/delivery/dashboard');
+                }}
+                className="text-amber-300 hover:text-white font-medium transition-colors cursor-pointer"
+              >
+                Delivery Demo
               </button>
               <span className="text-slate-500">•</span>
               <button
@@ -131,16 +175,31 @@ export const Navbar: React.FC = () => {
             </select>
           </div>
 
-          {/* Search Bar */}
-          <form onSubmit={handleSearch} className="flex-1 hidden md:flex items-center">
+          {/* Search Bar with Live Suggestions */}
+          <form onSubmit={handleSearch} className="flex-1 hidden md:flex items-center relative">
             <div className="relative w-full flex">
               <input
                 type="text"
                 value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                placeholder="Search local products, shops, groceries, electronics..."
+                onFocus={() => setShowSuggestions(true)}
+                onBlur={() => setTimeout(() => setShowSuggestions(false), 180)}
+                onChange={(e) => {
+                  setQuery(e.target.value);
+                  setShowSuggestions(true);
+                }}
+                placeholder="Search products, groceries, restaurants, dishes, brands..."
                 className="w-full bg-white text-slate-900 placeholder:text-slate-400 text-sm px-4 py-2.5 rounded-l-xl focus:outline-none"
               />
+              {query && (
+                <button
+                  type="button"
+                  onClick={() => setQuery('')}
+                  className="bg-white text-slate-400 hover:text-slate-700 px-2 cursor-pointer"
+                  aria-label="Clear search"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              )}
               <button
                 type="submit"
                 className="bg-[#FF6B00] hover:bg-[#E85F00] text-white px-5 rounded-r-xl flex items-center justify-center transition-colors cursor-pointer"
@@ -149,10 +208,41 @@ export const Navbar: React.FC = () => {
                 <Search className="w-4 h-4" />
               </button>
             </div>
+            {showSuggestions && suggestions.length > 0 && (
+              <div className="absolute left-0 right-0 top-full mt-1.5 bg-white text-slate-800 rounded-2xl shadow-xl border border-slate-200 py-1.5 z-50">
+                {suggestions.map((sug, i) => (
+                  <Link
+                    key={i}
+                    to={sug.to}
+                    onClick={() => setShowSuggestions(false)}
+                    className="flex items-center justify-between px-4 py-2 text-xs hover:bg-blue-50"
+                  >
+                    <span className="font-semibold text-[#10264A] truncate">{sug.label}</span>
+                    <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-500">
+                      {sug.type}
+                    </span>
+                  </Link>
+                ))}
+              </div>
+            )}
           </form>
 
           {/* Right Actions */}
           <div className="ml-auto flex items-center gap-2 sm:gap-3">
+            {/* Notifications */}
+            <Link
+              to="/notifications"
+              className="hidden sm:flex items-center gap-1.5 px-2.5 py-2 rounded-xl hover:bg-white/10 transition-colors relative"
+              title="Notifications"
+            >
+              <Bell className="w-5 h-5" />
+              {unreadNotifications > 0 && (
+                <span className="absolute -top-0.5 right-0.5 bg-[#FF6B00] text-white text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center">
+                  {unreadNotifications}
+                </span>
+              )}
+            </Link>
+
             {/* Wishlist */}
             <Link
               to="/wishlist"
@@ -235,6 +325,26 @@ export const Navbar: React.FC = () => {
                         className="w-full flex items-center gap-2.5 px-4 py-2 text-sm text-left hover:bg-blue-50 text-[#0866E8] font-medium cursor-pointer"
                       >
                         <Store className="w-4 h-4" /> Seller Dashboard
+                      </button>
+                      <button
+                        onClick={() => {
+                          quickDemoLogin('restaurant');
+                          setAccountOpen(false);
+                          navigate('/restaurant/dashboard');
+                        }}
+                        className="w-full flex items-center gap-2.5 px-4 py-2 text-sm text-left hover:bg-emerald-50 text-emerald-700 font-medium cursor-pointer"
+                      >
+                        <UtensilsCrossed className="w-4 h-4" /> Restaurant Partner
+                      </button>
+                      <button
+                        onClick={() => {
+                          quickDemoLogin('delivery');
+                          setAccountOpen(false);
+                          navigate('/delivery/dashboard');
+                        }}
+                        className="w-full flex items-center gap-2.5 px-4 py-2 text-sm text-left hover:bg-amber-50 text-amber-700 font-medium cursor-pointer"
+                      >
+                        <Bike className="w-4 h-4" /> Delivery Partner
                       </button>
                       <button
                         onClick={() => {
@@ -327,12 +437,24 @@ export const Navbar: React.FC = () => {
             >
               <Grid className="w-3.5 h-3.5" /> All Categories
             </Link>
+            <Link
+              to="/grocery"
+              className="hover:text-white whitespace-nowrap bg-emerald-500/20 px-2.5 py-1 rounded-lg font-semibold"
+            >
+              ⚡ Grocery (15m)
+            </Link>
+            <Link
+              to="/food"
+              className="hover:text-white whitespace-nowrap bg-[#FF6B00]/90 px-2.5 py-1 rounded-lg font-semibold flex items-center gap-1"
+            >
+              <UtensilsCrossed className="w-3 h-3" /> Food
+            </Link>
             <Link to="/products" className="hover:text-white whitespace-nowrap">
               All Products
             </Link>
             {categories
               .filter((c) => c.isActive)
-              .slice(0, 7)
+              .slice(0, 5)
               .map((cat) => (
                 <Link
                   key={cat.id}
@@ -342,9 +464,17 @@ export const Navbar: React.FC = () => {
                   {cat.name}
                 </Link>
               ))}
-            <Link to="/reviews" className="ml-auto hover:text-white whitespace-nowrap">
-              Customer Reviews
-            </Link>
+            <div className="ml-auto flex items-center gap-4">
+              <Link to="/agreements" className="hover:text-white whitespace-nowrap">
+                Agreements
+              </Link>
+              <Link to="/support" className="hover:text-white whitespace-nowrap">
+                Support
+              </Link>
+              <Link to="/reviews" className="hover:text-white whitespace-nowrap">
+                Reviews
+              </Link>
+            </div>
           </div>
         </nav>
 

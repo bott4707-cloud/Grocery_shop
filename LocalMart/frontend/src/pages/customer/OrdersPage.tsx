@@ -6,16 +6,19 @@ import { StatusBadge } from '../../components/common/StatusBadge';
 import { formatDateTime, formatINR, makeSvgFallback } from '../../utils/format';
 
 export const OrdersPage: React.FC = () => {
-  const { orders, currentUser } = useApp();
-  const [filter, setFilter] = useState<'all' | 'delivery' | 'pickup'>('all');
+  const { orders, currentUser, cancelOrder, requestOrderReturn } = useApp();
+  const [filter, setFilter] = useState<'all' | 'delivery' | 'pickup' | 'food' | 'cancelled'>('all');
 
   const customerOrders = orders.filter((o) =>
     currentUser && currentUser.role === 'customer' ? o.customerId === currentUser.id : true
   );
 
-  const displayed = customerOrders.filter((o) =>
-    filter === 'all' ? true : o.fulfilmentType === filter
-  );
+  const displayed = customerOrders.filter((o) => {
+    if (filter === 'all') return true;
+    if (filter === 'food') return o.orderType === 'food';
+    if (filter === 'cancelled') return o.status === 'Cancelled';
+    return o.fulfilmentType === filter;
+  });
 
   return (
     <div className="max-w-5xl mx-auto px-4 py-8 space-y-6">
@@ -29,8 +32,8 @@ export const OrdersPage: React.FC = () => {
           </p>
         </div>
 
-        <div className="flex bg-white border border-slate-200 rounded-xl p-1 gap-1">
-          {(['all', 'delivery', 'pickup'] as const).map((f) => (
+        <div className="flex flex-wrap bg-white border border-slate-200 rounded-xl p-1 gap-1">
+          {(['all', 'delivery', 'pickup', 'food', 'cancelled'] as const).map((f) => (
             <button
               key={f}
               onClick={() => setFilter(f)}
@@ -123,12 +126,30 @@ export const OrdersPage: React.FC = () => {
                       Code: {order.pickupCode}
                     </div>
                   )}
-                  <Link
-                    to={`/orders/${order.id}/track`}
-                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#10264A] hover:bg-[#0866E8] text-white text-xs font-semibold transition-colors"
-                  >
-                    Track Order <ArrowRight className="w-3.5 h-3.5" />
-                  </Link>
+                  <div className="flex flex-wrap gap-2">
+                    {(order.status === 'Pending' || order.status === 'Confirmed') && (
+                      <button
+                        onClick={() => cancelOrder(order.id)}
+                        className="px-3 py-2 rounded-xl border border-rose-200 text-rose-700 hover:bg-rose-50 text-xs font-semibold cursor-pointer"
+                      >
+                        Cancel Order
+                      </button>
+                    )}
+                    {order.status === 'Delivered' && (
+                      <button
+                        onClick={() => requestOrderReturn(order.id, 'Customer requested demo return')}
+                        className="px-3 py-2 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-50 text-xs font-semibold cursor-pointer"
+                      >
+                        Return / Refund
+                      </button>
+                    )}
+                    <Link
+                      to={`/orders/${order.id}/track`}
+                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#10264A] hover:bg-[#0866E8] text-white text-xs font-semibold transition-colors"
+                    >
+                      Track Order <ArrowRight className="w-3.5 h-3.5" />
+                    </Link>
+                  </div>
                 </div>
               </div>
             </div>

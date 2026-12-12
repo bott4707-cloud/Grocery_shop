@@ -3,12 +3,14 @@ import { Link } from 'react-router-dom';
 import {
   ArrowRight,
   BadgeCheck,
+  Clock,
   MapPin,
   Sparkles,
   Star,
   Store,
   Tag,
   Truck,
+  UtensilsCrossed,
   Zap,
 } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
@@ -16,7 +18,7 @@ import { ProductCard } from '../../components/products/ProductCard';
 import { makeSvgFallback } from '../../utils/format';
 
 export const HomePage: React.FC = () => {
-  const { products, stores, categories, selectedCity } = useApp();
+  const { products, stores, categories, restaurants, recentlyViewed, selectedCity } = useApp();
 
   const activeProducts = products.filter((p) => p.status !== 'Suspended');
   const cityFilteredStores =
@@ -32,6 +34,7 @@ export const HomePage: React.FC = () => {
   const featuredProducts = activeProducts.filter((p) => p.isFeatured).slice(0, 8);
   const topDeals = activeProducts.filter((p) => p.isTopDeal).slice(0, 5);
   const newArrivals = activeProducts.filter((p) => p.isNewArrival).slice(0, 5);
+  const recentProducts = activeProducts.filter((p) => recentlyViewed.includes(p.id)).slice(0, 5);
 
   return (
     <div className="space-y-12 pb-8">
@@ -302,6 +305,84 @@ export const HomePage: React.FC = () => {
           ))}
         </div>
       </section>
+
+      {/* Zomato-Style Food & Restaurant Recommendations */}
+      <section className="w-full px-4 sm:px-6 lg:px-8">
+        <div className="flex items-center justify-between mb-5">
+          <div className="flex items-center gap-2.5">
+            <div className="w-9 h-9 rounded-xl bg-[#FF6B00] text-white flex items-center justify-center">
+              <UtensilsCrossed className="w-5 h-5" />
+            </div>
+            <div>
+              <h2 className="text-xl sm:text-2xl font-display font-bold text-[#10264A]">
+                Food & Restaurant Recommendations
+              </h2>
+              <p className="text-xs sm:text-sm text-slate-500">
+                Hot meals from popular neighborhood kitchens
+              </p>
+            </div>
+          </div>
+          <Link
+            to="/food"
+            className="text-sm font-semibold text-[#FF6B00] hover:underline flex items-center gap-1"
+          >
+            Explore Food <ArrowRight className="w-4 h-4" />
+          </Link>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          {restaurants.slice(0, 4).map((r) => (
+            <Link
+              key={r.id}
+              to={`/restaurant/${r.id}`}
+              className="group bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs hover:shadow-lg transition-all flex flex-col"
+            >
+              <div className="h-36 bg-slate-100 relative overflow-hidden">
+                <img
+                  src={r.image}
+                  alt={r.name}
+                  onError={(e) => {
+                    (e.currentTarget as HTMLImageElement).src = makeSvgFallback(r.name);
+                  }}
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                />
+                {r.offerText && (
+                  <span className="absolute bottom-2 left-2 bg-[#0866E8] text-white text-[10px] font-bold px-2 py-0.5 rounded-md">
+                    {r.offerText}
+                  </span>
+                )}
+              </div>
+              <div className="p-4 space-y-1">
+                <div className="flex items-center justify-between gap-2">
+                  <h3 className="font-bold text-sm text-[#10264A] truncate">{r.name}</h3>
+                  <span className="text-xs font-bold text-emerald-700">★ {r.rating}</span>
+                </div>
+                <div className="text-xs text-slate-500 truncate">{r.cuisines.join(' • ')}</div>
+                <div className="text-[11px] text-slate-500 flex items-center gap-1 pt-1">
+                  <Clock className="w-3 h-3 text-[#FF6B00]" /> {r.deliveryTime} • {r.area}
+                </div>
+              </div>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      {/* Recently Viewed */}
+      {recentProducts.length > 0 && (
+        <section className="w-full px-4 sm:px-6 lg:px-8">
+          <div className="flex items-center justify-between mb-5">
+            <h2 className="text-xl font-display font-bold text-[#10264A]">Recently Viewed</h2>
+            <Link to="/products" className="text-sm font-semibold text-[#0866E8] hover:underline">
+              See All →
+            </Link>
+          </div>
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
+            {recentProducts.map((product) => (
+              <ProductCard key={product.id} product={product} />
+            ))}
+          </div>
+        </section>
+      )}
     </div>
   );
 };
