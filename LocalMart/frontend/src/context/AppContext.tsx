@@ -178,7 +178,10 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
   const showToast = (message: string, type: ToastMessage['type'] = 'success') => {
     const id = `${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
-    setToasts((prev) => [...prev, { id, message, type }]);
+    setToasts((prev) => [
+      ...prev.filter((t) => !(t.message === message && t.type === type)),
+      { id, message, type },
+    ]);
     setTimeout(() => {
       setToasts((prev) => prev.filter((t) => t.id !== id));
     }, 3500);
@@ -356,15 +359,11 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const clearCart = () => setCart([]);
 
   const toggleWishlist = (productId: string) => {
-    setWishlist((prev) => {
-      const exists = prev.includes(productId);
-      if (exists) {
-        showToast('Removed from wishlist', 'info');
-        return prev.filter((id) => id !== productId);
-      }
-      showToast('Saved to wishlist');
-      return [...prev, productId];
-    });
+    const exists = wishlist.includes(productId);
+    setWishlist((prev) =>
+      exists ? prev.filter((id) => id !== productId) : [...prev, productId]
+    );
+    showToast(exists ? 'Removed from wishlist' : 'Saved to wishlist', exists ? 'info' : 'success');
   };
 
   const placeMultiStoreOrder = ({
