@@ -275,9 +275,40 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({
           </div>
         </header>
 
-        <main className="flex-1 p-4 lg:p-8 w-full">
+        <main className="flex-1 p-4 lg:p-8 pb-24 lg:pb-8 w-full">
           <Outlet />
         </main>
+
+        {/* Role-Specific Mobile Bottom Navigation */}
+        <nav
+          aria-label={`${role} mobile navigation`}
+          className="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-white border-t border-[#E4EBE6] flex items-center justify-around py-2 px-1 shadow-lg"
+          style={{ paddingBottom: 'max(0.5rem, env(safe-area-inset-bottom))' }}
+        >
+          {navItems.slice(0, 4).map((item) => (
+            <NavLink
+              key={item.to}
+              to={item.to}
+              end={item.end}
+              className={({ isActive }) =>
+                `flex flex-col items-center gap-0.5 text-[10px] font-semibold px-2 py-1 rounded-lg ${
+                  isActive ? 'text-[#168A55]' : 'text-[#66756D]'
+                }`
+              }
+            >
+              {item.icon}
+              <span className="truncate max-w-[68px]">{item.label.split(' ')[0]}</span>
+            </NavLink>
+          ))}
+          <button
+            type="button"
+            onClick={() => setSidebarOpen(true)}
+            className="flex flex-col items-center gap-0.5 text-[10px] font-semibold text-[#66756D] px-2 py-1 cursor-pointer"
+          >
+            <Menu className="w-4 h-4" />
+            <span>More</span>
+          </button>
+        </nav>
       </div>
     </div>
   );

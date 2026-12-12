@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { Suspense, lazy } from 'react';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import {
   AlertTriangle,
@@ -28,6 +28,7 @@ import {
 import { AppProvider, useApp } from './context/AppContext';
 import { ToastContainer } from './components/common/ToastContainer';
 import { PwaInstallPrompt } from './components/common/PwaInstallPrompt';
+import { ErrorBoundary } from './components/common/ErrorBoundary';
 import { CustomerLayout } from './components/layout/CustomerLayout';
 import { DashboardLayout, type SidebarNavItem } from './components/layout/DashboardLayout';
 
@@ -55,58 +56,123 @@ import { WishlistPage } from './pages/customer/WishlistPage';
 import { ReviewsPage } from './pages/customer/ReviewsPage';
 import { SystemDashboardPage } from './pages/common/SystemDashboardPage';
 
-// Seller Pages
-import { SellerRegisterPage } from './pages/seller/SellerRegisterPage';
-import { SellerOverviewPage } from './pages/seller/SellerOverviewPage';
-import { AddProductPage } from './pages/seller/AddProductPage';
-import { MyProductsPage } from './pages/seller/MyProductsPage';
-import { SellerOrdersPage } from './pages/seller/SellerOrdersPages';
-import {
-  SellerAnalyticsPage,
-  SellerInventoryPage,
-  SellerProfilePage,
-  SellerSettingsPage,
-} from './pages/seller/SellerExtrasPages';
-import { SellerFinancePage } from './pages/seller/SellerFinancePage';
-import { SellerReturnsPage } from './pages/seller/SellerReturnsPage';
-import { SellerPerformancePage } from './pages/seller/SellerPerformancePage';
-import { SellerMarketingPage } from './pages/seller/SellerMarketingPage';
-import {
-  SellerAgreementsPage,
-  SellerSupportPage,
-} from './pages/seller/SellerSupportAgreementsPage';
+// Lazy-loaded Role Dashboards (Route-level code splitting for PWA performance)
+const SellerRegisterPage = lazy(() =>
+  import('./pages/seller/SellerRegisterPage').then((m) => ({ default: m.SellerRegisterPage }))
+);
+const SellerOverviewPage = lazy(() =>
+  import('./pages/seller/SellerOverviewPage').then((m) => ({ default: m.SellerOverviewPage }))
+);
+const AddProductPage = lazy(() =>
+  import('./pages/seller/AddProductPage').then((m) => ({ default: m.AddProductPage }))
+);
+const MyProductsPage = lazy(() =>
+  import('./pages/seller/MyProductsPage').then((m) => ({ default: m.MyProductsPage }))
+);
+const SellerOrdersPage = lazy(() =>
+  import('./pages/seller/SellerOrdersPages').then((m) => ({ default: m.SellerOrdersPage }))
+);
+const SellerAnalyticsPage = lazy(() =>
+  import('./pages/seller/SellerExtrasPages').then((m) => ({ default: m.SellerAnalyticsPage }))
+);
+const SellerInventoryPage = lazy(() =>
+  import('./pages/seller/SellerExtrasPages').then((m) => ({ default: m.SellerInventoryPage }))
+);
+const SellerProfilePage = lazy(() =>
+  import('./pages/seller/SellerExtrasPages').then((m) => ({ default: m.SellerProfilePage }))
+);
+const SellerSettingsPage = lazy(() =>
+  import('./pages/seller/SellerExtrasPages').then((m) => ({ default: m.SellerSettingsPage }))
+);
+const SellerFinancePage = lazy(() =>
+  import('./pages/seller/SellerFinancePage').then((m) => ({ default: m.SellerFinancePage }))
+);
+const SellerReturnsPage = lazy(() =>
+  import('./pages/seller/SellerReturnsPage').then((m) => ({ default: m.SellerReturnsPage }))
+);
+const SellerPerformancePage = lazy(() =>
+  import('./pages/seller/SellerPerformancePage').then((m) => ({ default: m.SellerPerformancePage }))
+);
+const SellerMarketingPage = lazy(() =>
+  import('./pages/seller/SellerMarketingPage').then((m) => ({ default: m.SellerMarketingPage }))
+);
+const SellerAgreementsPage = lazy(() =>
+  import('./pages/seller/SellerSupportAgreementsPage').then((m) => ({
+    default: m.SellerAgreementsPage,
+  }))
+);
+const SellerSupportPage = lazy(() =>
+  import('./pages/seller/SellerSupportAgreementsPage').then((m) => ({
+    default: m.SellerSupportPage,
+  }))
+);
 
-// Restaurant Partner Pages
-import {
-  RestaurantAgreementsPage,
-  RestaurantMenuPage,
-  RestaurantOrdersPage,
-  RestaurantOverviewPage,
-} from './pages/restaurant/RestaurantDashboardPages';
+const RestaurantAgreementsPage = lazy(() =>
+  import('./pages/restaurant/RestaurantDashboardPages').then((m) => ({
+    default: m.RestaurantAgreementsPage,
+  }))
+);
+const RestaurantMenuPage = lazy(() =>
+  import('./pages/restaurant/RestaurantDashboardPages').then((m) => ({
+    default: m.RestaurantMenuPage,
+  }))
+);
+const RestaurantOrdersPage = lazy(() =>
+  import('./pages/restaurant/RestaurantDashboardPages').then((m) => ({
+    default: m.RestaurantOrdersPage,
+  }))
+);
+const RestaurantOverviewPage = lazy(() =>
+  import('./pages/restaurant/RestaurantDashboardPages').then((m) => ({
+    default: m.RestaurantOverviewPage,
+  }))
+);
 
-// Delivery Partner Pages
-import {
-  DeliveryOverviewPage,
-  DeliveryTasksPage,
-} from './pages/delivery/DeliveryDashboardPages';
+const DeliveryOverviewPage = lazy(() =>
+  import('./pages/delivery/DeliveryDashboardPages').then((m) => ({
+    default: m.DeliveryOverviewPage,
+  }))
+);
+const DeliveryTasksPage = lazy(() =>
+  import('./pages/delivery/DeliveryDashboardPages').then((m) => ({ default: m.DeliveryTasksPage }))
+);
 
-// Admin Pages
-import { AdminOverviewPage } from './pages/admin/AdminOverviewPage';
-import {
-  AdminApplicationsPage,
-  AdminCustomersPage,
-  AdminProductsPage,
-  AdminReportsPage,
-  AdminSellersPage,
-} from './pages/admin/AdminManagementPages';
-import {
-  AdminAgreementsPage,
-  AdminAnalyticsPage,
-  AdminCategoriesPage,
-  AdminOrdersPage,
-  AdminSettingsPage,
-  AdminSupportPage,
-} from './pages/admin/AdminCatalogOrdersPages';
+const AdminOverviewPage = lazy(() =>
+  import('./pages/admin/AdminOverviewPage').then((m) => ({ default: m.AdminOverviewPage }))
+);
+const AdminApplicationsPage = lazy(() =>
+  import('./pages/admin/AdminManagementPages').then((m) => ({ default: m.AdminApplicationsPage }))
+);
+const AdminCustomersPage = lazy(() =>
+  import('./pages/admin/AdminManagementPages').then((m) => ({ default: m.AdminCustomersPage }))
+);
+const AdminProductsPage = lazy(() =>
+  import('./pages/admin/AdminManagementPages').then((m) => ({ default: m.AdminProductsPage }))
+);
+const AdminReportsPage = lazy(() =>
+  import('./pages/admin/AdminManagementPages').then((m) => ({ default: m.AdminReportsPage }))
+);
+const AdminSellersPage = lazy(() =>
+  import('./pages/admin/AdminManagementPages').then((m) => ({ default: m.AdminSellersPage }))
+);
+const AdminAgreementsPage = lazy(() =>
+  import('./pages/admin/AdminCatalogOrdersPages').then((m) => ({ default: m.AdminAgreementsPage }))
+);
+const AdminAnalyticsPage = lazy(() =>
+  import('./pages/admin/AdminCatalogOrdersPages').then((m) => ({ default: m.AdminAnalyticsPage }))
+);
+const AdminCategoriesPage = lazy(() =>
+  import('./pages/admin/AdminCatalogOrdersPages').then((m) => ({ default: m.AdminCategoriesPage }))
+);
+const AdminOrdersPage = lazy(() =>
+  import('./pages/admin/AdminCatalogOrdersPages').then((m) => ({ default: m.AdminOrdersPage }))
+);
+const AdminSettingsPage = lazy(() =>
+  import('./pages/admin/AdminCatalogOrdersPages').then((m) => ({ default: m.AdminSettingsPage }))
+);
+const AdminSupportPage = lazy(() =>
+  import('./pages/admin/AdminCatalogOrdersPages').then((m) => ({ default: m.AdminSupportPage }))
+);
 
 const SellerShell: React.FC = () => {
   const { currentUser, orders, stores } = useApp();
@@ -197,9 +263,17 @@ const RequireAuth: React.FC<{ children: React.ReactNode }> = ({ children }) => {
 
 export function App() {
   return (
-    <AppProvider>
-      <BrowserRouter>
-        <Routes>
+    <ErrorBoundary>
+      <AppProvider>
+        <BrowserRouter>
+          <Suspense
+            fallback={
+              <div className="min-h-screen bg-[#F7F9F7] flex items-center justify-center text-sm font-semibold text-[#168A55]">
+                Loading LocalMart...
+              </div>
+            }
+          >
+            <Routes>
           {/* Customer Storefront & Multi-Service Routes */}
           <Route element={<CustomerLayout />}>
             <Route path="/" element={<HomePage />} />
@@ -291,11 +365,13 @@ export function App() {
           </Route>
 
           <Route path="*" element={<Navigate to="/" replace />} />
-        </Routes>
-        <ToastContainer />
-        <PwaInstallPrompt />
-      </BrowserRouter>
-    </AppProvider>
+            </Routes>
+          </Suspense>
+          <ToastContainer />
+          <PwaInstallPrompt />
+        </BrowserRouter>
+      </AppProvider>
+    </ErrorBoundary>
   );
 }
 
